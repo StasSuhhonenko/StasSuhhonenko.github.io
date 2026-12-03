@@ -1,14 +1,18 @@
+import { About } from './components/About.tsx'
+import { Header } from './components/Header.tsx'
+import { resumeEn } from './data/resume.ts'
+
 function App() {
+  // Milestone 5 replaces this with the resume for the chosen language.
+  const resume = resumeEn
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-3 bg-slate-50 px-4 text-center">
-      <h1 className="text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-        Stanislav Suhhonenko
-      </h1>
-      <p className="text-lg text-slate-500">Full-Stack Developer</p>
-      <span className="bg-accent-100 text-accent-700 mt-2 rounded-full px-4 py-1 text-sm font-medium">
-        Resume coming soon
-      </span>
-    </main>
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20">
+      <Header basics={resume.basics} />
+      <main className="mt-12 space-y-6 sm:mt-16">
+        <About paragraphs={resume.about} />
+      </main>
+    </div>
   )
 }
 
