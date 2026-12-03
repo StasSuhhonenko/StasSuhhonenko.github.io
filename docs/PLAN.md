@@ -83,7 +83,7 @@ has no brand logos.
       placeholder page, this plan
 - [x] 2. Data types + draft English content
 - [x] 3. Header + About
-- [ ] 4. Skills / Experience / Projects / Education / Languages
+- [x] 4. Skills / Experience / Projects / Education / Languages
 - [ ] 5. Language switch (EN / ET / RU)
 - [ ] 6. Dark mode
 - [ ] 7. Print / PDF
