@@ -1,0 +1,190 @@
+{
+  "basics": {
+    "name": "Stanislav Suhhonenko",
+    "headline": "Full-Stack Developer",
+    "location": "Tallinn, Estonia",
+    "email": "stanislav.suhhonenko@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/stanislav-suhhonenko/",
+    "github": "https://github.com/StasSuhhonenko"
+  },
+  "about": [
+    "I build for the web end to end — from the React interface to the pipeline that ships it to production.",
+    "My core is TypeScript and React. On my own projects I take it further: a deterministic game engine in pure TypeScript with a Next.js client, a browser port of a Flash game with PixiJS and Three.js renderers, and this site, which is checked and deployed by its own GitHub Actions pipeline.",
+    "On the server side, I learned infrastructure during my work practice at Pipedrive — Linux, Terraform, Ansible, Nginx, MySQL, Prometheus and Grafana — and I am building on it with Node.js and PostgreSQL. I don't just hand off a build: I understand how it is hosted, served and kept running.",
+    "Before code, I spent three years in a live-service game studio, Lesta Games, working daily with designers, artists, engineers and QA in Jira and Confluence. I know how a real product team ships, and how to write things down clearly enough for others to build on.",
+    "Based in Tallinn, EU citizen. I work in English (C1), Estonian (B2) and Russian (native), and I am looking for a full-stack or frontend role in Tallinn, hybrid or remote."
+  ],
+  "skills": [
+    {
+      "name": "Frontend",
+      "skills": [
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "Next.js",
+        "Zustand",
+        "HTML",
+        "CSS",
+        "Tailwind CSS",
+        "Sass",
+        "PixiJS",
+        "Three.js"
+      ]
+    },
+    {
+      "name": "Backend",
+      "skills": ["Node.js", "Zod", "Python", "Java"]
+    },
+    {
+      "name": "Databases",
+      "skills": ["SQL", "PostgreSQL", "MySQL"]
+    },
+    {
+      "name": "DevOps & Tools",
+      "skills": [
+        "Git",
+        "GitHub Actions",
+        "Vite",
+        "Vitest",
+        "Vercel",
+        "Netlify",
+        "Linux",
+        "Nginx",
+        "Terraform",
+        "Ansible",
+        "Prometheus",
+        "Grafana",
+        "Jira",
+        "Confluence"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "position": "Historical Consultant",
+      "company": "Lesta Games",
+      "companyUrl": "https://lesta.ru/",
+      "location": "Saint Petersburg, Russia",
+      "period": { "start": "2023-04", "end": "2026-03" },
+      "summary": "Worked on two AAA live-service titles in a cross-functional team of artists, designers, engineers and QA. Promoted from Junior to Middle within the first year.",
+      "highlights": [
+        "Validated visual and textual content with QA teams, documenting inconsistencies in historical accuracy, in-game text and visual assets.",
+        "Reviewed new mechanics and features against historical and setting standards before release.",
+        "Wrote and maintained technical and content specifications used during implementation; tracked tasks and bugs in Jira and documented in Confluence.",
+        "Produced research briefs and visual reference packages for the 2D and 3D art teams, and authored concepts for cosmetic content.",
+        "Wrote and edited historical articles for the official publishing platform."
+      ]
+    },
+    {
+      "position": "Work Practice, Infrastructure Department",
+      "company": "Pipedrive",
+      "companyUrl": "https://www.pipedrive.com/",
+      "location": "Tallinn, Estonia",
+      "period": { "start": "2022-12", "end": "2022-12" },
+      "summary": "Hands-on practice in the infrastructure team of a production SaaS company.",
+      "highlights": [
+        "Set up and managed IaaS infrastructure with Terraform and Ansible.",
+        "Worked with MySQL databases in a live production environment.",
+        "Integrated logging and monitoring with Prometheus and Grafana."
+      ]
+    }
+  ],
+  "projects": {
+    "featured": [
+      {
+        "name": "Project-X",
+        "tagline": "A faithful browser port of the Flash game Broken Mirror, built on a reusable space-RPG engine.",
+        "description": "A TypeScript and React engine that keeps shared systems separate from game-specific rules, content and assets. Each game module builds into its own distribution with its own renderer: PixiJS for the original 2D look, Three.js for an angled 3D view of the same simulation. Flight, combat, trading, travel and versioned saves are playable.",
+        "credit": "Port of Flash Trek: Broken Mirror, with the kind permission of its creator, Vex Xiang.",
+        "tags": ["TypeScript", "React", "PixiJS", "Three.js", "Zustand", "Zod", "Vitest", "Vite"],
+        "codeUrl": "https://github.com/StasSuhhonenko/Project-X",
+        "liveUrl": "https://broken-mirror-native.vercel.app/"
+      },
+      {
+        "name": "Translatio Imperii",
+        "tagline": "A browser 4X strategy game where players switch civilizations along a historically grounded succession graph.",
+        "description": "An npm-workspaces monorepo: a pure, deterministic TypeScript engine with no dependency on React or the DOM, Zod-validated game content checked before every build, and a Next.js client rendering the map with PixiJS.",
+        "tags": [
+          "TypeScript",
+          "Next.js",
+          "React",
+          "PixiJS",
+          "Zustand",
+          "Zod",
+          "Vitest",
+          "Monorepo"
+        ],
+        "codeUrl": "https://github.com/StasSuhhonenko/Translatio-Imperii",
+        "liveUrl": "https://translatio-imperii.vercel.app/"
+      },
+      {
+        "name": "This resume",
+        "tagline": "The site you are looking at: a trilingual resume with a full CI/CD pipeline.",
+        "description": "React and TypeScript, styled with Tailwind CSS. Every change goes through a pull request checked by GitHub Actions — lint, formatting, type-check and build — and merging deploys it to GitHub Pages automatically.",
+        "tags": ["React", "TypeScript", "Tailwind CSS", "Vite", "GitHub Actions"],
+        "codeUrl": "https://github.com/StasSuhhonenko/StasSuhhonenko.github.io",
+        "liveUrl": "https://stassuhhonenko.github.io/"
+      }
+    ],
+    "course": [
+      {
+        "name": "Forkify",
+        "tagline": "Recipe search and bookmarking app — final project of Jonas Schmedtmann's JavaScript course.",
+        "tags": ["JavaScript", "Sass", "Parcel"],
+        "codeUrl": "https://github.com/StasSuhhonenko/Forkify",
+        "liveUrl": "https://forkify-suhhonenko.netlify.app/"
+      },
+      {
+        "name": "Omnifood",
+        "tagline": "Responsive landing page — final project of Jonas Schmedtmann's HTML & CSS course.",
+        "tags": ["HTML", "CSS"],
+        "codeUrl": "https://github.com/StasSuhhonenko/Omnifood",
+        "liveUrl": "https://omnifoodlearningprojectstas.netlify.app/"
+      },
+      {
+        "name": "UsePopcorn",
+        "tagline": "Movie search and watch-list app with ratings, built with React and TypeScript.",
+        "tags": ["React", "TypeScript", "Vite"],
+        "codeUrl": "https://github.com/StasSuhhonenko/UsePopcorn"
+      }
+    ]
+  },
+  "education": [
+    {
+      "school": "Saint Petersburg State University",
+      "degree": "Master's degree",
+      "field": "International Relations",
+      "location": "Saint Petersburg, Russia",
+      "period": { "start": "2021-09", "end": "2023-06" }
+    },
+    {
+      "school": "Saint Petersburg State University",
+      "degree": "Bachelor's degree",
+      "field": "History",
+      "location": "Saint Petersburg, Russia",
+      "period": { "start": "2017-09", "end": "2021-06" }
+    }
+  ],
+  "courses": [
+    {
+      "name": "Build Responsive Real-World Websites with HTML and CSS",
+      "issuer": "Udemy",
+      "completed": "2026-06"
+    },
+    {
+      "name": "The Complete JavaScript Course: From Zero to Expert",
+      "issuer": "Udemy",
+      "completed": "2026-05"
+    },
+    {
+      "name": "The Complete SQL Bootcamp: Go from Zero to Hero",
+      "issuer": "Udemy",
+      "completed": "2022-02"
+    }
+  ],
+  "languages": [
+    { "name": "Russian", "level": "C2", "label": "Native" },
+    { "name": "English", "level": "C1", "label": "Advanced" },
+    { "name": "Estonian", "level": "B2", "label": "Upper intermediate" }
+  ]
+}

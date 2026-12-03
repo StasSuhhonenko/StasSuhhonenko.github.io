@@ -1,17 +1,19 @@
 import type { Course, Education as EducationEntry } from '../data/types.ts'
+import { useLanguage } from '../i18n/language-context.ts'
 import { formatPeriod, formatYearMonth } from '../lib/dates.ts'
 import { Section } from './Section.tsx'
 
 type EducationProps = {
   entries: EducationEntry[]
   courses: Course[]
-  locale: string
 }
 
 /** Degrees, then a short list of completed courses. */
-export function Education({ entries, courses, locale }: EducationProps) {
+export function Education({ entries, courses }: EducationProps) {
+  const { lang, labels } = useLanguage()
+
   return (
-    <Section id="education" title="Education">
+    <Section id="education" title={labels.sections.education}>
       <div className="divide-y divide-slate-100">
         {entries.map((entry) => (
           <article
@@ -23,7 +25,7 @@ export function Education({ entries, courses, locale }: EducationProps) {
                 {entry.degree}, {entry.field}
               </h3>
               <p className="text-sm text-slate-500 tabular-nums">
-                {formatPeriod(entry.period, locale, 'present')}
+                {formatPeriod(entry.period, lang, labels.present)}
               </p>
             </div>
             <p className="mt-1 text-slate-600">
@@ -37,7 +39,7 @@ export function Education({ entries, courses, locale }: EducationProps) {
 
       {courses.length > 0 && (
         <>
-          <h3 className="mt-8 font-semibold text-slate-900">Courses</h3>
+          <h3 className="mt-8 font-semibold text-slate-900">{labels.courses}</h3>
           <ul className="mt-3 space-y-2">
             {courses.map((course) => (
               <li
@@ -49,7 +51,7 @@ export function Education({ entries, courses, locale }: EducationProps) {
                   <span className="text-slate-400"> · {course.issuer}</span>
                 </span>
                 <span className="text-sm text-slate-500 tabular-nums">
-                  {formatYearMonth(course.completed, locale)}
+                  {formatYearMonth(course.completed, lang)}
                 </span>
               </li>
             ))}

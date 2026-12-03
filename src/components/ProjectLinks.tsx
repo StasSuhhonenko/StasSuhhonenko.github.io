@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import type { Project } from '../data/types.ts'
+import { useLanguage } from '../i18n/language-context.ts'
 import { GithubIcon } from './BrandIcons.tsx'
 
 type ProjectLinksProps = {
@@ -16,11 +17,12 @@ type ProjectLinksProps = {
  * unique ("Code – Project-X") without changing what sighted visitors see.
  */
 export function ProjectLinks({ project, className = '' }: ProjectLinksProps) {
+  const { labels } = useLanguage()
   const { name, codeUrl, liveUrl } = project
 
   const links = [
-    codeUrl && { href: codeUrl, label: 'Code', Icon: GithubIcon },
-    liveUrl && { href: liveUrl, label: 'Live', Icon: ArrowUpRight },
+    codeUrl && { href: codeUrl, label: labels.code, Icon: GithubIcon },
+    liveUrl && { href: liveUrl, label: labels.live, Icon: ArrowUpRight },
   ].filter((link) => !!link)
 
   if (links.length === 0) return null

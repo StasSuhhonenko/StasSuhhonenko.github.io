@@ -1,4 +1,5 @@
 import type { Project } from '../data/types.ts'
+import { useLanguage } from '../i18n/language-context.ts'
 import { ProjectLinks } from './ProjectLinks.tsx'
 import { Section } from './Section.tsx'
 import { TagList } from './TagList.tsx'
@@ -10,15 +11,17 @@ type ProjectsProps = {
 
 /** Featured projects as large cards, then course projects as a compact list. */
 export function Projects({ featured, course }: ProjectsProps) {
+  const { labels } = useLanguage()
+
   return (
-    <Section id="projects" title="Projects">
+    <Section id="projects" title={labels.sections.projects}>
       <div className="space-y-6">
         {featured.map((project) => (
           <FeaturedCard key={project.name} project={project} />
         ))}
       </div>
 
-      <h3 className="mt-10 font-semibold text-slate-900">Course projects</h3>
+      <h3 className="mt-10 font-semibold text-slate-900">{labels.courseProjects}</h3>
       <ul className="mt-2 divide-y divide-slate-100">
         {course.map((project) => (
           <li key={project.name} className="py-4 last:pb-0">
@@ -42,12 +45,14 @@ export function Projects({ featured, course }: ProjectsProps) {
  * the title, so it looks finished before the screenshots exist.
  */
 function FeaturedCard({ project }: { project: Project }) {
+  const { labels } = useLanguage()
+
   return (
     <article className="overflow-hidden rounded-xl bg-slate-50 ring-1 ring-slate-200">
       {project.image && (
         <img
           src={project.image}
-          alt={`Screenshot of ${project.name}`}
+          alt={labels.screenshotOf(project.name)}
           loading="lazy"
           className="aspect-video w-full border-b border-slate-200 object-cover"
         />

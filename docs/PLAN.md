@@ -84,7 +84,7 @@ has no brand logos.
 - [x] 2. Data types + draft English content
 - [x] 3. Header + About
 - [x] 4. Skills / Experience / Projects / Education / Languages
-- [ ] 5. Language switch (EN / ET / RU)
+- [x] 5. Language switch (EN / ET / RU)
 - [ ] 6. Dark mode
 - [ ] 7. Print / PDF
 - [ ] 8. Vitest in CI (language files share one shape, language detection order, renders with and
