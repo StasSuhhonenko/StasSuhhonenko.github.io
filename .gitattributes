@@ -1,0 +1,5 @@
+# Keep LF line endings in the repo and the working copy (matches Prettier and CI on Linux).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary

@@ -1,0 +1,92 @@
+# Resume Page — Plan
+
+Agreed decisions and milestones for this site. Update the checklist as milestones land.
+
+## Goal
+
+A one-page **resume + portfolio hybrid** for recruiters and hiring managers in Estonia.
+Headline: **Full-Stack Developer**. Live at <https://stassuhhonenko.github.io/>.
+
+## Content
+
+- **Source:** a draft English master assembled from the RxResume exports (frontend, database,
+  infrastructure) plus the projects, converted once into our own TypeScript type — no RxResume
+  metadata, no HTML strings. The JSON files in this repo are the single source of truth.
+- Draft prose is marked `TODO: rewrite`; the owner rewrites it in their own, more confident words.
+- **Languages:** English, Estonian, Russian — one resume file per language plus a small typed set
+  of UI labels. ET/RU start as copies of EN; they are translated only once EN is final, then
+  proofread by the owner.
+- **Sections, in order:** Header → About → Skills → Experience → Projects → Education → Languages.
+  - Header: name, headline, optional photo (layout works with and without), email, LinkedIn,
+    GitHub, city, language switch, theme toggle, PDF button.
+  - Skills grouped: Frontend / Backend / Databases / DevOps & Tools. No "learning" labels.
+  - Empty RxResume sections (interests, awards, …) are dropped.
+- **Public contact details:** email, LinkedIn, GitHub, city. **No** phone, street address,
+  or contact form.
+
+### Projects
+
+Featured (large cards: screenshot, pitch, tags, Code / Live):
+
+1. **Project-X** — Live: <https://broken-mirror-native.vercel.app/>. Shows the Broken Mirror port
+   with the credit: _"Port of Flash Trek: Broken Mirror, with the kind permission of its creator,
+   Vex Xiang."_ (Permission screenshot belongs in the Project-X repo's `docs/`, not here.)
+2. **Translatio Imperii** — Live: <https://translatio-imperii.vercel.app/>
+3. **This resume site**
+
+Course projects (compact row: title, tags, links):
+
+4. **Forkify** — Live: <https://forkify-suhhonenko.netlify.app/>
+5. **Omnifood** — Live: <https://omnifoodlearningprojectstas.netlify.app/>
+6. **UsePopcorn** — Code only for now (deploying it later is a CI/CD exercise).
+
+## Behaviour
+
+- **Language:** page-wide switch, chosen by `?lang=` URL param → saved choice (`localStorage`)
+  → browser language → English. Built with React Context, no i18n library.
+- **Theme:** light/dark, follows the system by default, user toggle overrides (`.dark` class on
+  `<html>`).
+- **PDF:** a "Download PDF" button opens the print dialog with a print stylesheet — always matches
+  the current page and language.
+- **Link previews:** Open Graph / meta tags so the link previews nicely on LinkedIn and in chats.
+- **No analytics** in v1.
+
+## Look
+
+"Startup / Upbeat": medium sans-serif, light-grey text and backgrounds, rounded elements.
+Font **Inter** (self-hosted via `@fontsource`, covers Estonian and Cyrillic). Accent **indigo**.
+
+## Stack & tooling
+
+- Vite + React + TypeScript, Tailwind CSS v4 (`@tailwindcss/vite`, tokens in `@theme`).
+- **pnpm** (version pinned in `package.json` → `packageManager`).
+- **Oxlint** (no ESLint), **Prettier** (+ Tailwind class sorting), **Vitest**.
+
+## Git & CI/CD
+
+- Repo `StasSuhhonenko/StasSuhhonenko.github.io` (public). Git auth via the existing
+  VS Code / Git Credential Manager login; no GitHub CLI.
+- One **feature branch + pull request per feature**. Claude branches, commits and pushes; the
+  owner opens the PR, reviews it, watches CI and merges.
+- **CI** (`.github/workflows/ci.yml`, on every PR): Oxlint, Prettier check, type-check, build
+  (+ tests from milestone 8).
+- **CD** (`.github/workflows/deploy.yml`, on every push to `main`): build → GitHub Pages.
+- **Branch protection** on `main`: merging requires a PR with the `checks` job passing.
+
+## Milestones
+
+- [ ] 1. Skeleton + pipeline: Vite/TS/Tailwind/Oxlint/Prettier, CI + deploy workflows, live
+      placeholder page, this plan
+- [ ] 2. Data types + draft English content
+- [ ] 3. Header + About
+- [ ] 4. Skills / Experience / Projects / Education / Languages
+- [ ] 5. Language switch (EN / ET / RU)
+- [ ] 6. Dark mode
+- [ ] 7. Print / PDF
+- [ ] 8. Vitest in CI (language files share one shape, language detection order, renders with and
+      without photo) + branch protection on `main`
+- [ ] 9. Final English text, then Estonian and Russian translations
+
+## Needed from the owner
+
+Photo, LinkedIn URL, project screenshots (or taken from the live sites), rewritten English text.

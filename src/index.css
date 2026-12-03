@@ -1,0 +1,14 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Tailwind v4 reads these and generates utilities from them,
+ * e.g. --color-accent-500 becomes `bg-accent-500`, `text-accent-500`, ...
+ * Milestone 6 (dark mode) and the Inter font are added on top of this later.
+ */
+@theme {
+  --color-accent-50: var(--color-indigo-50);
+  --color-accent-100: var(--color-indigo-100);
+  --color-accent-500: var(--color-indigo-500);
+  --color-accent-600: var(--color-indigo-600);
+  --color-accent-700: var(--color-indigo-700);
+}
