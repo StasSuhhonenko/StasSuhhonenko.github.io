@@ -37,3 +37,11 @@ live site.
 
 - [ ] Keep the Courses list? (It came from the database / infrastructure exports.)
 - [ ] Course names and completion months are correct
+
+## Page labels (Estonian and Russian)
+
+The site's own words — section headings, "present", "Code" / "Live" and so on — live in
+[`src/i18n/labels.ts`](../src/i18n/labels.ts) and are already translated. Proofread them:
+
+- [ ] Estonian labels (e.g. "Minust", "Töökogemus", "tänaseni", "Demo")
+- [ ] Russian labels (e.g. "Обо мне", "Опыт работы", "по настоящее время", "Демо")

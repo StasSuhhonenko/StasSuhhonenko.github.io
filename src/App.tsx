@@ -5,22 +5,22 @@ import { Header } from './components/Header.tsx'
 import { Languages } from './components/Languages.tsx'
 import { Projects } from './components/Projects.tsx'
 import { Skills } from './components/Skills.tsx'
-import { resumeEn } from './data/resume.ts'
+import { useLanguage } from './i18n/language-context.ts'
 
 function App() {
-  // Milestone 5 replaces these with the chosen language and its resume.
-  const locale = 'en'
-  const resume = resumeEn
+  // The resume in the current language. Switching language gives a new
+  // `resume`, and React re-renders the sections with it.
+  const { resume } = useLanguage()
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20">
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
       <Header basics={resume.basics} />
       <main className="mt-12 space-y-6 sm:mt-16">
         <About paragraphs={resume.about} />
         <Skills groups={resume.skills} />
-        <Experience entries={resume.experience} locale={locale} />
+        <Experience entries={resume.experience} />
         <Projects featured={resume.projects.featured} course={resume.projects.course} />
-        <Education entries={resume.education} courses={resume.courses} locale={locale} />
+        <Education entries={resume.education} courses={resume.courses} />
         <Languages languages={resume.languages} />
       </main>
     </div>
