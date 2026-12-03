@@ -12,7 +12,8 @@ Headline: **Full-Stack Developer**. Live at <https://stassuhhonenko.github.io/>.
 - **Source:** a draft English master assembled from the RxResume exports (frontend, database,
   infrastructure) plus the projects, converted once into our own TypeScript type — no RxResume
   metadata, no HTML strings. The JSON files in this repo are the single source of truth.
-- Draft prose is marked `TODO: rewrite`; the owner rewrites it in their own, more confident words.
+- Draft prose is tracked in [`CONTENT-TODO.md`](CONTENT-TODO.md) (not inside the JSON, so "TODO"
+  never shows on the live site); the owner rewrites it in their own, more confident words.
 - **Languages:** English, Estonian, Russian — one resume file per language plus a small typed set
   of UI labels. ET/RU start as copies of EN; they are translated only once EN is final, then
   proofread by the owner.
@@ -20,7 +21,8 @@ Headline: **Full-Stack Developer**. Live at <https://stassuhhonenko.github.io/>.
   - Header: name, headline, optional photo (layout works with and without), email, LinkedIn,
     GitHub, city, language switch, theme toggle, PDF button.
   - Skills grouped: Frontend / Backend / Databases / DevOps & Tools. No "learning" labels.
-  - Empty RxResume sections (interests, awards, …) are dropped.
+  - Education includes a short **Courses** list (Udemy certificates from the exports).
+  - Empty RxResume sections (interests, awards, …) and soft-skill tags are dropped.
 - **Public contact details:** email, LinkedIn, GitHub, city. **No** phone, street address,
   or contact form.
 
@@ -75,7 +77,7 @@ Font **Inter** (self-hosted via `@fontsource`, covers Estonian and Cyrillic). Ac
 
 ## Milestones
 
-- [ ] 1. Skeleton + pipeline: Vite/TS/Tailwind/Oxlint/Prettier, CI + deploy workflows, live
+- [x] 1. Skeleton + pipeline: Vite/TS/Tailwind/Oxlint/Prettier, CI + deploy workflows, live
       placeholder page, this plan
 - [ ] 2. Data types + draft English content
 - [ ] 3. Header + About
