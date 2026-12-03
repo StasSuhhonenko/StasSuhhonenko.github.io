@@ -57,6 +57,8 @@ Course projects (compact row: title, tags, links):
 
 "Startup / Upbeat": medium sans-serif, light-grey text and backgrounds, rounded elements.
 Font **Inter** (self-hosted via `@fontsource`, covers Estonian and Cyrillic). Accent **indigo**.
+Icons: **Lucide**, plus GitHub / LinkedIn logos copied from **Tabler Icons** (MIT) because Lucide
+has no brand logos.
 
 ## Stack & tooling
 
@@ -79,8 +81,8 @@ Font **Inter** (self-hosted via `@fontsource`, covers Estonian and Cyrillic). Ac
 
 - [x] 1. Skeleton + pipeline: Vite/TS/Tailwind/Oxlint/Prettier, CI + deploy workflows, live
       placeholder page, this plan
-- [ ] 2. Data types + draft English content
-- [ ] 3. Header + About
+- [x] 2. Data types + draft English content
+- [x] 3. Header + About
 - [ ] 4. Skills / Experience / Projects / Education / Languages
 - [ ] 5. Language switch (EN / ET / RU)
 - [ ] 6. Dark mode

@@ -3,12 +3,28 @@
 /*
  * Design tokens. Tailwind v4 reads these and generates utilities from them,
  * e.g. --color-accent-500 becomes `bg-accent-500`, `text-accent-500`, ...
- * Milestone 6 (dark mode) and the Inter font are added on top of this later.
+ * Dark mode (milestone 6) is added on top of this later.
  */
 @theme {
+  /*
+   * Inter, self-hosted: the font files come from @fontsource-variable/inter
+   * (imported in main.tsx), not from Google's servers. Its CSS splits the font
+   * by alphabet, so a browser only downloads the Latin, Latin Extended
+   * (Estonian õ, š, ž) or Cyrillic files a page actually uses.
+   * Overriding --font-sans makes Inter the default font of the whole page.
+   */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
   --color-accent-50: var(--color-indigo-50);
   --color-accent-100: var(--color-indigo-100);
   --color-accent-500: var(--color-indigo-500);
   --color-accent-600: var(--color-indigo-600);
   --color-accent-700: var(--color-indigo-700);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-slate-50);
+    color: var(--color-slate-700);
+  }
 }
