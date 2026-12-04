@@ -1,5 +1,4 @@
 import type { Language } from '../data/types.ts'
-import { useLanguage } from '../i18n/language-context.ts'
 import { Section } from './Section.tsx'
 
 type LanguagesProps = {
@@ -8,10 +7,8 @@ type LanguagesProps = {
 
 /** Spoken languages as small tiles: name, level description and CEFR badge. */
 export function Languages({ languages }: LanguagesProps) {
-  const { labels } = useLanguage()
-
   return (
-    <Section id="languages" title={labels.sections.languages}>
+    <Section id="languages">
       <ul className="grid gap-3 sm:grid-cols-3">
         {languages.map((language) => (
           <li

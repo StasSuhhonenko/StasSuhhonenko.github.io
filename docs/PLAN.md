@@ -50,6 +50,9 @@ Course projects (compact row: title, tags, links):
   `<html>`).
 - **PDF:** a "Download PDF" button opens the print dialog with a print stylesheet — always matches
   the current page and language.
+- **Navigation:** a sticky bar with links to every section (current one highlighted) and the
+  language / theme / PDF controls; `#section` links are shareable. Below 768px the links fold
+  into a full-screen menu (a modal `<dialog>`). Hidden in print.
 - **Link previews:** Open Graph / meta tags so the link previews nicely on LinkedIn and in chats.
 - **No analytics** in v1.
 
@@ -87,9 +90,11 @@ has no brand logos.
 - [x] 5. Language switch (EN / ET / RU)
 - [x] 6. Dark mode
 - [x] 7. Print / PDF
-- [ ] 8. Vitest in CI (language files share one shape, language detection order, renders with and
+- [x] 8. Sticky navigation: section links + page controls in one bar, current section highlighted,
+      full-screen menu on phones, skip link
+- [ ] 9. Vitest in CI (language files share one shape, language detection order, renders with and
       without photo) + branch protection on `main`
-- [ ] 9. Final English text, then Estonian and Russian translations
+- [ ] 10. Final English text, then Estonian and Russian translations
 
 ## Needed from the owner
 

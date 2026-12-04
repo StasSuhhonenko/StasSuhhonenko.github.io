@@ -2,7 +2,7 @@
 
 Every prose passage in [`src/data/resume.en.json`](../src/data/resume.en.json) is a **draft**
 assembled from the RxResume exports. Rewrite each one in your own, confident words, then tick it.
-Estonian and Russian are translated only after every box here is ticked (milestone 9).
+Estonian and Russian are translated only after every box here is ticked (milestone 10).
 
 The draft markers live here rather than inside the JSON so that "TODO" text never appears on the
 live site.
@@ -47,3 +47,5 @@ The site's own words — section headings, "present", "Code" / "Live" and so on 
 - [ ] Russian labels (e.g. "Обо мне", "Опыт работы", "по настоящее время", "Демо")
 - [ ] "Dark theme" button name: "Tume teema" / "Тёмная тема"
 - [ ] "Save as PDF" button: "Salvesta PDF-ina" / "Сохранить в PDF"
+- [ ] Navigation: "Jaotised" / "Разделы" (Sections), "Sulge menüü" / "Закрыть меню" (Close menu),
+      "Liigu sisu juurde" / "Перейти к содержанию" (Skip to content)

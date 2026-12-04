@@ -13,7 +13,7 @@ export function Education({ entries, courses }: EducationProps) {
   const { lang, labels } = useLanguage()
 
   return (
-    <Section id="education" title={labels.sections.education}>
+    <Section id="education">
       <div className="divide-divider divide-y">
         {entries.map((entry) => (
           <article

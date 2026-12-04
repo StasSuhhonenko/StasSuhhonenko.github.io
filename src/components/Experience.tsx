@@ -12,7 +12,7 @@ export function Experience({ entries }: ExperienceProps) {
   const { lang, labels } = useLanguage()
 
   return (
-    <Section id="experience" title={labels.sections.experience}>
+    <Section id="experience">
       <div className="divide-divider divide-y">
         {entries.map((job) => (
           <article
