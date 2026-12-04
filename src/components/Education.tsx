@@ -18,7 +18,7 @@ export function Education({ entries, courses }: EducationProps) {
         {entries.map((entry) => (
           <article
             key={`${entry.degree}-${entry.period.start}`}
-            className="py-5 first:pt-0 last:pb-0"
+            className="break-inside-avoid py-5 first:pt-0 last:pb-0 print:py-3"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h3 className="text-heading font-semibold">

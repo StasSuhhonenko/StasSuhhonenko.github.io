@@ -65,36 +65,79 @@
     color-scheme: light;
   }
 
-  .dark {
-    /* ...or dark. */
-    color-scheme: dark;
+  /*
+   * `@media screen`: the dark theme only exists on screen. A printout or PDF
+   * always uses the light colours, whichever theme the visitor picked.
+   */
+  @media screen {
+    .dark {
+      /* ...or dark. */
+      color-scheme: dark;
 
-    --color-page: var(--color-slate-950);
-    --color-card: var(--color-slate-900);
-    --color-inset: var(--color-slate-950);
+      --color-page: var(--color-slate-950);
+      --color-card: var(--color-slate-900);
+      --color-inset: var(--color-slate-950);
 
-    --color-line: var(--color-slate-800);
-    --color-divider: var(--color-slate-800);
+      --color-line: var(--color-slate-800);
+      --color-divider: var(--color-slate-800);
 
-    --color-heading: var(--color-slate-50);
-    --color-strong: var(--color-slate-100);
-    --color-body: var(--color-slate-200);
-    --color-prose: var(--color-slate-300);
-    --color-muted: var(--color-slate-400);
-    --color-faint: var(--color-slate-500);
+      --color-heading: var(--color-slate-50);
+      --color-strong: var(--color-slate-100);
+      --color-body: var(--color-slate-200);
+      --color-prose: var(--color-slate-300);
+      --color-muted: var(--color-slate-400);
+      --color-faint: var(--color-slate-500);
 
-    /*
-     * Lighter accent shades: dark indigo text would be hard to read on dark grey.
-     * --color-brand-fill stays as it is: white text needs the darker indigo behind it.
-     */
-    --color-brand: var(--color-accent-400);
-    --color-brand-hover: var(--color-accent-300);
-    --color-tag: var(--color-accent-950);
-    --color-tag-ink: var(--color-accent-200);
+      /*
+       * Lighter accent shades: dark indigo text would be hard to read on dark grey.
+       * --color-brand-fill stays as it is: white text needs the darker indigo behind it.
+       */
+      --color-brand: var(--color-accent-400);
+      --color-brand-hover: var(--color-accent-300);
+      --color-tag: var(--color-accent-950);
+      --color-tag-ink: var(--color-accent-200);
+    }
   }
 
   body {
     background-color: var(--color-page);
     color: var(--color-body);
+  }
+
+  /*
+   * Print / "Save as PDF". The layout tweaks live on the components as `print:`
+   * classes; these are the page-wide settings.
+   */
+  @media print {
+    :root {
+      /* White paper instead of the light-grey page background. */
+      --color-page: var(--color-white);
+      /*
+       * Tailwind computes every spacing class (p-6, gap-2, mt-4, line heights
+       * like text-base/7, ...) from this one variable: `calc(var(--spacing) * 6)`.
+       * Lowering it from 0.25rem tightens the whole page at once.
+       */
+      --spacing: 0.2rem;
+    }
+
+    html {
+      /*
+       * Every size on the page is in rem, so a smaller root font shrinks the
+       * whole layout evenly: 12.5px ≈ 9.5pt, a usual resume text size.
+       */
+      font-size: 12.5px;
+      /*
+       * Browsers skip background colours when printing unless told otherwise —
+       * the CEFR badges (white text on indigo) would print as invisible white
+       * text on white. `exact` keeps the backgrounds.
+       */
+      print-color-adjust: exact;
+    }
+  }
+
+  /* A4 (the paper size in Estonia and the rest of Europe) with modest margins. */
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
   }
 }

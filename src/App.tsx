@@ -13,9 +13,9 @@ function App() {
   const { resume } = useLanguage()
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12 print:max-w-none print:p-0">
       <Header basics={resume.basics} />
-      <main className="mt-12 space-y-6 sm:mt-16">
+      <main className="mt-12 space-y-6 sm:mt-16 print:mt-8 print:space-y-7">
         <About paragraphs={resume.about} />
         <Skills groups={resume.skills} />
         <Experience entries={resume.experience} />

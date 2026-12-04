@@ -86,7 +86,7 @@ has no brand logos.
 - [x] 4. Skills / Experience / Projects / Education / Languages
 - [x] 5. Language switch (EN / ET / RU)
 - [x] 6. Dark mode
-- [ ] 7. Print / PDF
+- [x] 7. Print / PDF
 - [ ] 8. Vitest in CI (language files share one shape, language detection order, renders with and
       without photo) + branch protection on `main`
 - [ ] 9. Final English text, then Estonian and Russian translations

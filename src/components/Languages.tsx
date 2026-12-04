@@ -16,7 +16,7 @@ export function Languages({ languages }: LanguagesProps) {
         {languages.map((language) => (
           <li
             key={language.name}
-            className="bg-inset ring-line flex items-center justify-between gap-3 rounded-xl p-4 ring-1"
+            className="bg-inset ring-line border-line flex break-inside-avoid items-center justify-between gap-3 rounded-xl p-4 ring-1 print:border print:ring-0"
           >
             <div>
               <p className="text-heading font-semibold">{language.name}</p>

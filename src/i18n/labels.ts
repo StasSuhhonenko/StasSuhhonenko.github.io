@@ -24,6 +24,8 @@ export type Labels = {
   language: string
   /** Name of the dark-theme toggle button. */
   darkTheme: string
+  /** The button that opens the print dialog. */
+  savePdf: string
 }
 
 export const labels = {
@@ -44,6 +46,7 @@ export const labels = {
     screenshotOf: (name) => `Screenshot of ${name}`,
     language: 'Language',
     darkTheme: 'Dark theme',
+    savePdf: 'Save as PDF',
   },
   et: {
     sections: {
@@ -62,6 +65,7 @@ export const labels = {
     screenshotOf: (name) => `Ekraanipilt: ${name}`,
     language: 'Keel',
     darkTheme: 'Tume teema',
+    savePdf: 'Salvesta PDF-ina',
   },
   ru: {
     sections: {
@@ -80,5 +84,6 @@ export const labels = {
     screenshotOf: (name) => `Скриншот: ${name}`,
     language: 'Язык',
     darkTheme: 'Тёмная тема',
+    savePdf: 'Сохранить в PDF',
   },
 } satisfies Record<Lang, Labels>

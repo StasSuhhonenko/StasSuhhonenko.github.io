@@ -1,7 +1,9 @@
 import { Mail, MapPin } from 'lucide-react'
 import type { Basics } from '../data/types.ts'
 import { GithubIcon, LinkedinIcon } from './BrandIcons.tsx'
+import { shortUrl } from '../lib/url.ts'
 import { LanguageSwitch } from './LanguageSwitch.tsx'
+import { PdfButton } from './PdfButton.tsx'
 import { ThemeToggle } from './ThemeToggle.tsx'
 
 type HeaderProps = {
@@ -15,23 +17,39 @@ type HeaderProps = {
  * looks finished either way. On phones everything is centred and stacked; from
  * the `sm` breakpoint up, the photo sits to the left of the text.
  *
- * Above it, a toolbar row for page controls: the language switch and theme
- * toggle now, the PDF button in milestone 7.
+ * Above it, a toolbar row for page controls: language switch, theme toggle and
+ * PDF button. It is hidden in print — buttons are useless on paper.
+ *
+ * In print, the contact links lose their pill look and show their address
+ * ("linkedin.com/in/…") instead of the word "LinkedIn".
  */
 export function Header({ basics }: HeaderProps) {
   const { name, headline, location, email, linkedin, github, photo } = basics
 
   const links = [
-    { href: `mailto:${email}`, label: email, Icon: Mail, external: false },
-    { href: linkedin, label: 'LinkedIn', Icon: LinkedinIcon, external: true },
-    { href: github, label: 'GitHub', Icon: GithubIcon, external: true },
+    { href: `mailto:${email}`, label: email, printLabel: email, Icon: Mail, external: false },
+    {
+      href: linkedin,
+      label: 'LinkedIn',
+      printLabel: shortUrl(linkedin),
+      Icon: LinkedinIcon,
+      external: true,
+    },
+    {
+      href: github,
+      label: 'GitHub',
+      printLabel: shortUrl(github),
+      Icon: GithubIcon,
+      external: true,
+    },
   ]
 
   return (
     <header>
-      <div className="mb-10 flex items-center justify-end gap-2 sm:mb-12">
+      <div className="mb-10 flex items-center justify-end gap-2 sm:mb-12 print:hidden">
         <LanguageSwitch />
         <ThemeToggle />
+        <PdfButton />
       </div>
 
       <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:gap-8 sm:text-left">
@@ -55,18 +73,19 @@ export function Header({ basics }: HeaderProps) {
             {location}
           </p>
 
-          <ul className="mt-5 flex flex-wrap justify-center gap-2 sm:justify-start">
-            {links.map(({ href, label, Icon, external }) => (
+          <ul className="mt-5 flex flex-wrap justify-center gap-2 sm:justify-start print:mt-3 print:gap-x-5">
+            {links.map(({ href, label, printLabel, Icon, external }) => (
               <li key={href}>
                 <a
                   href={href}
                   // External sites open in a new tab so the resume stays open.
                   // rel="noreferrer" stops the new tab from controlling this one.
                   {...(external && { target: '_blank', rel: 'noreferrer' })}
-                  className="hover:text-brand-hover hover:ring-brand focus-visible:outline-brand bg-card text-body ring-line inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium shadow-sm ring-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="hover:text-brand-hover hover:ring-brand focus-visible:outline-brand bg-card text-body ring-line inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium shadow-sm ring-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 print:p-0 print:shadow-none print:ring-0"
                 >
                   <Icon aria-hidden="true" className="size-4 shrink-0" />
-                  {label}
+                  <span className="print:hidden">{label}</span>
+                  <span className="hidden print:inline">{printLabel}</span>
                 </a>
               </li>
             ))}
