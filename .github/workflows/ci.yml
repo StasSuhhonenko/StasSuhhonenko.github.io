@@ -1,5 +1,5 @@
 # CI = "Continuous Integration": checks every pull request before it can be merged.
-# Later, branch protection on `main` will require the `checks` job below to pass.
+# Branch protection on `main` requires the `checks` job below to pass before merging.
 name: CI
 
 on:
@@ -30,4 +30,5 @@ jobs:
       - run: pnpm lint
       - run: pnpm format:check
       - run: pnpm typecheck
+      - run: pnpm test
       - run: pnpm build
