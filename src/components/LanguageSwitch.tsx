@@ -14,7 +14,7 @@ export function LanguageSwitch() {
     <div
       role="group"
       aria-label={labels.language}
-      className="inline-flex rounded-full bg-white p-1 shadow-sm ring-1 ring-slate-200"
+      className="bg-card ring-line inline-flex rounded-full p-1 shadow-sm ring-1"
     >
       {LANGUAGES.map((code) => {
         const active = code === lang
@@ -25,8 +25,8 @@ export function LanguageSwitch() {
             lang={code}
             aria-pressed={active}
             onClick={() => setLang(code)}
-            className={`focus-visible:outline-accent-600 rounded-full px-3 py-1 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
-              active ? 'bg-accent-600 text-white' : 'hover:text-accent-700 text-slate-500'
+            className={`focus-visible:outline-brand rounded-full px-3 py-1 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
+              active ? 'bg-brand-fill text-white' : 'hover:text-brand-hover text-muted'
             }`}
           >
             {code.toUpperCase()}

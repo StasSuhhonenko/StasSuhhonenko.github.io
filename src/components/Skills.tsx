@@ -16,7 +16,7 @@ export function Skills({ groups }: SkillsProps) {
       <div className="grid gap-6 sm:grid-cols-2">
         {groups.map((group) => (
           <div key={group.name}>
-            <h3 className="font-semibold text-slate-900">{group.name}</h3>
+            <h3 className="text-heading font-semibold">{group.name}</h3>
             <TagList tags={group.skills} className="mt-3" />
           </div>
         ))}

@@ -13,8 +13,8 @@ export function About({ paragraphs }: AboutProps) {
 
   return (
     <Section id="about" title={labels.sections.about}>
-      <div className="space-y-4 text-base/7 text-slate-600">
-        <p className="text-lg/8 font-medium text-slate-800">{pitch}</p>
+      <div className="text-prose space-y-4 text-base/7">
+        <p className="text-strong text-lg/8 font-medium">{pitch}</p>
         {rest.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}

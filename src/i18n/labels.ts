@@ -22,6 +22,8 @@ export type Labels = {
   screenshotOf: (projectName: string) => string
   /** Accessible name of the language switch. */
   language: string
+  /** Name of the dark-theme toggle button. */
+  darkTheme: string
 }
 
 export const labels = {
@@ -41,6 +43,7 @@ export const labels = {
     live: 'Live',
     screenshotOf: (name) => `Screenshot of ${name}`,
     language: 'Language',
+    darkTheme: 'Dark theme',
   },
   et: {
     sections: {
@@ -58,6 +61,7 @@ export const labels = {
     live: 'Demo',
     screenshotOf: (name) => `Ekraanipilt: ${name}`,
     language: 'Keel',
+    darkTheme: 'Tume teema',
   },
   ru: {
     sections: {
@@ -75,5 +79,6 @@ export const labels = {
     live: 'Демо',
     screenshotOf: (name) => `Скриншот: ${name}`,
     language: 'Язык',
+    darkTheme: 'Тёмная тема',
   },
 } satisfies Record<Lang, Labels>

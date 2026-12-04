@@ -21,14 +21,14 @@ export function Projects({ featured, course }: ProjectsProps) {
         ))}
       </div>
 
-      <h3 className="mt-10 font-semibold text-slate-900">{labels.courseProjects}</h3>
-      <ul className="mt-2 divide-y divide-slate-100">
+      <h3 className="text-heading mt-10 font-semibold">{labels.courseProjects}</h3>
+      <ul className="divide-divider mt-2 divide-y">
         {course.map((project) => (
           <li key={project.name} className="py-4 last:pb-0">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <h4 className="font-semibold text-slate-800">{project.name}</h4>
-                <p className="mt-1 text-sm/6 text-slate-600">{project.tagline}</p>
+                <h4 className="text-strong font-semibold">{project.name}</h4>
+                <p className="text-prose mt-1 text-sm/6">{project.tagline}</p>
               </div>
               <ProjectLinks project={project} />
             </div>
@@ -48,22 +48,22 @@ function FeaturedCard({ project }: { project: Project }) {
   const { labels } = useLanguage()
 
   return (
-    <article className="overflow-hidden rounded-xl bg-slate-50 ring-1 ring-slate-200">
+    <article className="bg-inset ring-line overflow-hidden rounded-xl ring-1">
       {project.image && (
         <img
           src={project.image}
           alt={labels.screenshotOf(project.name)}
           loading="lazy"
-          className="aspect-video w-full border-b border-slate-200 object-cover"
+          className="border-line aspect-video w-full border-b object-cover"
         />
       )}
       <div className="p-5 sm:p-6">
-        <h4 className="text-lg font-semibold text-slate-900">{project.name}</h4>
-        <p className="mt-1 font-medium text-slate-800">{project.tagline}</p>
+        <h4 className="text-heading text-lg font-semibold">{project.name}</h4>
+        <p className="text-strong mt-1 font-medium">{project.tagline}</p>
         {project.description && (
-          <p className="mt-3 text-base/7 text-slate-600">{project.description}</p>
+          <p className="text-prose mt-3 text-base/7">{project.description}</p>
         )}
-        {project.credit && <p className="mt-3 text-sm text-slate-500 italic">{project.credit}</p>}
+        {project.credit && <p className="text-muted mt-3 text-sm italic">{project.credit}</p>}
         <TagList tags={project.tags} className="mt-4" />
         <ProjectLinks project={project} className="mt-5" />
       </div>

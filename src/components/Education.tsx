@@ -14,21 +14,21 @@ export function Education({ entries, courses }: EducationProps) {
 
   return (
     <Section id="education" title={labels.sections.education}>
-      <div className="divide-y divide-slate-100">
+      <div className="divide-divider divide-y">
         {entries.map((entry) => (
           <article
             key={`${entry.degree}-${entry.period.start}`}
             className="py-5 first:pt-0 last:pb-0"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 className="font-semibold text-slate-900">
+              <h3 className="text-heading font-semibold">
                 {entry.degree}, {entry.field}
               </h3>
-              <p className="text-sm text-slate-500 tabular-nums">
+              <p className="text-muted text-sm tabular-nums">
                 {formatPeriod(entry.period, lang, labels.present)}
               </p>
             </div>
-            <p className="mt-1 text-slate-600">
+            <p className="text-prose mt-1">
               {entry.school}
               <span aria-hidden="true"> · </span>
               {entry.location}
@@ -39,18 +39,18 @@ export function Education({ entries, courses }: EducationProps) {
 
       {courses.length > 0 && (
         <>
-          <h3 className="mt-8 font-semibold text-slate-900">{labels.courses}</h3>
+          <h3 className="text-heading mt-8 font-semibold">{labels.courses}</h3>
           <ul className="mt-3 space-y-2">
             {courses.map((course) => (
               <li
                 key={course.name}
-                className="flex flex-wrap items-baseline justify-between gap-x-4 text-slate-600"
+                className="text-prose flex flex-wrap items-baseline justify-between gap-x-4"
               >
                 <span>
                   {course.name}
-                  <span className="text-slate-400"> · {course.issuer}</span>
+                  <span className="text-faint"> · {course.issuer}</span>
                 </span>
-                <span className="text-sm text-slate-500 tabular-nums">
+                <span className="text-muted text-sm tabular-nums">
                   {formatYearMonth(course.completed, lang)}
                 </span>
               </li>

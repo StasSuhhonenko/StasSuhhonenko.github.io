@@ -1,10 +1,13 @@
 @import 'tailwindcss';
 
 /*
- * Design tokens. Tailwind v4 reads these and generates utilities from them,
- * e.g. --color-accent-500 becomes `bg-accent-500`, `text-accent-500`, ...
- * Dark mode (milestone 6) is added on top of this later.
+ * `dark:` utilities apply when <html> has the `dark` class (set by the theme
+ * toggle and the small script in index.html), instead of Tailwind's default of
+ * following the system setting directly. Few components need `dark:` though:
+ * the colour roles below switch by themselves.
  */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /*
    * Inter, self-hosted: the font files come from @fontsource-variable/inter
@@ -15,16 +18,83 @@
    */
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 
+  /* The accent hue in one place: switch indigo for another Tailwind colour here. */
   --color-accent-50: var(--color-indigo-50);
-  --color-accent-100: var(--color-indigo-100);
+  --color-accent-200: var(--color-indigo-200);
+  --color-accent-300: var(--color-indigo-300);
+  --color-accent-400: var(--color-indigo-400);
   --color-accent-500: var(--color-indigo-500);
   --color-accent-600: var(--color-indigo-600);
   --color-accent-700: var(--color-indigo-700);
+  --color-accent-950: var(--color-indigo-950);
+
+  /*
+   * Colour roles, light theme. Components use these names, not raw colours:
+   * `bg-card`, `text-heading`, `ring-line`, ... The `.dark` block further down
+   * gives the same names dark values, so one class works in both themes.
+   */
+
+  /* Surfaces */
+  --color-page: var(--color-slate-50); /* page background */
+  --color-card: var(--color-white); /* section cards, buttons */
+  --color-inset: var(--color-slate-50); /* panels inside a card */
+
+  /* Lines */
+  --color-line: var(--color-slate-200); /* outlines of cards and buttons */
+  --color-divider: var(--color-slate-100); /* separators between list entries */
+
+  /* Text, strongest to faintest */
+  --color-heading: var(--color-slate-900);
+  --color-strong: var(--color-slate-800);
+  --color-body: var(--color-slate-700);
+  --color-prose: var(--color-slate-600); /* paragraphs */
+  --color-muted: var(--color-slate-500); /* dates, locations */
+  --color-faint: var(--color-slate-400);
+
+  /* Accent */
+  --color-brand: var(--color-accent-600); /* accent text, links, focus outlines */
+  --color-brand-hover: var(--color-accent-700);
+  --color-brand-fill: var(--color-accent-600); /* filled badges and buttons, white text on top */
+  --color-tag: var(--color-accent-50); /* tag background */
+  --color-tag-ink: var(--color-accent-700); /* tag text */
 }
 
 @layer base {
+  :root {
+    /* Tells the browser to draw scrollbars and form controls light... */
+    color-scheme: light;
+  }
+
+  .dark {
+    /* ...or dark. */
+    color-scheme: dark;
+
+    --color-page: var(--color-slate-950);
+    --color-card: var(--color-slate-900);
+    --color-inset: var(--color-slate-950);
+
+    --color-line: var(--color-slate-800);
+    --color-divider: var(--color-slate-800);
+
+    --color-heading: var(--color-slate-50);
+    --color-strong: var(--color-slate-100);
+    --color-body: var(--color-slate-200);
+    --color-prose: var(--color-slate-300);
+    --color-muted: var(--color-slate-400);
+    --color-faint: var(--color-slate-500);
+
+    /*
+     * Lighter accent shades: dark indigo text would be hard to read on dark grey.
+     * --color-brand-fill stays as it is: white text needs the darker indigo behind it.
+     */
+    --color-brand: var(--color-accent-400);
+    --color-brand-hover: var(--color-accent-300);
+    --color-tag: var(--color-accent-950);
+    --color-tag-ink: var(--color-accent-200);
+  }
+
   body {
-    background-color: var(--color-slate-50);
-    color: var(--color-slate-700);
+    background-color: var(--color-page);
+    color: var(--color-body);
   }
 }
