@@ -45,3 +45,4 @@ The site's own words — section headings, "present", "Code" / "Live" and so on 
 
 - [ ] Estonian labels (e.g. "Minust", "Töökogemus", "tänaseni", "Demo")
 - [ ] Russian labels (e.g. "Обо мне", "Опыт работы", "по настоящее время", "Демо")
+- [ ] "Dark theme" button name: "Tume teema" / "Тёмная тема"

@@ -35,7 +35,7 @@ export function ProjectLinks({ project, className = '' }: ProjectLinksProps) {
             href={href}
             target="_blank"
             rel="noreferrer"
-            className="hover:text-accent-700 hover:ring-accent-500 focus-visible:outline-accent-600 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-medium text-slate-700 shadow-sm ring-1 ring-slate-200 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="hover:text-brand-hover hover:ring-brand focus-visible:outline-brand bg-card text-body ring-line inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium shadow-sm ring-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             <Icon aria-hidden="true" className="size-4 shrink-0" />
             {label}

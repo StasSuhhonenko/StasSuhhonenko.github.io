@@ -9,6 +9,23 @@
       content="Stanislav Suhhonenko — Full-Stack Developer. Resume and projects."
     />
     <title>Stanislav Suhhonenko — Full-Stack Developer</title>
+    <script>
+      // Picks the theme before the page is drawn, so dark-mode visitors never see
+      // a white flash while React loads. Same rule as src/theme/useTheme.ts:
+      // the visitor's saved choice, otherwise the system setting.
+      ;(() => {
+        let saved = null
+        try {
+          saved = localStorage.getItem('theme')
+        } catch {
+          // Storage blocked: fall back to the system setting.
+        }
+        const dark =
+          saved === 'dark' ||
+          (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.toggle('dark', dark)
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
