@@ -67,7 +67,8 @@ has no brand logos.
 
 - Vite + React + TypeScript, Tailwind CSS v4 (`@tailwindcss/vite`, tokens in `@theme`).
 - **pnpm** (version pinned in `package.json` → `packageManager`).
-- **Oxlint** (no ESLint), **Prettier** (+ Tailwind class sorting), **Vitest**.
+- **Oxlint** (no ESLint), **Prettier** (+ Tailwind class sorting), **Vitest** (+ jsdom and
+  Testing Library for components; test files sit next to the code as `*.test.ts(x)`).
 
 ## Git & CI/CD
 
@@ -75,8 +76,8 @@ has no brand logos.
   VS Code / Git Credential Manager login; no GitHub CLI.
 - One **feature branch + pull request per feature**. Claude branches, commits and pushes; the
   owner opens the PR, reviews it, watches CI and merges.
-- **CI** (`.github/workflows/ci.yml`, on every PR): Oxlint, Prettier check, type-check, build
-  (+ tests from milestone 8).
+- **CI** (`.github/workflows/ci.yml`, on every PR): Oxlint, Prettier check, type-check, Vitest
+  tests, build.
 - **CD** (`.github/workflows/deploy.yml`, on every push to `main`): build → GitHub Pages.
 - **Branch protection** on `main`: merging requires a PR with the `checks` job passing.
 
@@ -92,7 +93,7 @@ has no brand logos.
 - [x] 7. Print / PDF
 - [x] 8. Sticky navigation: section links + page controls in one bar, current section highlighted,
       full-screen menu on phones, skip link
-- [ ] 9. Vitest in CI (language files share one shape, language detection order, renders with and
+- [x] 9. Vitest in CI (language files share one shape, language detection order, renders with and
       without photo) + branch protection on `main`
 - [ ] 10. Final English text, then Estonian and Russian translations
 

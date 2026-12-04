@@ -13,5 +13,7 @@ pnpm dev          # local dev server
 pnpm lint         # Oxlint
 pnpm format       # Prettier (write)
 pnpm typecheck    # TypeScript
+pnpm test         # Vitest, once (what CI runs)
+pnpm test:watch   # Vitest, re-running on every save
 pnpm build        # production build into dist/
 ```

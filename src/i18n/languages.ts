@@ -33,7 +33,7 @@ type DetectInput = {
  * 4. English.
  *
  * It takes plain values instead of reading `window` itself, so tests can call it
- * with any combination of inputs (milestone 9).
+ * with any combination of inputs (see languages.test.ts).
  */
 export function detectLanguage({ search, stored, browserLanguages }: DetectInput): Lang {
   const fromUrl = new URLSearchParams(search).get('lang')
