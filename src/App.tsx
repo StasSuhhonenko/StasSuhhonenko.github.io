@@ -8,7 +8,6 @@ import { NavBar } from './components/NavBar.tsx'
 import { Projects } from './components/Projects.tsx'
 import { Skills } from './components/Skills.tsx'
 import { MAIN_ID, SkipLink } from './components/SkipLink.tsx'
-import { PAGE_END_ID } from './hooks/useActiveSection.ts'
 import { useLanguage } from './i18n/language-context.ts'
 
 function App() {
@@ -47,8 +46,6 @@ function App() {
           <Education entries={resume.education} courses={resume.courses} />
           <Languages languages={resume.languages} />
         </main>
-        {/* Marks the end of the page for useActiveSection's "last section" rule. */}
-        <div id={PAGE_END_ID} aria-hidden="true" className="h-px" />
       </div>
     </>
   )
