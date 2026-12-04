@@ -26,6 +26,12 @@ export type Labels = {
   darkTheme: string
   /** The button that opens the print dialog. */
   savePdf: string
+  /** Name of the section navigation and of the phone menu button that opens it. */
+  sectionsNav: string
+  /** Close button of the phone menu. */
+  closeMenu: string
+  /** Keyboard-only link that jumps past the navbar to the resume. */
+  skipToContent: string
 }
 
 export const labels = {
@@ -47,6 +53,9 @@ export const labels = {
     language: 'Language',
     darkTheme: 'Dark theme',
     savePdf: 'Save as PDF',
+    sectionsNav: 'Sections',
+    closeMenu: 'Close menu',
+    skipToContent: 'Skip to content',
   },
   et: {
     sections: {
@@ -66,6 +75,9 @@ export const labels = {
     language: 'Keel',
     darkTheme: 'Tume teema',
     savePdf: 'Salvesta PDF-ina',
+    sectionsNav: 'Jaotised',
+    closeMenu: 'Sulge menüü',
+    skipToContent: 'Liigu sisu juurde',
   },
   ru: {
     sections: {
@@ -85,5 +97,8 @@ export const labels = {
     language: 'Язык',
     darkTheme: 'Тёмная тема',
     savePdf: 'Сохранить в PDF',
+    sectionsNav: 'Разделы',
+    closeMenu: 'Закрыть меню',
+    skipToContent: 'Перейти к содержанию',
   },
 } satisfies Record<Lang, Labels>

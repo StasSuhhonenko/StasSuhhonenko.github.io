@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react'
+import { useLanguage } from '../i18n/language-context.ts'
+import type { SectionId } from '../sections.ts'
 
 type SectionProps = {
-  /** Anchor id, e.g. "about" → the section is reachable at `#about`. */
-  id: string
-  title: string
+  /** e.g. "about" → the section is reachable at `#about`; its heading is `labels.sections.about`. */
+  id: SectionId
   children: ReactNode
 }
 
@@ -11,8 +12,12 @@ type SectionProps = {
  * The card every resume section sits in: a rounded panel with a small
  * accent-coloured heading. `aria-labelledby` ties the <section> to its heading,
  * so screen readers announce it as e.g. "About, region".
+ *
+ * The heading comes from the id, so a section's heading and its navbar link
+ * always use the same words.
  */
-export function Section({ id, title, children }: SectionProps) {
+export function Section({ id, children }: SectionProps) {
+  const { labels } = useLanguage()
   const headingId = `${id}-heading`
 
   return (
@@ -28,7 +33,7 @@ export function Section({ id, title, children }: SectionProps) {
         // A heading should not be left alone at the bottom of a printed page.
         className="text-brand border-line text-sm font-semibold tracking-wider uppercase print:break-after-avoid print:border-b print:pb-1.5"
       >
-        {title}
+        {labels.sections[id]}
       </h2>
       <div className="mt-4">{children}</div>
     </section>

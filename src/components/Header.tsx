@@ -2,9 +2,6 @@ import { Mail, MapPin } from 'lucide-react'
 import type { Basics } from '../data/types.ts'
 import { GithubIcon, LinkedinIcon } from './BrandIcons.tsx'
 import { shortUrl } from '../lib/url.ts'
-import { LanguageSwitch } from './LanguageSwitch.tsx'
-import { PdfButton } from './PdfButton.tsx'
-import { ThemeToggle } from './ThemeToggle.tsx'
 
 type HeaderProps = {
   basics: Basics
@@ -17,8 +14,7 @@ type HeaderProps = {
  * looks finished either way. On phones everything is centred and stacked; from
  * the `sm` breakpoint up, the photo sits to the left of the text.
  *
- * Above it, a toolbar row for page controls: language switch, theme toggle and
- * PDF button. It is hidden in print — buttons are useless on paper.
+ * The page controls (language, theme, PDF) live in the sticky NavBar above it.
  *
  * In print, the contact links lose their pill look and show their address
  * ("linkedin.com/in/…") instead of the word "LinkedIn".
@@ -46,12 +42,6 @@ export function Header({ basics }: HeaderProps) {
 
   return (
     <header>
-      <div className="mb-10 flex items-center justify-end gap-2 sm:mb-12 print:hidden">
-        <LanguageSwitch />
-        <ThemeToggle />
-        <PdfButton />
-      </div>
-
       <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:gap-8 sm:text-left">
         {photo && (
           // alt="" because the name is printed right next to the photo:

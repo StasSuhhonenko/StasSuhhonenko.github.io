@@ -105,6 +105,38 @@
   }
 
   /*
+   * When the page scrolls to one of these elements, stop 5rem short of it: the
+   * 3.5rem sticky bar plus some air. That covers both a navbar link jumping to
+   * a section (the bar never covers its heading) and a keyboard user tabbing
+   * back up through links (the focused link never hides under the bar).
+   *
+   * Why not `scroll-padding-top` on <html>, which does the same page-wide? It
+   * also applies to the phone menu: when its ✕ button got keyboard focus,
+   * Chrome treated it as "hidden under the bar" and scrolled the page behind
+   * the menu by ~380px. scroll-margin only affects the elements listed here.
+   */
+  header *,
+  main,
+  main * {
+    scroll-margin-top: 5rem;
+  }
+
+  /* Smooth scrolling, but only for visitors who haven't asked their OS for less motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /*
+   * While the phone menu is open, the page behind it doesn't scroll. `:has()`
+   * reads "html that contains an open .nav-overlay", so no JavaScript needed.
+   */
+  html:has(.nav-overlay[open]) {
+    overflow: hidden;
+  }
+
+  /*
    * Print / "Save as PDF". The layout tweaks live on the components as `print:`
    * classes; these are the page-wide settings.
    */
@@ -139,5 +171,74 @@
   @page {
     size: A4;
     margin: 14mm 14mm 16mm;
+  }
+}
+
+/*
+ * The phone menu overlay (NavMenu.tsx), styled like the Omnifood project's:
+ * full screen, the page colour at 90% with a blur, sliding in from the right.
+ * Written as plain CSS rather than utility classes because it is mostly about
+ * the <dialog>'s open/closed states and its animation.
+ */
+@layer components {
+  .nav-overlay {
+    /* Undo the browser's default dialog box (centred, bordered, padded). */
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh; /* dvh: the visible height, even with a phone's address bar showing */
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    background-color: color-mix(in oklab, var(--color-page) 90%, transparent);
+    backdrop-filter: blur(12px);
+    color: var(--color-body);
+
+    /* Closed state: off-screen to the right and transparent. */
+    opacity: 0;
+    transform: translateX(100%);
+    /*
+     * `allow-discrete` lets the browser animate the closing too: it keeps the
+     * dialog displayed (and in the top layer, `overlay`) until the slide-out
+     * has finished, instead of removing it instantly.
+     */
+    transition:
+      opacity 0.3s,
+      transform 0.3s,
+      overlay 0.3s allow-discrete,
+      display 0.3s allow-discrete;
+  }
+
+  .nav-overlay[open] {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transform: none;
+  }
+
+  /*
+   * A dialog that was `display: none` has no "before" state to animate from.
+   * @starting-style supplies one: the opening animation starts from here.
+   * Browsers without it simply show the menu, no animation, nothing broken.
+   */
+  @starting-style {
+    .nav-overlay[open] {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+  }
+
+  /* The overlay already covers everything; no extra dimming layer behind it. */
+  .nav-overlay::backdrop {
+    background: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-overlay {
+      transition: none;
+    }
   }
 }

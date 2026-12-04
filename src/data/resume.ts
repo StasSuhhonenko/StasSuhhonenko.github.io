@@ -10,6 +10,6 @@ import type { Resume } from './types.ts'
  * string belongs, fails the type-check (and therefore CI) instead of breaking
  * the page at runtime. `Record<Lang, …>` also fails if a language is missing.
  *
- * ET and RU are copies of EN until the English text is final (milestone 9).
+ * ET and RU are copies of EN until the English text is final (milestone 10).
  */
 export const resumes = { en, et, ru } satisfies Record<Lang, Resume>

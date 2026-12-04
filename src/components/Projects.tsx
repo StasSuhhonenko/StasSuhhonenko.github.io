@@ -14,7 +14,7 @@ export function Projects({ featured, course }: ProjectsProps) {
   const { labels } = useLanguage()
 
   return (
-    <Section id="projects" title={labels.sections.projects}>
+    <Section id="projects">
       <div className="space-y-6">
         {featured.map((project) => (
           <FeaturedCard key={project.name} project={project} />
