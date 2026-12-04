@@ -242,3 +242,32 @@
     }
   }
 }
+
+/*
+ * The theme switch animation (useTheme.ts, switchWithCircle). During a view
+ * transition the browser shows two snapshots of the page, old theme below and
+ * new theme on top, and by default cross-fades them. Our script animates the
+ * new one as a growing circle instead, so the default fade is switched off and
+ * the old snapshot stays fully visible underneath.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/*
+ * The toggle's new sun / moon spins in. `:active-view-transition` matches only
+ * while a view transition runs, so the icon doesn't spin on page load, and
+ * not for visitors who asked for less motion (they get no transition at all).
+ */
+@keyframes theme-icon-in {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+}
+
+:root:active-view-transition .theme-icon {
+  animation: theme-icon-in 0.5s ease-out;
+}

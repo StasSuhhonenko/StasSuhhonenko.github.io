@@ -47,7 +47,8 @@ Course projects (compact row: title, tags, links):
 - **Language:** page-wide switch, chosen by `?lang=` URL param → saved choice (`localStorage`)
   → browser language → English. Built with React Context, no i18n library.
 - **Theme:** light/dark, follows the system by default, user toggle overrides (`.dark` class on
-  `<html>`).
+  `<html>`). Clicking the toggle reveals the new theme as a circle growing from the button (View
+  Transitions API); instant without browser support or with reduced motion.
 - **PDF:** a "Download PDF" button opens the print dialog with a print stylesheet — always matches
   the current page and language.
 - **Navigation:** a sticky bar with links to every section (current one highlighted) and the
