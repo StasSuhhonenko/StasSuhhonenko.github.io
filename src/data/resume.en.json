@@ -44,6 +44,7 @@
       "name": "DevOps & Tools",
       "skills": [
         "Git",
+        "CI/CD",
         "GitHub Actions",
         "Vite",
         "Vitest",
@@ -86,9 +87,10 @@
       "period": { "start": "2022-12", "end": "2022-12" },
       "summary": "Hands-on practice in the infrastructure team of a production SaaS company.",
       "highlights": [
-        "Set up and managed IaaS infrastructure with Terraform and Ansible.",
-        "Worked with MySQL databases in a live production environment.",
-        "Integrated logging and monitoring with Prometheus and Grafana."
+        "Set up and managed IaC infrastructure with SSH, Terraform and Ansible.",
+        "Worked with MySQL and PostgreSQL databases in a production-like environment.",
+        "Set up private DNS and Nginx servers.",
+        "Integrated logging and monitoring with Rsyslog, Prometheus and Grafana."
       ]
     }
   ],
@@ -172,6 +174,11 @@
     }
   ],
   "courses": [
+    {
+      "name": "The Ultimate React Course 2025: React, Next.js, Redux & More",
+      "issuer": "Udemy",
+      "completed": "2026-08"
+    },
     {
       "name": "Build Responsive Real-World Websites with HTML and CSS",
       "issuer": "Udemy",

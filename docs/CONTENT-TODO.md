@@ -22,6 +22,7 @@ paragraph is shown larger, as the pitch.
 
 - [x] AI Tooling group added: Claude Code, Codex, T3 Code, n8n, Agentic Workflows, MCP Connectors
 - [x] Docker and Kubernetes added to DevOps & Tools
+- [x] CI/CD added to DevOps & Tools
 - [ ] Check every group: remove anything you would not want to be interviewed on, add what is
       missing. "Backend" is the thinnest group — what else do you use there?
 - [ ] About mentions Jinja2 and YAML, but no skill group lists them: add them, or drop them from
@@ -31,19 +32,33 @@ paragraph is shown larger, as the pitch.
 
 - [x] Lesta Games — summary and 5 highlights (approved as they are)
 - [x] Pipedrive dates — December 2022 only, confirmed
-- [ ] Pipedrive — summary and 3 highlights
+- [x] Pipedrive — summary and 4 highlights (rewritten by the owner)
 
 ## Projects
 
-- [ ] Project-X — tagline and description
-- [ ] Translatio Imperii — tagline and description
-- [ ] This resume — tagline and description
-- [ ] Forkify, Omnifood, UsePopcorn — taglines
+Approved by the owner as they are.
+
+- [x] Project-X — tagline and description
+- [x] Translatio Imperii — tagline and description
+- [x] This resume — tagline and description
+- [x] Forkify, Omnifood, UsePopcorn — taglines
 
 ## Education & courses
 
-- [ ] Keep the Courses list? (It came from the database / infrastructure exports.)
-- [ ] Course names and completion months are correct
+- [x] Keep the Courses list — kept, with The Ultimate React Course added by the owner
+- [x] Course names and completion months are correct
+
+## Translations (Estonian and Russian)
+
+Drafted from the final English in `resume.et.json` and `resume.ru.json`. Proofread each in full:
+the wording should sound like you, not like a translation.
+
+Kept in English on purpose: your name (Latin letters, as in your documents and LinkedIn), company
+and project names, technology names (including the "Frontend" and "Backend" group names and the
+AI Tooling items), project tags, and the official Udemy course titles.
+
+- [ ] Estonian resume text
+- [ ] Russian resume text
 
 ## Page labels (Estonian and Russian)
 
