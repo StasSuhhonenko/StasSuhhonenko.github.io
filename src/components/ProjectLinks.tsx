@@ -12,7 +12,7 @@ type ProjectLinksProps = {
 /**
  * "Code" and "Live" buttons for one project, plus an "Engine demo" button when
  * the project has a second live build (`demoUrl`). Any of them may be missing
- * (UsePopcorn has no live site yet), and then its button is simply not shown.
+ * (only Project-X has a demo), and then its button is simply not shown.
  *
  * Every card has a "Code" button, and a screen reader listing all links on the
  * page would hear "Code, Code, Code…". The hidden `sr-only` text makes each one

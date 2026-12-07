@@ -146,7 +146,8 @@
         "name": "UsePopcorn",
         "tagline": "Movie search and watch-list app with ratings, built with React and TypeScript.",
         "tags": ["React", "TypeScript", "Vite"],
-        "codeUrl": "https://github.com/StasSuhhonenko/UsePopcorn"
+        "codeUrl": "https://github.com/StasSuhhonenko/UsePopcorn",
+        "liveUrl": "https://usepopcornstas.netlify.app/"
       }
     ]
   },
