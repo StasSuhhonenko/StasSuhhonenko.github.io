@@ -9,16 +9,20 @@ live site.
 
 ## About
 
-- [ ] Paragraph 1 — the one-line pitch
-- [ ] Paragraph 2 — TypeScript / React and the projects
-- [ ] Paragraph 3 — server side and infrastructure (Pipedrive, Node.js, PostgreSQL)
-- [ ] Paragraph 4 — Lesta Games and working in a product team
-- [ ] Paragraph 5 — location, languages, what you are looking for
+Rewritten by the owner, with the headline changed to "Full-Stack Web Developer".
+
+- [x] Paragraph 1 — stack, version control and where projects are deployed
+- [x] Paragraph 2 — infrastructure and deployment
+- [x] Paragraph 3 — Lesta Games: shipped content and design documentation
+- [x] Paragraph 4 — citizenship and work format (on-site, hybrid in Tallinn, remote in the EU)
 
 ## Skills
 
+- [x] AI Tooling group added: Claude Code, Codex, T3 Code, n8n, Agentic Workflows, MCP Connectors
 - [ ] Check every group: remove anything you would not want to be interviewed on, add what is
       missing. "Backend" is the thinnest group — what else do you use there?
+- [ ] About mentions Docker, Jinja2 and YAML, but no skill group lists them: add them, or drop
+      them from About
 
 ## Experience
 
