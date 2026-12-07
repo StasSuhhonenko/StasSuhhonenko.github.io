@@ -41,8 +41,8 @@ function App() {
         >
           <About paragraphs={resume.about} />
           <Skills groups={resume.skills} />
-          <Experience entries={resume.experience} />
           <Projects featured={resume.projects.featured} course={resume.projects.course} />
+          <Experience entries={resume.experience} />
           <Education entries={resume.education} courses={resume.courses} />
           <Languages languages={resume.languages} />
         </main>
