@@ -5,7 +5,7 @@ Agreed decisions and milestones for this site. Update the checklist as milestone
 ## Goal
 
 A one-page **resume + portfolio hybrid** for recruiters and hiring managers in Estonia.
-Headline: **Full-Stack Developer**. Live at <https://stassuhhonenko.github.io/>.
+Headline: **Full-Stack Web Developer**. Live at <https://stassuhhonenko.github.io/>.
 
 ## Content
 
