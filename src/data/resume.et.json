@@ -1,18 +1,18 @@
 {
   "basics": {
     "name": "Stanislav Suhhonenko",
-    "headline": "Full-Stack Developer",
+    "headline": "Full-Stack Web Developer",
     "location": "Tallinn, Estonia",
     "email": "stanislav.suhhonenko@gmail.com",
     "linkedin": "https://www.linkedin.com/in/stanislav-suhhonenko/",
-    "github": "https://github.com/StasSuhhonenko"
+    "github": "https://github.com/StasSuhhonenko",
+    "photo": "/photo.jpg"
   },
   "about": [
-    "I build for the web end to end — from the React interface to the pipeline that ships it to production.",
-    "My core is TypeScript and React. On my own projects I take it further: a deterministic game engine in pure TypeScript with a Next.js client, a browser port of a Flash game with PixiJS and Three.js renderers, and this site, which is checked and deployed by its own GitHub Actions pipeline.",
-    "On the server side, I learned infrastructure during my work practice at Pipedrive — Linux, Terraform, Ansible, Nginx, MySQL, Prometheus and Grafana — and I am building on it with Node.js and PostgreSQL. I don't just hand off a build: I understand how it is hosted, served and kept running.",
-    "Before code, I spent three years in a live-service game studio, Lesta Games, working daily with designers, artists, engineers and QA in Jira and Confluence. I know how a real product team ships, and how to write things down clearly enough for others to build on.",
-    "Based in Tallinn, EU citizen. I work in English (C1), Estonian (B2) and Russian (native), and I am looking for a full-stack or frontend role in Tallinn, hybrid or remote."
+    "My stack includes core JS, TS, HTML, CSS, React and Node.js. I use Git for version control. I deploy my projects on Vercel, Netlify, and via GitHub Actions.",
+    "Comfortable with infrastructure and deployment: Used Terraform, Ansible, Jinja2, YAML, Nginx, Prometheus, Grafana and did Linux administration, experienced using Docker.",
+    "Before coding, I spent three years at a live-service game studio (Lesta Games). I shipped content for the games and wrote the design documentation behind it, working daily in Jira and Confluence alongside designers, artists, and engineers.",
+    "Estonian citizen, ready to work on-site, hybrid in Tallinn or remotely in the EU."
   ],
   "skills": [
     {
