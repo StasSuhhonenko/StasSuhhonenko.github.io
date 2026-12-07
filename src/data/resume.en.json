@@ -97,6 +97,7 @@
         "description": "A TypeScript and React engine that keeps shared systems separate from game-specific rules, content and assets. Each game module builds into its own distribution with its own renderer: PixiJS for the original 2D look, Three.js for an angled 3D view of the same simulation. Flight, combat, trading, travel and versioned saves are playable.",
         "credit": "Port of Flash Trek: Broken Mirror, with the kind permission of its creator, Vex Xiang.",
         "tags": ["TypeScript", "React", "PixiJS", "Three.js", "Zustand", "Zod", "Vitest", "Vite"],
+        "image": "/projects/project-x.jpg",
         "codeUrl": "https://github.com/StasSuhhonenko/Project-X",
         "liveUrl": "https://broken-mirror-native.vercel.app/"
       },
@@ -114,6 +115,7 @@
           "Vitest",
           "Monorepo"
         ],
+        "image": "/projects/translatio-imperii.jpg",
         "codeUrl": "https://github.com/StasSuhhonenko/Translatio-Imperii",
         "liveUrl": "https://translatio-imperii.vercel.app/"
       },
@@ -122,6 +124,7 @@
         "tagline": "The site you are looking at: a trilingual resume with a full CI/CD pipeline.",
         "description": "React and TypeScript, styled with Tailwind CSS. Every change goes through a pull request checked by GitHub Actions — lint, formatting, type-check and build — and merging deploys it to GitHub Pages automatically.",
         "tags": ["React", "TypeScript", "Tailwind CSS", "Vite", "GitHub Actions"],
+        "image": "/projects/resume-site.jpg",
         "codeUrl": "https://github.com/StasSuhhonenko/StasSuhhonenko.github.io",
         "liveUrl": "https://stassuhhonenko.github.io/"
       }
