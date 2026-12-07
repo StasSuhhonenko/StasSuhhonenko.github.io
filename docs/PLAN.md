@@ -32,13 +32,19 @@ Headline: **Full-Stack Web Developer**. Live at <https://stassuhhonenko.github.i
 
 ### Projects
 
-Featured (large cards: screenshot, pitch, tags, Code / Live):
+Featured (large cards: screenshot, pitch, tags, Code / Live, plus an optional "Engine demo" link
+for a second live build — `demoUrl`). Screenshots are taken from the live sites at 1280×720 and
+live in `public/projects/`; a game with two faces shows both side by side in one image.
 
-1. **Project-X** — Live: <https://broken-mirror-native.vercel.app/>. Shows the Broken Mirror port
-   with the credit: _"Port of Flash Trek: Broken Mirror, with the kind permission of its creator,
-   Vex Xiang."_ (Permission screenshot belongs in the Project-X repo's `docs/`, not here.)
-2. **Translatio Imperii** — Live: <https://translatio-imperii.vercel.app/>
-3. **This resume site**
+1. **Project-X** — Live: <https://broken-mirror-native.vercel.app/>, Engine demo:
+   <https://project-x-demo-module.vercel.app/>. Screenshot: Broken Mirror in orbit beside the
+   independent Three.js demo. Shows the Broken Mirror port with the credit: _"Port of Flash Trek:
+   Broken Mirror, with the kind permission of its creator, Vex Xiang."_ (Permission screenshot
+   belongs in the Project-X repo's `docs/`, not here.)
+2. **Translatio Imperii** — Live: <https://translatio-imperii.vercel.app/>. Screenshot: the landing
+   page beside the `/play` map.
+3. **This resume site** — its screenshot shows the header and About, so retake it whenever those
+   change.
 
 Course projects (compact row: title, tags, links):
 
@@ -107,6 +113,6 @@ has no brand logos.
 
 - [x] Photo
 - [x] LinkedIn URL
-- [ ] Project screenshots (or taken from the live sites)
+- [x] Project screenshots (taken from the live sites)
 - [ ] Rewritten English text (see [`CONTENT-TODO.md`](CONTENT-TODO.md))
 - [ ] Link preview image (a page screenshot or the photo)
