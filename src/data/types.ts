@@ -39,8 +39,6 @@ export type SkillGroup = {
 export type Experience = {
   position: string
   company: string
-  companyUrl?: string
-  location: string
   period: Period
   summary: string
   highlights: string[]
@@ -65,7 +63,6 @@ export type Education = {
   school: string
   degree: string
   field: string
-  location: string
   period: Period
 }
 
