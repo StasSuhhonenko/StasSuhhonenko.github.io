@@ -98,7 +98,8 @@
         "credit": "Port of Flash Trek: Broken Mirror, with the kind permission of its creator, Vex Xiang.",
         "tags": ["TypeScript", "React", "PixiJS", "Three.js", "Zustand", "Zod", "Vitest", "Vite"],
         "codeUrl": "https://github.com/StasSuhhonenko/Project-X",
-        "liveUrl": "https://broken-mirror-native.vercel.app/"
+        "liveUrl": "https://broken-mirror-native.vercel.app/",
+        "demoUrl": "https://project-x-demo-module.vercel.app/"
       },
       {
         "name": "Translatio Imperii",

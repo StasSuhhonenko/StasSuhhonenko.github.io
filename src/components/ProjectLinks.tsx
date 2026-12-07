@@ -10,8 +10,9 @@ type ProjectLinksProps = {
 }
 
 /**
- * "Code" and "Live" buttons for one project. Either may be missing (UsePopcorn
- * has no live site yet), and then its button is simply not shown.
+ * "Code" and "Live" buttons for one project, plus an "Engine demo" button when
+ * the project has a second live build (`demoUrl`). Any of them may be missing
+ * (UsePopcorn has no live site yet), and then its button is simply not shown.
  *
  * Every card has a "Code" button, and a screen reader listing all links on the
  * page would hear "Code, Code, Code…". The hidden `sr-only` text makes each one
@@ -22,11 +23,12 @@ type ProjectLinksProps = {
  */
 export function ProjectLinks({ project, className = '' }: ProjectLinksProps) {
   const { labels } = useLanguage()
-  const { name, codeUrl, liveUrl } = project
+  const { name, codeUrl, liveUrl, demoUrl } = project
 
   const links = [
     codeUrl && { href: codeUrl, label: labels.code, Icon: GithubIcon },
     liveUrl && { href: liveUrl, label: labels.live, Icon: ArrowUpRight },
+    demoUrl && { href: demoUrl, label: labels.demo, Icon: ArrowUpRight },
   ].filter((link) => !!link)
 
   if (links.length === 0) return null

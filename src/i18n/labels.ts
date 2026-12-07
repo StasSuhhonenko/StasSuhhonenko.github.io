@@ -19,6 +19,8 @@ export type Labels = {
   present: string
   code: string
   live: string
+  /** A project's second live build (`demoUrl`). Differs from `live`, which is "Demo" in ET/RU. */
+  demo: string
   screenshotOf: (projectName: string) => string
   /** Accessible name of the language switch. */
   language: string
@@ -49,6 +51,7 @@ export const labels = {
     present: 'present',
     code: 'Code',
     live: 'Live',
+    demo: 'Engine demo',
     screenshotOf: (name) => `Screenshot of ${name}`,
     language: 'Language',
     darkTheme: 'Dark theme',
@@ -71,6 +74,7 @@ export const labels = {
     present: 'tänaseni',
     code: 'Kood',
     live: 'Demo',
+    demo: 'Mootori demo',
     screenshotOf: (name) => `Ekraanipilt: ${name}`,
     language: 'Keel',
     darkTheme: 'Tume teema',
@@ -93,6 +97,7 @@ export const labels = {
     present: 'по настоящее время',
     code: 'Код',
     live: 'Демо',
+    demo: 'Демо движка',
     screenshotOf: (name) => `Скриншот: ${name}`,
     language: 'Язык',
     darkTheme: 'Тёмная тема',

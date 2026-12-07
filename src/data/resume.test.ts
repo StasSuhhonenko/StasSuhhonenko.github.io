@@ -20,6 +20,7 @@ const SAME_IN_EVERY_LANGUAGE = new Set([
   'github',
   'codeUrl',
   'liveUrl',
+  'demoUrl',
   'photo',
   'image',
   'level',
