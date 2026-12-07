@@ -102,7 +102,8 @@
         "tags": ["TypeScript", "React", "PixiJS", "Three.js", "Zustand", "Zod", "Vitest", "Vite"],
         "image": "/projects/project-x.jpg",
         "codeUrl": "https://github.com/StasSuhhonenko/Project-X",
-        "liveUrl": "https://broken-mirror-native.vercel.app/"
+        "liveUrl": "https://broken-mirror-native.vercel.app/",
+        "demoUrl": "https://project-x-demo-module.vercel.app/"
       },
       {
         "name": "Translatio Imperii",
@@ -151,7 +152,8 @@
         "name": "UsePopcorn",
         "tagline": "Movie search and watch-list app with ratings, built with React and TypeScript.",
         "tags": ["React", "TypeScript", "Vite"],
-        "codeUrl": "https://github.com/StasSuhhonenko/UsePopcorn"
+        "codeUrl": "https://github.com/StasSuhhonenko/UsePopcorn",
+        "liveUrl": "https://usepopcornstas.netlify.app/"
       }
     ]
   },

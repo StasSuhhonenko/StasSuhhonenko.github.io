@@ -57,6 +57,11 @@ export type Project = {
   image?: string
   codeUrl?: string
   liveUrl?: string
+  /**
+   * A second live build that shows the same code from another side, e.g. Project-X's
+   * independent engine demo next to its Broken Mirror port.
+   */
+  demoUrl?: string
 }
 
 export type Education = {

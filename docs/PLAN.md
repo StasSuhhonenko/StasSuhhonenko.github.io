@@ -44,7 +44,7 @@ Course projects (compact row: title, tags, links):
 
 4. **Forkify** — Live: <https://forkify-suhhonenko.netlify.app/>
 5. **Omnifood** — Live: <https://omnifoodlearningprojectstas.netlify.app/>
-6. **UsePopcorn** — Code only for now (deploying it later is a CI/CD exercise).
+6. **UsePopcorn** — Live: <https://usepopcornstas.netlify.app/>
 
 ## Behaviour
 
