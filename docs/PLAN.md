@@ -106,7 +106,8 @@ has no brand logos.
       full-screen menu on phones, skip link
 - [x] 9. Vitest in CI (language files share one shape, language detection order, renders with and
       without photo) + branch protection on `main`
-- [ ] 10. Final English text, then Estonian and Russian translations
+- [ ] 10. Final English text, then Estonian and Russian translations — English final, ET/RU
+      drafted; waiting for the owner's proofreading
 - [ ] 11. Link previews: Open Graph tags and a preview image in `index.html`
 
 ## Needed from the owner
@@ -114,5 +115,5 @@ has no brand logos.
 - [x] Photo
 - [x] LinkedIn URL
 - [x] Project screenshots (taken from the live sites)
-- [ ] Rewritten English text (see [`CONTENT-TODO.md`](CONTENT-TODO.md))
+- [x] Rewritten English text (see [`CONTENT-TODO.md`](CONTENT-TODO.md))
 - [ ] Link preview image (a page screenshot or the photo)

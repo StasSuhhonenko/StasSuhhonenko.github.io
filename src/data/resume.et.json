@@ -1,19 +1,19 @@
 {
   "basics": {
     "name": "Stanislav Suhhonenko",
-    "headline": "Full-Stack Web Developer",
-    "location": "Tallinn, Estonia",
+    "headline": "Full-Stack veebiarendaja",
+    "location": "Tallinn, Eesti",
     "email": "stanislav.suhhonenko@gmail.com",
     "linkedin": "https://www.linkedin.com/in/stanislav-suhhonenko/",
     "github": "https://github.com/StasSuhhonenko",
     "photo": "/photo.jpg"
   },
   "about": [
-    "Software Developer with an extensive production experience.",
-    "My stack includes core JS, TS, HTML, CSS, React and Node.js. I use Git for version control. I deploy my projects on Vercel, Netlify, and via GitHub Actions.",
-    "Comfortable with infrastructure and deployment: Used Terraform, Ansible, Jinja2, YAML, Nginx, Prometheus, Grafana and did Linux administration, experienced using Docker.",
-    "Before coding, I spent three years at a live-service game studio (Lesta Games). I shipped content for the games and wrote the design documentation behind it, working daily in Jira and Confluence alongside designers, artists, and engineers.",
-    "Estonian citizen, ready to work on-site, hybrid in Tallinn or remotely in the EU."
+    "Tarkvaraarendaja, kellel on ulatuslik kogemus päris toodete arendamisel.",
+    "Minu tehnoloogiad on JavaScript, TypeScript, HTML, CSS, React ja Node.js. Versioonihalduseks kasutan Giti. Oma projekte avaldan Verceli ja Netlify kaudu ning GitHub Actionsiga.",
+    "Tunnen end kindlalt taristu ja juurutamisega: olen kasutanud Terraformi, Ansible'it, Jinja2-te, YAML-it, Nginxi, Prometheust ja Grafanat, administreerinud Linuxit ning töötanud Dockeriga.",
+    "Enne programmeerimist töötasin kolm aastat live-service mängustuudios Lesta Games. Valmistasin mängudele sisu ette kuni väljalaskeni ja kirjutasin selle aluseks olnud disainidokumentatsiooni, töötades iga päev Jiras ja Confluence'is koos disainerite, kunstnike ja inseneridega.",
+    "Eesti kodanik. Olen valmis töötama kontoris või hübriidselt Tallinnas või kaugtööna ELis."
   ],
   "skills": [
     {
@@ -37,13 +37,14 @@
       "skills": ["Node.js", "Zod", "Python", "Java"]
     },
     {
-      "name": "Databases",
+      "name": "Andmebaasid",
       "skills": ["SQL", "PostgreSQL", "MySQL"]
     },
     {
-      "name": "DevOps & Tools",
+      "name": "DevOps ja tööriistad",
       "skills": [
         "Git",
+        "CI/CD",
         "GitHub Actions",
         "Vite",
         "Vitest",
@@ -62,33 +63,40 @@
       ]
     },
     {
-      "name": "AI Tooling",
+      "name": "AI-tööriistad",
       "skills": ["Claude Code", "Codex", "T3 Code", "n8n", "Agentic Workflows", "MCP Connectors"]
     }
   ],
   "experience": [
     {
-      "position": "Historical Consultant",
+      "position": "Ajalookonsultant",
       "company": "Lesta Games",
-      "period": { "start": "2023-04", "end": "2026-03" },
-      "summary": "Worked on two AAA live-service titles in a cross-functional team of artists, designers, engineers and QA. Promoted from Junior to Middle within the first year.",
+      "period": {
+        "start": "2023-04",
+        "end": "2026-03"
+      },
+      "summary": "Töötasin kahe AAA live-service mängu kallal valdkondadeülises meeskonnas koos kunstnike, disainerite, inseneride ja QA-ga. Esimese aasta jooksul edutati mind juuniorist middle-tasemele.",
       "highlights": [
-        "Validated visual and textual content with QA teams, documenting inconsistencies in historical accuracy, in-game text and visual assets.",
-        "Reviewed new mechanics and features against historical and setting standards before release.",
-        "Wrote and maintained technical and content specifications used during implementation; tracked tasks and bugs in Jira and documented in Confluence.",
-        "Produced research briefs and visual reference packages for the 2D and 3D art teams, and authored concepts for cosmetic content.",
-        "Wrote and edited historical articles for the official publishing platform."
+        "Kontrollisin koos QA meeskondadega visuaalset ja tekstilist sisu ning dokumenteerisin ebakõlad ajaloolises täpsuses, mängusisestes tekstides ja visuaalsetes varades.",
+        "Hindasin enne väljalaset uusi mehaanikaid ja funktsioone ajalooliste ja mängumaailma standardite järgi.",
+        "Kirjutasin ja hoidsin ajakohasena tehnilisi ja sisuspetsifikatsioone, mille järgi arendati; jälgisin ülesandeid ja vigu Jiras ning dokumenteerisin Confluence'is.",
+        "Koostasin 2D- ja 3D-kunstimeeskondadele uurimuslikke ülevaateid ja visuaalsete referentside pakette ning lõin kosmeetilise sisu kontseptsioone.",
+        "Kirjutasin ja toimetasin ajaloolisi artikleid ametlikule väljaandeplatvormile."
       ]
     },
     {
-      "position": "Work Practice, Infrastructure Department",
+      "position": "Praktika, taristuosakond",
       "company": "Pipedrive",
-      "period": { "start": "2022-12", "end": "2022-12" },
-      "summary": "Hands-on practice in the infrastructure team of a production SaaS company.",
+      "period": {
+        "start": "2022-12",
+        "end": "2022-12"
+      },
+      "summary": "Praktiline töö SaaS-ettevõtte taristumeeskonnas, mille toode on päris kasutajate käes.",
       "highlights": [
-        "Set up and managed IaaS infrastructure with Terraform and Ansible.",
-        "Worked with MySQL databases in a live production environment.",
-        "Integrated logging and monitoring with Prometheus and Grafana."
+        "Seadistasin ja haldasin taristut koodina (IaC) SSH, Terraformi ja Ansible'i abil.",
+        "Töötasin MySQL- ja PostgreSQL-andmebaasidega tootmislähedases keskkonnas.",
+        "Seadistasin privaatseid DNS- ja Nginx-servereid.",
+        "Seadistasin logimise ja monitooringu Rsyslogi, Prometheuse ja Grafanaga."
       ]
     }
   ],
@@ -96,9 +104,9 @@
     "featured": [
       {
         "name": "Project-X",
-        "tagline": "A faithful browser port of the Flash game Broken Mirror, built on a reusable space-RPG engine.",
-        "description": "A TypeScript and React engine that keeps shared systems separate from game-specific rules, content and assets. Each game module builds into its own distribution with its own renderer: PixiJS for the original 2D look, Three.js for an angled 3D view of the same simulation. Flight, combat, trading, travel and versioned saves are playable.",
-        "credit": "Port of Flash Trek: Broken Mirror, with the kind permission of its creator, Vex Xiang.",
+        "tagline": "Flash-mängu Broken Mirror truu brauseriport, ehitatud taaskasutatavale kosmose-RPG mootorile.",
+        "description": "TypeScripti ja Reacti mootor, mis hoiab ühised süsteemid lahus konkreetse mängu reeglitest, sisust ja varadest. Iga mängumoodul ehitatakse eraldi distributsiooniks oma renderdajaga: PixiJS originaalse 2D-välimuse jaoks ja Three.js sama simulatsiooni kaldvaates 3D-pildi jaoks. Lendamine, lahingud, kauplemine, reisimine ja versioonitud salvestused on juba mängitavad.",
+        "credit": "Flash Trek: Broken Mirrori port, tehtud mängu autori Vex Xiangi lahkel loal.",
         "tags": ["TypeScript", "React", "PixiJS", "Three.js", "Zustand", "Zod", "Vitest", "Vite"],
         "image": "/projects/project-x.jpg",
         "codeUrl": "https://github.com/StasSuhhonenko/Project-X",
@@ -107,8 +115,8 @@
       },
       {
         "name": "Translatio Imperii",
-        "tagline": "A browser 4X strategy game where players switch civilizations along a historically grounded succession graph.",
-        "description": "An npm-workspaces monorepo: a pure, deterministic TypeScript engine with no dependency on React or the DOM, Zod-validated game content checked before every build, and a Next.js client rendering the map with PixiJS.",
+        "tagline": "Brauseris mängitav 4X-strateegiamäng, kus mängija vahetab tsivilisatsioone ajalooliselt põhjendatud järglusgraafi mööda.",
+        "description": "npm workspaces'i monorepo: puhas ja deterministlik TypeScripti mootor, mis ei sõltu Reactist ega DOM-ist, Zodiga valideeritud mängusisu, mida kontrollitakse enne iga buildi, ning Next.js klient, mis renderdab kaarti PixiJS-iga.",
         "tags": [
           "TypeScript",
           "Next.js",
@@ -124,9 +132,9 @@
         "liveUrl": "https://translatio-imperii.vercel.app/"
       },
       {
-        "name": "This resume",
-        "tagline": "The site you are looking at: a trilingual resume with a full CI/CD pipeline.",
-        "description": "React and TypeScript, styled with Tailwind CSS. Every change goes through a pull request checked by GitHub Actions — lint, formatting, type-check and build — and merging deploys it to GitHub Pages automatically.",
+        "name": "See CV",
+        "tagline": "Leht, mida praegu vaatad: kolmekeelne CV täieliku CI/CD-torustikuga.",
+        "description": "React ja TypeScript, kujundus Tailwind CSS-iga. Iga muudatus läbib pull requesti, mida kontrollib GitHub Actions — lint, vormindus, tüübikontroll ja build —, ning pärast ühendamist avaldatakse see automaatselt GitHub Pagesis.",
         "tags": ["React", "TypeScript", "Tailwind CSS", "Vite", "GitHub Actions"],
         "image": "/projects/resume-site.jpg",
         "codeUrl": "https://github.com/StasSuhhonenko/StasSuhhonenko.github.io",
@@ -136,21 +144,21 @@
     "course": [
       {
         "name": "Forkify",
-        "tagline": "Recipe search and bookmarking app — final project of Jonas Schmedtmann's JavaScript course.",
+        "tagline": "Retseptide otsimise ja järjehoidjatesse salvestamise rakendus — Jonas Schmedtmanni JavaScripti kursuse lõputöö.",
         "tags": ["JavaScript", "Sass", "Parcel"],
         "codeUrl": "https://github.com/StasSuhhonenko/Forkify",
         "liveUrl": "https://forkify-suhhonenko.netlify.app/"
       },
       {
         "name": "Omnifood",
-        "tagline": "Responsive landing page — final project of Jonas Schmedtmann's HTML & CSS course.",
+        "tagline": "Kohanduva kujundusega maandumisleht — Jonas Schmedtmanni HTML-i ja CSS-i kursuse lõputöö.",
         "tags": ["HTML", "CSS"],
         "codeUrl": "https://github.com/StasSuhhonenko/Omnifood",
         "liveUrl": "https://omnifoodlearningprojectstas.netlify.app/"
       },
       {
         "name": "UsePopcorn",
-        "tagline": "Movie search and watch-list app with ratings, built with React and TypeScript.",
+        "tagline": "Filmide otsimise ja vaatamisnimekirja rakendus hinnangutega, ehitatud Reacti ja TypeScriptiga.",
         "tags": ["React", "TypeScript", "Vite"],
         "codeUrl": "https://github.com/StasSuhhonenko/UsePopcorn",
         "liveUrl": "https://usepopcornstas.netlify.app/"
@@ -159,19 +167,30 @@
   },
   "education": [
     {
-      "school": "Saint Petersburg State University",
-      "degree": "Master's degree",
-      "field": "International Relations",
-      "period": { "start": "2021-09", "end": "2023-06" }
+      "school": "Peterburi Riiklik Ülikool",
+      "degree": "Magistrikraad",
+      "field": "rahvusvahelised suhted",
+      "period": {
+        "start": "2021-09",
+        "end": "2023-06"
+      }
     },
     {
-      "school": "Saint Petersburg State University",
-      "degree": "Bachelor's degree",
-      "field": "History",
-      "period": { "start": "2017-09", "end": "2021-06" }
+      "school": "Peterburi Riiklik Ülikool",
+      "degree": "Bakalaureusekraad",
+      "field": "ajalugu",
+      "period": {
+        "start": "2017-09",
+        "end": "2021-06"
+      }
     }
   ],
   "courses": [
+    {
+      "name": "The Ultimate React Course 2025: React, Next.js, Redux & More",
+      "issuer": "Udemy",
+      "completed": "2026-08"
+    },
     {
       "name": "Build Responsive Real-World Websites with HTML and CSS",
       "issuer": "Udemy",
@@ -189,8 +208,20 @@
     }
   ],
   "languages": [
-    { "name": "Russian", "level": "C2", "label": "Native" },
-    { "name": "English", "level": "C1", "label": "Advanced" },
-    { "name": "Estonian", "level": "B2", "label": "Upper intermediate" }
+    {
+      "name": "Vene keel",
+      "level": "C2",
+      "label": "Emakeel"
+    },
+    {
+      "name": "Inglise keel",
+      "level": "C1",
+      "label": "Kõrgtase"
+    },
+    {
+      "name": "Eesti keel",
+      "level": "B2",
+      "label": "Kõrgem kesktase"
+    }
   ]
 }
