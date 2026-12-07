@@ -9,6 +9,7 @@
     "photo": "/photo.jpg"
   },
   "about": [
+    "Software Developer with an extensive production experience.",
     "My stack includes core JS, TS, HTML, CSS, React and Node.js. I use Git for version control. I deploy my projects on Vercel, Netlify, and via GitHub Actions.",
     "Comfortable with infrastructure and deployment: Used Terraform, Ansible, Jinja2, YAML, Nginx, Prometheus, Grafana and did Linux administration, experienced using Docker.",
     "Before coding, I spent three years at a live-service game studio (Lesta Games). I shipped content for the games and wrote the design documentation behind it, working daily in Jira and Confluence alongside designers, artists, and engineers.",
@@ -50,6 +51,8 @@
         "Netlify",
         "Linux",
         "Nginx",
+        "Docker",
+        "Kubernetes",
         "Terraform",
         "Ansible",
         "Prometheus",
