@@ -57,6 +57,18 @@
         "Jira",
         "Confluence"
       ]
+    },
+    {
+      "name": "AI Tools",
+      "skills": [
+        "Claude Code",
+        "Codex",
+        "Agentic Workflows",
+        "T3 Code",
+        "MCP Connectors",
+        "T3 Code",
+        "n8n"
+      ]
     }
   ],
   "experience": [
