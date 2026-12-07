@@ -28,11 +28,7 @@ export function Education({ entries, courses }: EducationProps) {
                 {formatPeriod(entry.period, lang, labels.present)}
               </p>
             </div>
-            <p className="text-prose mt-1">
-              {entry.school}
-              <span aria-hidden="true"> · </span>
-              {entry.location}
-            </p>
+            <p className="text-prose mt-1">{entry.school}</p>
           </article>
         ))}
       </div>

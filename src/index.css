@@ -48,7 +48,7 @@
   --color-strong: var(--color-slate-800);
   --color-body: var(--color-slate-700);
   --color-prose: var(--color-slate-600); /* paragraphs */
-  --color-muted: var(--color-slate-500); /* dates, locations */
+  --color-muted: var(--color-slate-500); /* dates, secondary text */
   --color-faint: var(--color-slate-400);
 
   /* Accent */

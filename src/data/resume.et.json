@@ -63,8 +63,6 @@
     {
       "position": "Historical Consultant",
       "company": "Lesta Games",
-      "companyUrl": "https://lesta.ru/",
-      "location": "Saint Petersburg, Russia",
       "period": { "start": "2023-04", "end": "2026-03" },
       "summary": "Worked on two AAA live-service titles in a cross-functional team of artists, designers, engineers and QA. Promoted from Junior to Middle within the first year.",
       "highlights": [
@@ -78,8 +76,6 @@
     {
       "position": "Work Practice, Infrastructure Department",
       "company": "Pipedrive",
-      "companyUrl": "https://www.pipedrive.com/",
-      "location": "Tallinn, Estonia",
       "period": { "start": "2022-12", "end": "2022-12" },
       "summary": "Hands-on practice in the infrastructure team of a production SaaS company.",
       "highlights": [
@@ -154,14 +150,12 @@
       "school": "Saint Petersburg State University",
       "degree": "Master's degree",
       "field": "International Relations",
-      "location": "Saint Petersburg, Russia",
       "period": { "start": "2021-09", "end": "2023-06" }
     },
     {
       "school": "Saint Petersburg State University",
       "degree": "Bachelor's degree",
       "field": "History",
-      "location": "Saint Petersburg, Russia",
       "period": { "start": "2017-09", "end": "2021-06" }
     }
   ],

@@ -18,7 +18,6 @@ const SAME_IN_EVERY_LANGUAGE = new Set([
   'email',
   'linkedin',
   'github',
-  'companyUrl',
   'codeUrl',
   'liveUrl',
   'photo',

@@ -31,22 +31,7 @@ export function Experience({ entries }: ExperienceProps) {
                   {formatPeriod(job.period, lang, labels.present)}
                 </p>
               </div>
-              <p className="text-prose mt-1">
-                {job.companyUrl ? (
-                  <a
-                    href={job.companyUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-brand hover:text-brand-hover font-medium hover:underline"
-                  >
-                    {job.company}
-                  </a>
-                ) : (
-                  <span className="text-strong font-medium">{job.company}</span>
-                )}
-                <span aria-hidden="true"> · </span>
-                {job.location}
-              </p>
+              <p className="text-strong mt-1 font-medium">{job.company}</p>
 
               <p className="text-prose mt-3 text-base/7">{job.summary}</p>
             </div>
