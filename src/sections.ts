@@ -11,8 +11,8 @@ export type SectionId = keyof Labels['sections']
 export const SECTION_IDS = [
   'about',
   'skills',
-  'experience',
   'projects',
+  'experience',
   'education',
   'languages',
 ] as const satisfies readonly SectionId[]
