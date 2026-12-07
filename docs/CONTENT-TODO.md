@@ -57,8 +57,8 @@ Kept in English on purpose: your name (Latin letters, as in your documents and L
 and project names, technology names (including the "Frontend" and "Backend" group names and the
 AI Tooling items), project tags, and the official Udemy course titles.
 
-- [ ] Estonian resume text
-- [ ] Russian resume text
+- [ ] Estonian resume text — live; an outside proofreader will check it
+- [x] Russian resume text — proofread by the owner
 
 ## Page labels (Estonian and Russian)
 
