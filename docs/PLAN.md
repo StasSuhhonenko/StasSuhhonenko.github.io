@@ -64,7 +64,10 @@ Course projects (compact row: title, tags, links):
 - **Navigation:** a sticky bar with links to every section (current one highlighted) and the
   language / theme / PDF controls; `#section` links are shareable. Below 768px the links fold
   into a full-screen menu (a modal `<dialog>`). Hidden in print.
-- **Link previews:** Open Graph / meta tags so the link previews nicely on LinkedIn and in chats.
+- **Link previews:** Open Graph / meta tags in `index.html` so the link previews nicely on LinkedIn
+  and in chats. The 1200×630 card `public/og-image.jpg` is drawn from `docs/og-card.html`
+  (regenerate it when the name or headline changes); `src/index-html.test.ts` checks the tags
+  match the English resume.
 - **No analytics** in v1.
 
 ## Look
@@ -106,9 +109,9 @@ has no brand logos.
       full-screen menu on phones, skip link
 - [x] 9. Vitest in CI (language files share one shape, language detection order, renders with and
       without photo) + branch protection on `main`
-- [ ] 10. Final English text, then Estonian and Russian translations — English final, ET/RU
-      drafted; waiting for the owner's proofreading
-- [ ] 11. Link previews: Open Graph tags and a preview image in `index.html`
+- [x] 10. Final English text, then Estonian and Russian translations (Russian proofread by the
+      owner; Estonian live, awaiting an outside proofreader)
+- [x] 11. Link previews: Open Graph tags and a preview image in `index.html`
 
 ## Needed from the owner
 
@@ -116,4 +119,4 @@ has no brand logos.
 - [x] LinkedIn URL
 - [x] Project screenshots (taken from the live sites)
 - [x] Rewritten English text (see [`CONTENT-TODO.md`](CONTENT-TODO.md))
-- [ ] Link preview image (a page screenshot or the photo)
+- [x] Link preview image (a card with the photo, name and headline)

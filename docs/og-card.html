@@ -1,0 +1,112 @@
+<!doctype html>
+<!--
+  The link-preview card (public/og-image.jpg): what LinkedIn, Slack, Telegram and
+  others show when someone shares the site. Not part of the site build; index.html
+  points its og:image tag at the JPEG.
+
+  Edit the text below when the name or headline changes, then regenerate the JPEG
+  from the repo root in Git Bash (Chrome on Windows; adjust the path elsewhere):
+
+    "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new
+      --hide-scrollbars --allow-file-access-from-files --window-size=1200,630
+      --screenshot="$(pwd -W)/public/og-image.jpg" "file:///$(pwd -W)/docs/og-card.html"
+
+  1200×630 is the size LinkedIn, Facebook and X all show uncropped. JPEG keeps it
+  small (~50 KB): some chat apps skip preview images over ~300 KB.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Link preview card</title>
+    <style>
+      @font-face {
+        font-family: 'Inter Variable';
+        font-weight: 100 900;
+        src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
+          format('woff2');
+      }
+      /* "Русский" needs the Cyrillic half of the font. */
+      @font-face {
+        font-family: 'Inter Variable';
+        font-weight: 100 900;
+        src: url('../node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2')
+          format('woff2');
+        unicode-range: U+0400-04FF;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      /* Colours are the site's own: Tailwind slate for text, indigo for the accent. */
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        font-family: 'Inter Variable', system-ui, sans-serif;
+        background:
+          radial-gradient(circle at 100% 0%, #e0e7ff 0, transparent 45%),
+          radial-gradient(circle at 0% 100%, #eef2ff 0, transparent 40%), #f8fafc;
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        gap: 64px;
+        padding: 0 96px;
+        border-top: 12px solid #4f46e5;
+      }
+
+      img {
+        width: 300px;
+        height: 300px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 10px solid #fff;
+        box-shadow: 0 12px 32px rgb(15 23 42 / 0.15);
+      }
+
+      h1 {
+        font-size: 68px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+      }
+
+      .headline {
+        margin-top: 16px;
+        font-size: 38px;
+        font-weight: 500;
+        color: #4f46e5;
+      }
+
+      .meta {
+        margin-top: 20px;
+        font-size: 26px;
+        color: #64748b;
+      }
+
+      .url {
+        display: inline-block;
+        margin-top: 40px;
+        padding: 12px 28px;
+        border-radius: 999px;
+        background: #fff;
+        box-shadow: 0 1px 3px rgb(15 23 42 / 0.12);
+        outline: 1px solid #e2e8f0;
+        font-size: 26px;
+        font-weight: 500;
+        color: #334155;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="../public/photo.jpg" alt="" />
+    <div>
+      <h1>Stanislav Suhhonenko</h1>
+      <p class="headline">Full-Stack Web Developer</p>
+      <p class="meta">Tallinn, Estonia · English · Eesti · Русский</p>
+      <p class="url">stassuhhonenko.github.io</p>
+    </div>
+  </body>
+</html>
