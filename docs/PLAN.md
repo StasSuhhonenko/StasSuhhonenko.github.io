@@ -17,10 +17,14 @@ Headline: **Full-Stack Web Developer**. Live at <https://stassuhhonenko.github.i
 - **Languages:** English, Estonian, Russian — one resume file per language plus a small typed set
   of UI labels. ET/RU start as copies of EN; they are translated only once EN is final, then
   proofread by the owner.
-- **Sections, in order:** Header → About → Skills → Experience → Projects → Education → Languages.
-  - Header: name, headline, optional photo (layout works with and without), email, LinkedIn,
-    GitHub, city, language switch, theme toggle, PDF button.
-  - Skills grouped: Frontend / Backend / Databases / DevOps & Tools. No "learning" labels.
+- **Sections, in order:** Header → About → Skills → Projects → Experience → Education → Languages.
+  Projects come before Experience: they are the strongest proof of current web skills.
+  - Header: name, headline, photo (optional in the data; the layout works with and without),
+    email, LinkedIn, GitHub, city, language switch, theme toggle, PDF button.
+  - Skills grouped: Frontend / Backend / Databases / DevOps & Tools / AI Tooling. No "learning"
+    labels.
+  - Experience and Education show the company or school name only: no city, no link to the
+    company's site.
   - Education includes a short **Courses** list (Udemy certificates from the exports).
   - Empty RxResume sections (interests, awards, …) and soft-skill tags are dropped.
 - **Public contact details:** email, LinkedIn, GitHub, city. **No** phone, street address,
@@ -97,7 +101,12 @@ has no brand logos.
 - [x] 9. Vitest in CI (language files share one shape, language detection order, renders with and
       without photo) + branch protection on `main`
 - [ ] 10. Final English text, then Estonian and Russian translations
+- [ ] 11. Link previews: Open Graph tags and a preview image in `index.html`
 
 ## Needed from the owner
 
-Photo, LinkedIn URL, project screenshots (or taken from the live sites), rewritten English text.
+- [x] Photo
+- [x] LinkedIn URL
+- [ ] Project screenshots (or taken from the live sites)
+- [ ] Rewritten English text (see [`CONTENT-TODO.md`](CONTENT-TODO.md))
+- [ ] Link preview image (a page screenshot or the photo)
