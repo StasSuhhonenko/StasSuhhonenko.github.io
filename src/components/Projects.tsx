@@ -9,7 +9,6 @@ type ProjectsProps = {
   course: Project[]
 }
 
-/** Featured projects as large cards, then course projects as a compact list. */
 export function Projects({ featured, course }: ProjectsProps) {
   const { labels } = useLanguage()
 
@@ -40,13 +39,6 @@ export function Projects({ featured, course }: ProjectsProps) {
   )
 }
 
-/**
- * A large card. The screenshot is optional: without one the card starts with
- * the title, so it looks finished before the screenshots exist.
- *
- * `break-inside-avoid` keeps a card on one printed page instead of splitting
- * it across two. The screenshot is left out in print to save space.
- */
 function FeaturedCard({ project }: { project: Project }) {
   const { labels } = useLanguage()
 

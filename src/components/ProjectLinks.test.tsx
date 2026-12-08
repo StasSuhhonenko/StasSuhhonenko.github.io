@@ -15,7 +15,6 @@ const project: Project = {
   demoUrl: 'https://sample-demo.example.com/',
 }
 
-/** ProjectLinks reads its button names from the language context, so give it English. */
 function renderLinks(p: Project) {
   return render(
     <LanguageContext.Provider
@@ -31,7 +30,6 @@ afterEach(cleanup)
 describe('ProjectLinks', () => {
   it('shows Code, Live and Engine demo, each pointing at its own address', () => {
     renderLinks(project)
-    // The accessible name includes the hidden "– Sample" suffix.
     expect(screen.getByRole('link', { name: /^Code/ }).getAttribute('href')).toBe(project.codeUrl)
     expect(screen.getByRole('link', { name: /^Live/ }).getAttribute('href')).toBe(project.liveUrl)
     expect(screen.getByRole('link', { name: /^Engine demo/ }).getAttribute('href')).toBe(

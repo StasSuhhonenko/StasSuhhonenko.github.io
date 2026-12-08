@@ -10,14 +10,6 @@
     />
     <title>Stanislav Suhhonenko — Full-Stack Web Developer</title>
     <link rel="canonical" href="https://stassuhhonenko.github.io/" />
-
-    <!--
-      Link previews (Open Graph): what LinkedIn, Slack, Telegram, WhatsApp and
-      others show when the link is shared. Their crawlers don't run JavaScript,
-      so these must be static tags here, and image URLs must be absolute.
-      The card is drawn from docs/og-card.html; src/index-html.test.ts keeps the
-      title in step with the resume's headline.
-    -->
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Stanislav Suhhonenko" />
     <meta property="og:url" content="https://stassuhhonenko.github.io/" />
@@ -39,19 +31,13 @@
     <meta property="og:locale:alternate" content="ru_RU" />
     <meta property="profile:first_name" content="Stanislav" />
     <meta property="profile:last_name" content="Suhhonenko" />
-    <!-- X (Twitter) reads og: tags too, but needs this to show the large image. -->
     <meta name="twitter:card" content="summary_large_image" />
     <script>
-      // Picks the theme before the page is drawn, so dark-mode visitors never see
-      // a white flash while React loads. Same rule as src/theme/useTheme.ts:
-      // the visitor's saved choice, otherwise the system setting.
       ;(() => {
         let saved = null
         try {
           saved = localStorage.getItem('theme')
-        } catch {
-          // Storage blocked: fall back to the system setting.
-        }
+        } catch {}
         const dark =
           saved === 'dark' ||
           (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)

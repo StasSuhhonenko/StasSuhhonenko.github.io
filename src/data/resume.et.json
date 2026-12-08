@@ -9,10 +9,10 @@
     "photo": "/photo.jpg"
   },
   "about": [
-    "Tarkvaraarendaja, kellel on ulatuslik kogemus päris toodete arendamisel.",
+    "Tarkvaraarendaja, kellel on hea kogemus päris toodete arendamisel.",
     "Minu tehnoloogiad on JavaScript, TypeScript, HTML, CSS, React ja Node.js. Versioonihalduseks kasutan Giti. Oma projekte avaldan Verceli ja Netlify kaudu ning GitHub Actionsiga.",
-    "Tunnen end kindlalt taristu ja juurutamisega: olen kasutanud Terraformi, Ansible'it, Jinja2-te, YAML-it, Nginxi, Prometheust ja Grafanat, administreerinud Linuxit ning töötanud Dockeriga.",
-    "Enne programmeerimist töötasin kolm aastat live-service mängustuudios Lesta Games. Valmistasin mängudele sisu ette kuni väljalaskeni ja kirjutasin selle aluseks olnud disainidokumentatsiooni, töötades iga päev Jiras ja Confluence'is koos disainerite, kunstnike ja inseneridega.",
+    "Tunnen end kindlalt IT taristu juures: olen kasutanud Terraformi, Ansible'it, Jinja2-te, YAML-it, Nginxi, Prometheust ja Grafanat, administreerinud Linuxit ning töötanud Dockeriga.",
+    "Enne programmeerimist töötasin kolm aastat live-service arvutimängustuudios Lesta Games. Valmistasin mängudele sisu ette kuni väljalaskeni ja kirjutasin selle aluseks olnud disainidokumentatsiooni, töötades iga päev Jiras ja Confluence'is koos disainerite, kunstnike, inseneridega ja arendajaga.",
     "Eesti kodanik. Olen valmis töötama kontoris või hübriidselt Tallinnas või kaugtööna ELis."
   ],
   "skills": [

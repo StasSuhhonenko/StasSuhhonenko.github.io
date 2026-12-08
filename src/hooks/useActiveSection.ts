@@ -56,7 +56,6 @@ export function useActiveSection(ids: readonly SectionId[]): SectionId | null {
         setActive(picked)
         return
       }
-      // The last section whose top is above the line is the one being read.
       const line = readingLine()
       let current: SectionId | null = null
       for (const section of sections) {
@@ -69,19 +68,14 @@ export function useActiveSection(ids: readonly SectionId[]): SectionId | null {
     function pick(id: SectionId | null) {
       if (!id) return
       picked = id
-      // The scroll that follows is the link's, not the visitor's.
       userMayScroll = false
       pickedSeen = false
       update()
     }
 
-    // While a section is picked, decide whether this scroll ends the pick.
     function shouldRelease(id: SectionId) {
       if (userMayScroll) return true
-      // Fallback for scrolling that sends no input event to the page, such as
-      // dragging the scrollbar in Firefox: let go once the picked section has
-      // been in view and then left it, either upwards past the (unslid) reading
-      // line or downwards off the bottom of the screen.
+
       const box = document.getElementById(id)?.getBoundingClientRect()
       const inView =
         box !== undefined && box.bottom > window.innerHeight / 3 && box.top < window.innerHeight
@@ -94,12 +88,11 @@ export function useActiveSection(ids: readonly SectionId[]): SectionId | null {
       update()
     }
 
-    // Any link to a section: the navbar, the phone menu, or one in the text.
     function onClick(event: MouseEvent) {
       const link = event.target instanceof Element ? event.target.closest('a') : null
       if (link) pick(toSectionId(link.getAttribute('href') ?? ''))
     }
-    // Back / Forward between sections.
+
     function onHashChange() {
       pick(toSectionId(window.location.hash))
     }
@@ -111,18 +104,16 @@ export function useActiveSection(ids: readonly SectionId[]): SectionId | null {
     for (const type of inputEvents) {
       window.addEventListener(type, onUserInput, { passive: true })
     }
-    // A click comes after its pointerdown / keydown, so pick() resets the flag.
+
     document.addEventListener('click', onClick)
     window.addEventListener('hashchange', onHashChange)
     window.addEventListener('scroll', onScroll, { passive: true })
-    // The page changes height without scrolling too: a resized window, a
-    // language switch with longer text.
+
     const resizeObserver = new ResizeObserver(update)
     resizeObserver.observe(document.documentElement)
 
     update()
 
-    // Cleanup: stop listening when the component using the hook goes away.
     return () => {
       for (const type of inputEvents) window.removeEventListener(type, onUserInput)
       document.removeEventListener('click', onClick)

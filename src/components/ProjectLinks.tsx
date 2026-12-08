@@ -9,18 +9,6 @@ type ProjectLinksProps = {
   className?: string
 }
 
-/**
- * "Code" and "Live" buttons for one project, plus an "Engine demo" button when
- * the project has a second live build (`demoUrl`). Any of them may be missing
- * (only Project-X has a demo), and then its button is simply not shown.
- *
- * Every card has a "Code" button, and a screen reader listing all links on the
- * page would hear "Code, Code, Code…". The hidden `sr-only` text makes each one
- * unique ("Code – Project-X") without changing what sighted visitors see.
- *
- * In print, the buttons become plain text showing their address
- * ("github.com/…/Project-X"), since nobody can click "Code" on paper.
- */
 export function ProjectLinks({ project, className = '' }: ProjectLinksProps) {
   const { labels } = useLanguage()
   const { name, codeUrl, liveUrl, demoUrl } = project

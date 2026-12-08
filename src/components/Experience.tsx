@@ -7,7 +7,6 @@ type ExperienceProps = {
   entries: ExperienceEntry[]
 }
 
-/** Work history, newest first (the order of the resume file), separated by thin lines. */
 export function Experience({ entries }: ExperienceProps) {
   const { lang, labels } = useLanguage()
 

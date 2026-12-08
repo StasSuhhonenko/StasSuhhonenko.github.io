@@ -8,7 +8,6 @@ type EducationProps = {
   courses: Course[]
 }
 
-/** Degrees, then a short list of completed courses. */
 export function Education({ entries, courses }: EducationProps) {
   const { lang, labels } = useLanguage()
 

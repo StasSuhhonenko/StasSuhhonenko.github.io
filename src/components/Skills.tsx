@@ -6,7 +6,6 @@ type SkillsProps = {
   groups: SkillGroup[]
 }
 
-/** Skills in groups (Frontend, Backend, …): two columns from the `sm` breakpoint up. */
 export function Skills({ groups }: SkillsProps) {
   return (
     <Section id="skills">

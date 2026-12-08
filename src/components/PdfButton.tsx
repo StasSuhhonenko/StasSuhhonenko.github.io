@@ -1,14 +1,6 @@
 import { FileDown } from 'lucide-react'
 import { useLanguage } from '../i18n/language-context.ts'
 
-/**
- * Opens the browser's print dialog, where "Save as PDF" is one of the printers.
- * No PDF library: the browser prints the live page with the `print:` styles,
- * so the PDF always matches the current content and language.
- *
- * Icon-only, so the navbar fits on one row: "Save as PDF" is the tooltip
- * (`title`) and, as `sr-only` text, the name screen readers announce.
- */
 export function PdfButton() {
   const { labels } = useLanguage()
 
