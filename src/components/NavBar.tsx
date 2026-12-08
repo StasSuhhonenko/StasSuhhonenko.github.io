@@ -36,7 +36,7 @@ export function NavBar() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <LanguageSwitch />
+          <LanguageSwitch section={active} />
           <ThemeToggle />
           <PdfButton />
         </div>

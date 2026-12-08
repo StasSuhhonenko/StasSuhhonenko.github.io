@@ -1,37 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html>
   <head>
     <meta charset="UTF-8" />
+    <!-- Title, description, canonical and link-preview tags come from src/PageHead.tsx. -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Full-Stack Web Developer in Tallinn: React, TypeScript, Node.js and infrastructure. Resume and projects in English, Estonian and Russian."
-    />
-    <title>Stanislav Suhhonenko — Full-Stack Web Developer</title>
-    <link rel="canonical" href="https://stassuhhonenko.github.io/" />
-    <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content="Stanislav Suhhonenko" />
-    <meta property="og:url" content="https://stassuhhonenko.github.io/" />
-    <meta property="og:title" content="Stanislav Suhhonenko — Full-Stack Web Developer" />
-    <meta
-      property="og:description"
-      content="Full-Stack Web Developer in Tallinn: React, TypeScript, Node.js and infrastructure. Resume and projects in English, Estonian and Russian."
-    />
-    <meta property="og:image" content="https://stassuhhonenko.github.io/og-image.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Stanislav Suhhonenko, Full-Stack Web Developer, Tallinn, Estonia"
-    />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="et_EE" />
-    <meta property="og:locale:alternate" content="ru_RU" />
     <meta property="profile:first_name" content="Stanislav" />
     <meta property="profile:last_name" content="Suhhonenko" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Links shared before the per-language pages look like `/?lang=et#projects`.
+      // Paths must match langPath() in src/i18n/languages.ts.
+      ;(() => {
+        const paths = { en: '/', et: '/et/', ru: '/ru/' }
+        const lang = new URLSearchParams(location.search).get('lang')
+        if (Object.hasOwn(paths, lang)) location.replace(paths[lang] + location.hash)
+      })()
+    </script>
     <script>
       ;(() => {
         let saved = null
@@ -47,6 +32,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

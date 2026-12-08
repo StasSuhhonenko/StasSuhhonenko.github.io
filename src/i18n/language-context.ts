@@ -5,7 +5,6 @@ import type { Lang } from './languages.ts'
 
 export type LanguageContextValue = {
   lang: Lang
-  setLang: (lang: Lang) => void
   labels: Labels
   resume: Resume
 }

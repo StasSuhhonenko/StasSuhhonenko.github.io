@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { About } from './components/About.tsx'
 import { Education } from './components/Education.tsx'
 import { Experience } from './components/Experience.tsx'
@@ -12,14 +11,6 @@ import { useLanguage } from './i18n/language-context.ts'
 
 function App() {
   const { resume } = useLanguage()
-
-  // A shared link like `?lang=et#projects` should open at that section. The
-  // browser tries to jump there while loading, but the sections don't exist
-  // yet (React renders them afterwards), so we do the jump once on first render.
-  useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1))
-    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
-  }, [])
 
   return (
     <>
