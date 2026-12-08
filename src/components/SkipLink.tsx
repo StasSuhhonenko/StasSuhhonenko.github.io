@@ -1,16 +1,7 @@
 import { useLanguage } from '../i18n/language-context.ts'
 
-/** Id of the <main> element the skip link jumps to (set in App.tsx). */
 export const MAIN_ID = 'main'
 
-/**
- * "Skip to content": the first thing a keyboard user reaches with Tab, so they
- * can jump past the ~11 navbar items straight to the resume.
- *
- * It waits just above the top edge of the screen (`-translate-y-16`) and slides
- * down into view (`focus:translate-y-0`) the moment it receives keyboard focus.
- * Screen readers find it either way, since it is never actually hidden.
- */
 export function SkipLink() {
   const { labels } = useLanguage()
 

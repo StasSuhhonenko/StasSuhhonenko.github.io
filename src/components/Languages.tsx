@@ -5,7 +5,6 @@ type LanguagesProps = {
   languages: Language[]
 }
 
-/** Spoken languages as small tiles: name, level description and CEFR badge. */
 export function Languages({ languages }: LanguagesProps) {
   return (
     <Section id="languages">

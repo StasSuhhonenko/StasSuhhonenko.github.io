@@ -6,17 +6,6 @@ import { NavMenu } from './NavMenu.tsx'
 import { PdfButton } from './PdfButton.tsx'
 import { ThemeToggle } from './ThemeToggle.tsx'
 
-/**
- * The sticky bar: section links on the left, page controls on the right.
- *
- * - `sticky top-0` keeps it at the top of the screen while the page scrolls.
- * - `bg-page/80 backdrop-blur` is the frosted look: the page colour at 80%
- *   opacity, with whatever scrolls underneath blurred.
- * - The bar spans the full width; its contents use the same `max-w-3xl` column
- *   as the resume, so they line up with the cards.
- * - From the `md` breakpoint (768px) the links show in a row; below it they
- *   fold into the ☰ menu (NavMenu).
- */
 export function NavBar() {
   const { labels } = useLanguage()
   const active = useActiveSection(SECTION_IDS)
@@ -32,7 +21,6 @@ export function NavBar() {
                 <li key={id}>
                   <a
                     href={`#${id}`}
-                    // aria-current tells screen readers "you are here".
                     aria-current={isActive ? 'location' : undefined}
                     className={`focus-visible:outline-brand rounded-full px-2 py-1.5 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
                       isActive ? 'bg-tag text-tag-ink' : 'text-muted hover:text-brand-hover'

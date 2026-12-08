@@ -7,18 +7,6 @@ type HeaderProps = {
   basics: Basics
 }
 
-/**
- * Name, headline, city and contact links, with an optional photo.
- *
- * Without a photo the text block simply takes the whole width, so the header
- * looks finished either way. On phones everything is centred and stacked; from
- * the `sm` breakpoint up, the photo sits to the left of the text.
- *
- * The page controls (language, theme, PDF) live in the sticky NavBar above it.
- *
- * In print, the contact links lose their pill look and show their address
- * ("linkedin.com/in/…") instead of the word "LinkedIn".
- */
 export function Header({ basics }: HeaderProps) {
   const { name, headline, location, email, linkedin, github, photo } = basics
 
@@ -44,8 +32,6 @@ export function Header({ basics }: HeaderProps) {
     <header>
       <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:gap-8 sm:text-left">
         {photo && (
-          // alt="" because the name is printed right next to the photo:
-          // a screen reader would otherwise read the name twice.
           <img
             src={photo}
             alt=""
@@ -68,8 +54,6 @@ export function Header({ basics }: HeaderProps) {
               <li key={href}>
                 <a
                   href={href}
-                  // External sites open in a new tab so the resume stays open.
-                  // rel="noreferrer" stops the new tab from controlling this one.
                   {...(external && { target: '_blank', rel: 'noreferrer' })}
                   className="hover:text-brand-hover hover:ring-brand focus-visible:outline-brand bg-card text-body ring-line inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium shadow-sm ring-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 print:p-0 print:shadow-none print:ring-0"
                 >

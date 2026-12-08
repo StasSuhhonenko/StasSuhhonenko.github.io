@@ -3,7 +3,6 @@ type TagListProps = {
   className?: string
 }
 
-/** A wrapping row of small rounded tags — skills, or a project's tech stack. */
 export function TagList({ tags, className = '' }: TagListProps) {
   return (
     <ul className={`flex flex-wrap gap-2 ${className}`}>

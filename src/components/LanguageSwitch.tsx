@@ -1,12 +1,6 @@
 import { useLanguage } from '../i18n/language-context.ts'
 import { LANGUAGE_NAMES, LANGUAGES } from '../i18n/languages.ts'
 
-/**
- * EN / ET / RU buttons. `aria-pressed` tells screen readers which one is
- * active. Each button also contains its full name ("Eesti") as screen-reader-only
- * text, read in its own language thanks to the `lang` attribute. The visible
- * code stays part of the name, so voice control ("click ET") still works.
- */
 export function LanguageSwitch() {
   const { lang, setLang, labels } = useLanguage()
 

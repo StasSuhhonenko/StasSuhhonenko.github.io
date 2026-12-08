@@ -1,12 +1,5 @@
 import type { ReactNode, SVGProps } from 'react'
 
-/*
- * Brand logos. Lucide (our icon set) dropped brand logos in v1, so these two
- * are copied from Tabler Icons 3.55.0 — MIT licence, © Paweł Kuna,
- * https://tabler.io/icons. Tabler uses the same 24×24 grid and 2px rounded
- * stroke as Lucide, so they look like one set when used side by side.
- */
-
 type IconProps = SVGProps<SVGSVGElement>
 
 function StrokeIcon({ children, ...props }: IconProps & { children: ReactNode }) {

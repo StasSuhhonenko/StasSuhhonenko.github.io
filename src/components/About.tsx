@@ -1,11 +1,9 @@
 import { Section } from './Section.tsx'
 
 type AboutProps = {
-  /** One string per paragraph (`resume.about`). */
   paragraphs: string[]
 }
 
-/** The About section. The first paragraph is the pitch, so it is set a little larger. */
 export function About({ paragraphs }: AboutProps) {
   const [pitch, ...rest] = paragraphs
 
