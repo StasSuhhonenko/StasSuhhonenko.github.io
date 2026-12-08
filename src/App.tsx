@@ -11,8 +11,6 @@ import { MAIN_ID, SkipLink } from './components/SkipLink.tsx'
 import { useLanguage } from './i18n/language-context.ts'
 
 function App() {
-  // The resume in the current language. Switching language gives a new
-  // `resume`, and React re-renders the sections with it.
   const { resume } = useLanguage()
 
   // A shared link like `?lang=et#projects` should open at that section. The
@@ -29,11 +27,7 @@ function App() {
       <NavBar />
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16 print:max-w-none print:p-0">
         <Header basics={resume.basics} />
-        {/*
-          tabIndex={-1}: the skip link can move keyboard focus here, although
-          <main> is not normally focusable. outline-none hides the focus ring
-          that this programmatic focus would draw around the whole resume.
-        */}
+        {/* tabIndex={-1} lets the skip link focus <main>; outline-none hides that focus ring. */}
         <main
           id={MAIN_ID}
           tabIndex={-1}

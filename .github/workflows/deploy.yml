@@ -1,19 +1,15 @@
-# CD = "Continuous Deployment": every push to `main` (i.e. every merged pull request)
-# builds the site and publishes it to GitHub Pages.
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
-  workflow_dispatch: # also allows a manual run from the Actions tab
+  workflow_dispatch:
 
-# The minimum rights the deploy needs: read the code, publish to Pages.
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Never run two deploys at once; let an in-progress deploy finish.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -30,7 +26,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      # Packs the built `dist` folder in the format GitHub Pages expects.
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

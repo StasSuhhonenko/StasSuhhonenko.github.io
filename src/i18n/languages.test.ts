@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { detectLanguage } from './languages.ts'
 
-// The values a first-time visitor with an English browser would have.
 const nothingChosen = { search: '', stored: null, browserLanguages: ['en-US'] }
 
 describe('detectLanguage', () => {
@@ -33,7 +32,6 @@ describe('detectLanguage', () => {
   })
 
   it('skips unknown values instead of trusting them', () => {
-    // A hand-edited link or an old saved value must not break the page.
     expect(detectLanguage({ search: '?lang=de', stored: 'xx', browserLanguages: ['et-EE'] })).toBe(
       'et',
     )
