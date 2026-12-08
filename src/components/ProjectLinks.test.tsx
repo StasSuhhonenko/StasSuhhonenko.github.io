@@ -17,9 +17,7 @@ const project: Project = {
 
 function renderLinks(p: Project) {
   return render(
-    <LanguageContext.Provider
-      value={{ lang: 'en', setLang: () => {}, labels: labels.en, resume: resumes.en }}
-    >
+    <LanguageContext.Provider value={{ lang: 'en', labels: labels.en, resume: resumes.en }}>
       <ProjectLinks project={p} />
     </LanguageContext.Provider>,
   )

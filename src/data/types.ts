@@ -9,6 +9,8 @@ export type Basics = {
   name: string
   headline: string
   location: string
+  /** Search results and link previews; no JavaScript runs there. */
+  metaDescription: string
   email: string
   linkedin: string
   github: string

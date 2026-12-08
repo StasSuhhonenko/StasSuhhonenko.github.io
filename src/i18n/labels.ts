@@ -1,9 +1,5 @@
 import type { Lang } from './languages.ts'
 
-/**
- * The page's own words: everything visible that is not part of the resume itself.
- * Every language must provide every label — a missing one fails the type-check.
- */
 export type Labels = {
   sections: {
     about: string
@@ -15,24 +11,17 @@ export type Labels = {
   }
   courseProjects: string
   courses: string
-  /** End of an ongoing period: "Apr 2023 – present". */
   present: string
   code: string
   live: string
-  /** A project's second live build (`demoUrl`). Differs from `live`, which is "Demo" in ET/RU. */
+  /** Not the same as `live`, which is already "Demo" in ET/RU. */
   demo: string
   screenshotOf: (projectName: string) => string
-  /** Accessible name of the language switch. */
   language: string
-  /** Name of the dark-theme toggle button. */
   darkTheme: string
-  /** The button that opens the print dialog. */
   savePdf: string
-  /** Name of the section navigation and of the phone menu button that opens it. */
   sectionsNav: string
-  /** Close button of the phone menu. */
   closeMenu: string
-  /** Keyboard-only link that jumps past the navbar to the resume. */
   skipToContent: string
 }
 

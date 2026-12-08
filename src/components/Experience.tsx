@@ -18,11 +18,7 @@ export function Experience({ entries }: ExperienceProps) {
             key={`${job.company}-${job.period.start}`}
             className="py-6 first:pt-0 last:pb-0 print:py-4"
           >
-            {/*
-              In print, a long job may continue on the next page, but its title,
-              company and summary stay together: a title alone at the bottom of a
-              page, with its text on the next one, reads badly.
-            */}
+            {/* In print, keep a job's title and summary on the same page. */}
             <div className="break-inside-avoid">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="text-heading text-lg font-semibold">{job.position}</h3>

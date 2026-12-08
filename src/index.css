@@ -1,24 +1,10 @@
 @import 'tailwindcss';
 
-/*
- * `dark:` utilities apply when <html> has the `dark` class (set by the theme
- * toggle and the small script in index.html), instead of Tailwind's default of
- * following the system setting directly. Few components need `dark:` though:
- * the colour roles below switch by themselves.
- */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /*
-   * Inter, self-hosted: the font files come from @fontsource-variable/inter
-   * (imported in main.tsx), not from Google's servers. Its CSS splits the font
-   * by alphabet, so a browser only downloads the Latin, Latin Extended
-   * (Estonian õ, š, ž) or Cyrillic files a page actually uses.
-   * Overriding --font-sans makes Inter the default font of the whole page.
-   */
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 
-  /* The accent hue in one place: switch indigo for another Tailwind colour here. */
   --color-accent-50: var(--color-indigo-50);
   --color-accent-200: var(--color-indigo-200);
   --color-accent-300: var(--color-indigo-300);
@@ -28,50 +14,35 @@
   --color-accent-700: var(--color-indigo-700);
   --color-accent-950: var(--color-indigo-950);
 
-  /*
-   * Colour roles, light theme. Components use these names, not raw colours:
-   * `bg-card`, `text-heading`, `ring-line`, ... The `.dark` block further down
-   * gives the same names dark values, so one class works in both themes.
-   */
+  --color-page: var(--color-slate-50);
+  --color-card: var(--color-white);
+  --color-inset: var(--color-slate-50);
 
-  /* Surfaces */
-  --color-page: var(--color-slate-50); /* page background */
-  --color-card: var(--color-white); /* section cards, buttons */
-  --color-inset: var(--color-slate-50); /* panels inside a card */
+  --color-line: var(--color-slate-200);
+  --color-divider: var(--color-slate-100);
 
-  /* Lines */
-  --color-line: var(--color-slate-200); /* outlines of cards and buttons */
-  --color-divider: var(--color-slate-100); /* separators between list entries */
-
-  /* Text, strongest to faintest */
   --color-heading: var(--color-slate-900);
   --color-strong: var(--color-slate-800);
   --color-body: var(--color-slate-700);
-  --color-prose: var(--color-slate-600); /* paragraphs */
-  --color-muted: var(--color-slate-500); /* dates, secondary text */
+  --color-prose: var(--color-slate-600);
+  --color-muted: var(--color-slate-500);
   --color-faint: var(--color-slate-400);
 
-  /* Accent */
-  --color-brand: var(--color-accent-600); /* accent text, links, focus outlines */
+  --color-brand: var(--color-accent-600);
   --color-brand-hover: var(--color-accent-700);
-  --color-brand-fill: var(--color-accent-600); /* filled badges and buttons, white text on top */
-  --color-tag: var(--color-accent-50); /* tag background */
-  --color-tag-ink: var(--color-accent-700); /* tag text */
+  --color-brand-fill: var(--color-accent-600);
+  --color-tag: var(--color-accent-50);
+  --color-tag-ink: var(--color-accent-700);
 }
 
 @layer base {
   :root {
-    /* Tells the browser to draw scrollbars and form controls light... */
     color-scheme: light;
   }
 
-  /*
-   * `@media screen`: the dark theme only exists on screen. A printout or PDF
-   * always uses the light colours, whichever theme the visitor picked.
-   */
+  /* Screen only: print and PDF always use the light colours. */
   @media screen {
     .dark {
-      /* ...or dark. */
       color-scheme: dark;
 
       --color-page: var(--color-slate-950);
@@ -88,10 +59,7 @@
       --color-muted: var(--color-slate-400);
       --color-faint: var(--color-slate-500);
 
-      /*
-       * Lighter accent shades: dark indigo text would be hard to read on dark grey.
-       * --color-brand-fill stays as it is: white text needs the darker indigo behind it.
-       */
+      /* --color-brand-fill stays dark on purpose: it carries white text. */
       --color-brand: var(--color-accent-400);
       --color-brand-hover: var(--color-accent-300);
       --color-tag: var(--color-accent-950);
@@ -105,15 +73,8 @@
   }
 
   /*
-   * When the page scrolls to one of these elements, stop 5rem short of it: the
-   * 3.5rem sticky bar plus some air. That covers both a navbar link jumping to
-   * a section (the bar never covers its heading) and a keyboard user tabbing
-   * back up through links (the focused link never hides under the bar).
-   *
-   * Why not `scroll-padding-top` on <html>, which does the same page-wide? It
-   * also applies to the phone menu: when its ✕ button got keyboard focus,
-   * Chrome treated it as "hidden under the bar" and scrolled the page behind
-   * the menu by ~380px. scroll-margin only affects the elements listed here.
+   * Not `scroll-padding-top` on <html>: that also applies inside the phone menu,
+   * and Chrome scrolled the page behind it when the ✕ button got focus.
    */
   header *,
   main,
@@ -121,72 +82,41 @@
     scroll-margin-top: 5rem;
   }
 
-  /* Smooth scrolling, but only for visitors who haven't asked their OS for less motion. */
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
     }
   }
 
-  /*
-   * While the phone menu is open, the page behind it doesn't scroll. `:has()`
-   * reads "html that contains an open .nav-overlay", so no JavaScript needed.
-   */
   html:has(.nav-overlay[open]) {
     overflow: hidden;
   }
 
-  /*
-   * Print / "Save as PDF". The layout tweaks live on the components as `print:`
-   * classes; these are the page-wide settings.
-   */
   @media print {
     :root {
-      /* White paper instead of the light-grey page background. */
       --color-page: var(--color-white);
-      /*
-       * Tailwind computes every spacing class (p-6, gap-2, mt-4, line heights
-       * like text-base/7, ...) from this one variable: `calc(var(--spacing) * 6)`.
-       * Lowering it from 0.25rem tightens the whole page at once.
-       */
       --spacing: 0.2rem;
     }
 
     html {
-      /*
-       * Every size on the page is in rem, so a smaller root font shrinks the
-       * whole layout evenly: 12.5px ≈ 9.5pt, a usual resume text size.
-       */
       font-size: 12.5px;
-      /*
-       * Browsers skip background colours when printing unless told otherwise —
-       * the CEFR badges (white text on indigo) would print as invisible white
-       * text on white. `exact` keeps the backgrounds.
-       */
+      /* Without it, the CEFR badges print as white text on white. */
       print-color-adjust: exact;
     }
   }
 
-  /* A4 (the paper size in Estonia and the rest of Europe) with modest margins. */
   @page {
     size: A4;
     margin: 14mm 14mm 16mm;
   }
 }
 
-/*
- * The phone menu overlay (NavMenu.tsx), styled like the Omnifood project's:
- * full screen, the page colour at 90% with a blur, sliding in from the right.
- * Written as plain CSS rather than utility classes because it is mostly about
- * the <dialog>'s open/closed states and its animation.
- */
 @layer components {
   .nav-overlay {
-    /* Undo the browser's default dialog box (centred, bordered, padded). */
     position: fixed;
     inset: 0;
     width: 100%;
-    height: 100dvh; /* dvh: the visible height, even with a phone's address bar showing */
+    height: 100dvh;
     max-width: none;
     max-height: none;
     margin: 0;
@@ -197,14 +127,9 @@
     backdrop-filter: blur(12px);
     color: var(--color-body);
 
-    /* Closed state: off-screen to the right and transparent. */
     opacity: 0;
     transform: translateX(100%);
-    /*
-     * `allow-discrete` lets the browser animate the closing too: it keeps the
-     * dialog displayed (and in the top layer, `overlay`) until the slide-out
-     * has finished, instead of removing it instantly.
-     */
+    /* allow-discrete keeps the dialog displayed until the slide-out finishes. */
     transition:
       opacity 0.3s,
       transform 0.3s,
@@ -219,11 +144,7 @@
     transform: none;
   }
 
-  /*
-   * A dialog that was `display: none` has no "before" state to animate from.
-   * @starting-style supplies one: the opening animation starts from here.
-   * Browsers without it simply show the menu, no animation, nothing broken.
-   */
+  /* A dialog coming from display: none has no state to animate from without this. */
   @starting-style {
     .nav-overlay[open] {
       opacity: 0;
@@ -231,7 +152,6 @@
     }
   }
 
-  /* The overlay already covers everything; no extra dimming layer behind it. */
   .nav-overlay::backdrop {
     background: transparent;
   }
@@ -243,24 +163,13 @@
   }
 }
 
-/*
- * The theme switch animation (useTheme.ts, switchWithCircle). During a view
- * transition the browser shows two snapshots of the page, old theme below and
- * new theme on top, and by default cross-fades them. Our script animates the
- * new one as a growing circle instead, so the default fade is switched off and
- * the old snapshot stays fully visible underneath.
- */
+/* useTheme.ts animates the new snapshot as a circle; the default cross-fade would fight it. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 
-/*
- * The toggle's new sun / moon spins in. `:active-view-transition` matches only
- * while a view transition runs, so the icon doesn't spin on page load, and
- * not for visitors who asked for less motion (they get no transition at all).
- */
 @keyframes theme-icon-in {
   from {
     opacity: 0;
@@ -268,6 +177,7 @@
   }
 }
 
+/* Only during a theme switch, so the icon doesn't spin on page load or hydration. */
 :root:active-view-transition .theme-icon {
   animation: theme-icon-in 0.5s ease-out;
 }
