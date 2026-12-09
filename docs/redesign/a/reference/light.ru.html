@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stanislav Suhhonenko, Full-Stack веб-разработчик</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+
+<style>
+body{margin:0;background:#eef6ff}
+a{color:#00607f;text-decoration:none}a:hover{color:#8a4b00}
+h1,h2,h3,h4,p,ul{margin:0;padding:0}
+ul{list-style:none}
+.glass{background:linear-gradient(155deg,rgba(255,255,255,.78),rgba(255,255,255,.46) 45%,rgba(222,210,255,.46));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.95);border-radius:34px 10px 34px 10px;box-shadow:0 0 0 1px rgba(40,90,150,.13),inset 0 1px 0 #fff,inset 0 -26px 50px rgba(90,180,240,.12),0 24px 50px rgba(45,85,150,.17)}
+.core{background:rgba(255,255,255,.62);border:1px solid rgba(0,96,127,.18);border-radius:22px 6px 22px 6px}
+.chip{display:inline-block;padding:5px 12px;font-size:14px;line-height:20px;color:#132a4a;background:rgba(255,255,255,.68);border:1px solid rgba(0,96,127,.28);border-radius:12px 3px 12px 3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;box-sizing:border-box;padding:0 18px;font:600 14px 'Exo 2',sans-serif;color:#0b2a45;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(197,232,249,.72));border:1px solid rgba(0,96,127,.45);border-radius:16px 4px 16px 4px;box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(45,85,150,.12);cursor:pointer}
+a.btn:hover,button.btn:hover{background:#ffb757;border-color:#c97a14;color:#1c1002}
+.hot{background:#ffb757;border-color:#c97a14;color:#1c1002}
+a.hot{color:#1c1002}
+.nav{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font:500 13px 'Tektur',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1d3050}
+a:focus-visible,button:focus-visible{outline:2px solid #8a4b00;outline-offset:3px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.glass.bar{padding:8px 16px;border-radius:28px 8px 28px 8px}
+.menu{display:flex;flex-wrap:wrap;margin-right:auto}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.brand,.burger,.avatar,.more-btn{display:none}
+@media (max-width:1100px){
+.brand{display:inline-flex;align-items:center;min-height:44px;margin-right:auto;font:700 18px 'Tektur',sans-serif;letter-spacing:.14em}
+.burger{display:inline-flex}
+.menu{order:3;flex-basis:100%;display:none;flex-direction:column;margin:0}
+.tools{order:4;flex-basis:100%;display:none;padding:4px 0 8px}
+.menu.open,.tools.open{display:flex}
+.glass:not(.bar):not(.idcard){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(155deg,rgba(255,255,255,.95),rgba(245,250,255,.93) 45%,rgba(237,232,255,.94))!important}
+.glass.bar{background:rgba(255,255,255,.9)}
+.sky{width:1000px!important;height:625px!important;left:auto!important;right:-90px}
+}
+@media (min-width:641px) and (max-width:951px){
+.side{flex-direction:row!important;justify-content:center!important}
+.side ul{flex:1;align-self:center!important;max-width:420px}
+}
+@media (max-width:640px){
+.sky{width:720px!important;height:450px!important;right:-55px;top:40px!important}
+.top{padding:10px 12px 0!important;top:8px!important}
+.glass.bar{padding:6px 10px!important;gap:6px 8px}
+.wrap{padding:48px 16px 0!important;gap:48px!important}
+.hero{gap:14px!important;min-height:0!important}
+.glass:not(.bar){padding:20px!important;border-radius:24px 8px 24px 8px!important}
+.frame{display:none!important}
+.avatar{display:block;flex:none;width:76px;height:76px;overflow:hidden;border-radius:50%;background:#bfeaff;border:2px solid #1c9fc9}
+.avatar img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.rail-cap{width:24px!important}
+.rail-mid{display:none}
+h2{font-size:19px!important;letter-spacing:.1em!important}
+article h3{font-size:24px!important}
+.chip{font-size:13px;padding:4px 10px}
+.course-row{flex-direction:column;gap:2px!important}
+.more-btn{display:inline-flex;align-self:flex-start}
+.more{display:none!important}
+.more.open{display:flex!important}
+.foot{height:300px!important}
+}
+@media (prefers-reduced-transparency:reduce){
+.glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(155deg,rgba(255,255,255,.95),rgba(245,250,255,.93) 45%,rgba(237,232,255,.94))!important}
+}
+</style>
+
+</head>
+<body>
+
+
+
+<div style="position: relative; overflow: clip; background: linear-gradient(180deg, #e4f2ff 0%, #f6f9ff 30%, #f1edff 62%, #fff1e6 100%); color: #1d3050; font-family: 'Exo 2', sans-serif; font-size: 16px; line-height: 1.65">
+
+<svg class="sky" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice" style="position: absolute; left: 0; top: 0; width: 100%; height: 900px">
+  <defs>
+    <radialGradient id="planet" cx="0.32" cy="0.28" r="0.85">
+      <stop offset="0" stop-color="#ffffff"></stop>
+      <stop offset="0.38" stop-color="#bfe6fb"></stop>
+      <stop offset="0.72" stop-color="#86bdec"></stop>
+      <stop offset="1" stop-color="#8f93dc"></stop>
+    </radialGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.7" stop-color="#7fc8ee" stop-opacity="0.45"></stop>
+      <stop offset="1" stop-color="#7fc8ee" stop-opacity="0"></stop>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" x2="1">
+      <stop offset="0" stop-color="#e8932a" stop-opacity="0"></stop>
+      <stop offset="0.45" stop-color="#e8932a" stop-opacity="0.9"></stop>
+      <stop offset="1" stop-color="#7a5fe0" stop-opacity="0.2"></stop>
+    </linearGradient>
+  </defs>
+  <g fill="#3f6fb0" fill-opacity="0.45">
+    <circle cx="64" cy="140" r="1.6"></circle><circle cx="182" cy="62" r="1"></circle><circle cx="248" cy="388" r="1.2"></circle><circle cx="332" cy="118" r="2"></circle><circle cx="405" cy="560" r="1"></circle><circle cx="502" cy="52" r="1.3"></circle><circle cx="596" cy="470" r="1.6"></circle><circle cx="668" cy="120" r="1"></circle><circle cx="742" cy="308" r="1.2"></circle><circle cx="811" cy="88" r="2"></circle><circle cx="866" cy="612" r="1"></circle><circle cx="934" cy="196" r="1.2"></circle><circle cx="1046" cy="54" r="1.5"></circle><circle cx="1392" cy="118" r="1.8"></circle><circle cx="1348" cy="520" r="1.1"></circle><circle cx="108" cy="632" r="1.4"></circle><circle cx="38" cy="420" r="1"></circle><circle cx="704" cy="660" r="1.3"></circle><circle cx="1210" cy="42" r="1"></circle><circle cx="456" cy="238" r="0.9"></circle>
+  </g>
+  <circle cx="1150" cy="330" r="360" fill="url(#halo)"></circle>
+  <circle cx="1150" cy="330" r="272" fill="url(#planet)"></circle>
+  <ellipse cx="1150" cy="340" rx="460" ry="92" fill="none" stroke="url(#ring)" stroke-width="3" transform="rotate(-17 1150 340)"></ellipse>
+  <ellipse cx="1150" cy="340" rx="418" ry="78" fill="none" stroke="url(#ring)" stroke-width="12" stroke-opacity="0.22" transform="rotate(-17 1150 340)"></ellipse>
+  <circle cx="838" cy="152" r="26" fill="#a994ee" fill-opacity="0.75"></circle>
+  <g fill="none" stroke="#00607f" stroke-opacity="0.17">
+    <path d="M-80 760 Q 720 520 1520 760"></path>
+    <path d="M-80 810 Q 720 580 1520 810"></path>
+    <path d="M-80 862 Q 720 650 1520 862"></path>
+    <path d="M720 640 L 220 900 M720 640 L 520 900 M720 640 L 920 900 M720 640 L 1220 900"></path>
+  </g>
+</svg>
+
+<div aria-hidden="true" style="position: absolute; left: -220px; top: 1150px; width: 720px; height: 720px; border-radius: 50%; background: radial-gradient(circle, rgba(58,196,255,.34), rgba(58,196,255,0) 68%)"></div>
+<div aria-hidden="true" style="position: absolute; right: -240px; top: 2000px; width: 780px; height: 780px; border-radius: 50%; background: radial-gradient(circle, rgba(165,120,255,.34), rgba(165,120,255,0) 68%)"></div>
+<div aria-hidden="true" style="position: absolute; left: -160px; top: 3150px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(255,170,90,.24), rgba(255,170,90,0) 68%)"></div>
+
+<div class="top" style="position: sticky; top: 12px; z-index: 5; max-width: 1200px; margin: 0 auto; padding: 14px 24px 0">
+  <div class="glass bar">
+    <span class="brand">SS</span>
+    <nav class="menu" id="menu" aria-label="Разделы">
+      <a class="nav" href="#about">Обо мне</a>
+      <a class="nav" href="#skills">Навыки</a>
+      <a class="nav" href="#projects">Проекты</a>
+      <a class="nav" href="#experience">Опыт работы</a>
+      <a class="nav" href="#education">Образование</a>
+    </nav>
+    <div class="tools" id="tools">
+      <a class="btn" href="light.html" style="padding: 0 14px">EN</a>
+      <a class="btn" href="light.et.html" style="padding: 0 14px">ET</a>
+      <a class="btn hot" href="light.ru.html" aria-current="page" style="padding: 0 14px">RU</a>
+      <button type="button" class="btn">Сохранить в PDF</button>
+    </div>
+    <a class="btn" href="dark.ru.html" aria-label="Тёмная тема">Тёмная</a>
+    <button type="button" class="btn burger" id="burger" aria-expanded="false" aria-controls="menu">Меню</button>
+  </div>
+</div>
+
+<div class="wrap" style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 72px 24px 0; display: flex; flex-direction: column; gap: 88px">
+
+  <header class="hero" style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px; min-height: 440px">
+    <div class="glass idcard" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: clamp(24px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; gap: 20px; border-radius: 64px 12px 64px 12px">
+      <div style="display: flex; align-items: center; gap: 16px">
+        <span class="avatar"><img src="assets/photo.jpg" alt="Фото Stanislav Suhhonenko"></span>
+        <p style="font: 500 14px 'Tektur', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #8a4b00">Таллин, Эстония</p>
+      </div>
+      <h1 style="font: 700 clamp(34px, 6vw, 76px)/1.04 'Tektur', sans-serif; color: #0c1a35; text-shadow: 0 0 28px rgba(255,255,255,.95)">Stanislav<br>Suhhonenko</h1>
+      <p style="font-size: 24px; font-weight: 500; color: #00607f">Full-Stack веб-разработчик</p>
+      <p style="max-width: 560px; color: #2a4066">В офисе или гибридно в Таллине либо удалённо в ЕС. Гражданин Эстонии.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
+        <a class="btn hot" href="mailto:stanislav.suhhonenko@gmail.com">stanislav.suhhonenko@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/stanislav-suhhonenko/">LinkedIn</a>
+        <a class="btn" href="https://github.com/StasSuhhonenko">GitHub</a>
+      </div>
+    </div>
+
+    <div class="glass side" style="flex: 1 1 320px; box-sizing: border-box; padding: 28px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 22px">
+      <div class="frame" style="flex: none; width: 236px; height: 272px; overflow: hidden; border-radius: 118px 118px 26px 26px; background: #bfeaff; border: 2px solid #1c9fc9; box-shadow: 0 0 0 8px rgba(28,159,201,.13), 0 0 44px rgba(60,170,225,.45)">
+        <img src="assets/photo.jpg" alt="Фото Stanislav Suhhonenko" style="width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply">
+      </div>
+      <ul aria-label="Языки" style="align-self: stretch; display: flex; flex-direction: column; gap: 10px">
+        <li class="core" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px">
+          <span style="font-size: 14px">Русский, родной</span>
+          <span style="display: flex; align-items: center; gap: 3px"><span style="width: 10px; height: 12px; background: #f2a23c"></span><span style="width: 10px; height: 12px; background: #f2a23c"></span><span style="width: 10px; height: 12px; background: #f2a23c"></span><span style="width: 10px; height: 12px; background: #f2a23c"></span><span style="width: 10px; height: 12px; background: #f2a23c"></span><span style="width: 10px; height: 12px; background: #f2a23c"></span><span style="width: 28px; text-align: right; font: 600 13px 'Tektur', sans-serif; color: #8a4b00">C2</span></span>
+        </li>
+        <li class="core" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px">
+          <span style="font-size: 14px">Английский</span>
+          <span style="display: flex; align-items: center; gap: 3px"><span style="width: 10px; height: 12px; background: #1c9fc9"></span><span style="width: 10px; height: 12px; background: #1c9fc9"></span><span style="width: 10px; height: 12px; background: #1c9fc9"></span><span style="width: 10px; height: 12px; background: #1c9fc9"></span><span style="width: 10px; height: 12px; background: #1c9fc9"></span><span style="width: 10px; height: 12px; background: rgba(0,96,127,.16)"></span><span style="width: 28px; text-align: right; font: 600 13px 'Tektur', sans-serif; color: #00607f">C1</span></span>
+        </li>
+        <li class="core" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px">
+          <span style="font-size: 14px">Эстонский</span>
+          <span style="display: flex; align-items: center; gap: 3px"><span style="width: 10px; height: 12px; background: #8c74e8"></span><span style="width: 10px; height: 12px; background: #8c74e8"></span><span style="width: 10px; height: 12px; background: #8c74e8"></span><span style="width: 10px; height: 12px; background: #8c74e8"></span><span style="width: 10px; height: 12px; background: rgba(79,56,176,.17)"></span><span style="width: 10px; height: 12px; background: rgba(79,56,176,.17)"></span><span style="width: 28px; text-align: right; font: 600 13px 'Tektur', sans-serif; color: #4f38b0">B2</span></span>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <section id="about" style="display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 96px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span aria-hidden="true" class="rail-cap" style="width: 54px; height: 20px; border-radius: 20px 0 0 20px; background: #f2a23c"></span>
+      <h2 style="font: 600 24px/1 'Tektur', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #0c1a35; padding: 0 8px">Обо мне</h2>
+      <span aria-hidden="true" style="flex: 1; height: 4px; background: rgba(0,96,127,.28)"></span>
+      <span aria-hidden="true" class="rail-mid" style="width: 40px; height: 20px; background: #8c74e8"></span>
+      <span aria-hidden="true" style="width: 18px; height: 20px; border-radius: 0 20px 20px 0; background: #1c9fc9"></span>
+    </div>
+    <div class="glass" style="padding: 36px 40px; display: flex; flex-direction: column; gap: 18px">
+      <p style="font-size: 22px; line-height: 1.5; font-weight: 500; color: #0c1a35">Разработчик с обширным опытом работы над реальными продуктами.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 18px 40px">
+        <p style="flex: 1 1 420px">Мой стек: JavaScript, TypeScript, HTML, CSS, React и Node.js. Для контроля версий использую Git, проекты разворачиваю на Vercel, Netlify и через GitHub Actions. Работал с Terraform, Ansible, Jinja2, YAML, Nginx, Prometheus, Grafana и Docker, занимался администрированием Linux.</p>
+        <p style="flex: 1 1 420px">До программирования я три года работал в Lesta Games, студии live-service игр. Готовил контент для игр до релиза и писал дизайн-документацию, на которой он строился. Ежедневно работал в Jira и Confluence вместе с геймдизайнерами, художниками и инженерами.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" style="display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 96px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span aria-hidden="true" class="rail-cap" style="width: 54px; height: 20px; border-radius: 20px 0 0 20px; background: #8c74e8"></span>
+      <h2 style="font: 600 24px/1 'Tektur', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #0c1a35; padding: 0 8px">Навыки</h2>
+      <span aria-hidden="true" style="flex: 1; height: 4px; background: rgba(0,96,127,.28)"></span>
+      <span aria-hidden="true" class="rail-mid" style="width: 40px; height: 20px; background: #1c9fc9"></span>
+      <span aria-hidden="true" style="width: 18px; height: 20px; border-radius: 0 20px 20px 0; background: #f2a23c"></span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px">
+      <div class="glass" style="flex: 1 1 520px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+        <h3 style="font: 600 16px 'Tektur', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #00607f">Frontend</h3>
+        <ul style="display: flex; flex-wrap: wrap; gap: 8px"><li class="chip">TypeScript</li><li class="chip">JavaScript</li><li class="chip">React</li><li class="chip">Next.js</li><li class="chip">Zustand</li><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">Tailwind CSS</li><li class="chip">Sass</li><li class="chip">PixiJS</li><li class="chip">Three.js</li></ul>
+      </div>
+      <div class="glass" style="flex: 1 1 260px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+        <h3 style="font: 600 16px 'Tektur', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #00607f">Backend</h3>
+        <ul style="display: flex; flex-wrap: wrap; gap: 8px"><li class="chip">Node.js</li><li class="chip">Zod</li><li class="chip">Python</li><li class="chip">Java</li></ul>
+      </div>
+      <div class="glass" style="flex: 1 1 260px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+        <h3 style="font: 600 16px 'Tektur', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #00607f">Базы данных</h3>
+        <ul style="display: flex; flex-wrap: wrap; gap: 8px"><li class="chip">SQL</li><li class="chip">PostgreSQL</li><li class="chip">MySQL</li></ul>
+      </div>
+      <div class="glass" style="flex: 1 1 620px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+        <h3 style="font: 600 16px 'Tektur', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #00607f">DevOps и инструменты</h3>
+        <ul style="display: flex; flex-wrap: wrap; gap: 8px"><li class="chip">Git</li><li class="chip">CI/CD</li><li class="chip">GitHub Actions</li><li class="chip">Vite</li><li class="chip">Vitest</li><li class="chip">Vercel</li><li class="chip">Netlify</li><li class="chip">Linux</li><li class="chip">Nginx</li><li class="chip">Docker</li><li class="chip">Kubernetes</li><li class="chip">Terraform</li><li class="chip">Ansible</li><li class="chip">Prometheus</li><li class="chip">Grafana</li><li class="chip">Jira</li><li class="chip">Confluence</li></ul>
+      </div>
+      <div class="glass" style="flex: 1 1 360px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+        <h3 style="font: 600 16px 'Tektur', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #00607f">ИИ-инструменты</h3>
+        <ul style="display: flex; flex-wrap: wrap; gap: 8px"><li class="chip">Claude Code</li><li class="chip">Codex</li><li class="chip">T3 Code</li><li class="chip">n8n</li><li class="chip">Agentic Workflows</li><li class="chip">MCP Connectors</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" style="display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 96px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span aria-hidden="true" class="rail-cap" style="width: 54px; height: 20px; border-radius: 20px 0 0 20px; background: #1c9fc9"></span>
+      <h2 style="font: 600 24px/1 'Tektur', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #0c1a35; padding: 0 8px">Проекты</h2>
+      <span aria-hidden="true" style="flex: 1; height: 4px; background: rgba(0,96,127,.28)"></span>
+      <span aria-hidden="true" class="rail-mid" style="width: 40px; height: 20px; background: #f2a23c"></span>
+      <span aria-hidden="true" style="width: 18px; height: 20px; border-radius: 0 20px 20px 0; background: #8c74e8"></span>
+    </div>
+
+    <article class="glass" style="display: flex; flex-wrap: wrap; gap: 28px; padding: 24px">
+      <div class="core" style="flex: 1 1 520px; min-width: 0; padding: 10px; align-self: flex-start">
+        <img src="assets/project-x.jpg" alt="Скриншот: Project-X" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px 4px 14px 4px">
+      </div>
+      <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 8px">
+        <h3 style="font: 700 32px/1.15 'Tektur', sans-serif; color: #0c1a35">Project-X</h3>
+        <p style="font-weight: 600; color: #8a4b00">Точный браузерный порт Flash-игры Broken Mirror на переиспользуемом движке космической RPG.</p>
+        <p>Движок на TypeScript и React отделяет общие системы от правил, контента и ассетов конкретной игры. Каждый игровой модуль собирается в отдельный дистрибутив со своим рендерером: PixiJS для оригинального 2D-вида, Three.js для 3D-вида под углом. Уже играбельны полёты, бои, торговля, перелёты и версионированные сохранения.</p>
+        <p style="font-size: 14px; color: #455a7a">Порт Flash Trek: Broken Mirror с любезного разрешения автора игры Vex Xiang.</p>
+        <ul style="display: flex; flex-wrap: wrap; gap: 8px"><li class="chip">TypeScript</li><li class="chip">React</li><li class="chip">PixiJS</li><li class="chip">Three.js</li><li class="chip">Zustand</li><li class="chip">Zod</li><li class="chip">Vitest</li><li class="chip">Vite</li></ul>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px">
+          <a class="btn hot" href="https://broken-mirror-native.vercel.app/">Играть</a>
+          <a class="btn" href="https://project-x-demo-module.vercel.app/">Демо движка</a>
+          <a class="btn" href="https://github.com/StasSuhhonenko/Project-X">Код</a>
+        </div>
+      </div>
+    </article>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px">
+      <article class="glass" style="flex: 1 1 520px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <div class="core" style="padding: 10px">
+          <img src="assets/translatio-imperii.jpg" alt="Скриншот: Translatio Imperii" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px 4px 14px 4px">
+        </div>
+        <h3 style="font: 700 28px/1.15 'Tektur', sans-serif; color: #0c1a35">Translatio Imperii</h3>
+        <p style="font-weight: 600; color: #8a4b00">Браузерная 4X-стратегия, в которой игрок переходит от одной цивилизации к другой по исторически достоверному пути преемственности.</p>
+        <p>Монорепозиторий на npm workspaces: чистый детерминированный движок на TypeScript без зависимости от React и DOM, игровой контент с валидацией через Zod перед каждой сборкой и клиент на Next.js, отрисовывающий карту с помощью PixiJS.</p>
+        <ul style="display: flex; flex-wrap: wrap; gap: 8px"><li class="chip">TypeScript</li><li class="chip">Next.js</li><li class="chip">React</li><li class="chip">PixiJS</li><li class="chip">Zustand</li><li class="chip">Zod</li><li class="chip">Vitest</li><li class="chip">Monorepo</li></ul>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px">
+          <a class="btn hot" href="https://translatio-imperii.vercel.app/">Демо</a>
+          <a class="btn" href="https://github.com/StasSuhhonenko/Translatio-Imperii">Код</a>
+        </div>
+      </article>
+
+      <article class="glass" style="flex: 1 1 360px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+        <h3 style="font: 700 28px/1.15 'Tektur', sans-serif; color: #0c1a35">Это резюме</h3>
+        <p style="font-weight: 600; color: #8a4b00">Сайт, который вы сейчас смотрите: резюме на трёх языках с полноценным CI/CD-пайплайном.</p>
+        <p>React и TypeScript, стили на Tailwind CSS. GitHub Actions проверяет каждый pull request: линтер, форматирование, типы и сборка. После слияния сайт автоматически публикуется на GitHub Pages.</p>
+        <ol aria-label="Пайплайн" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font: 500 14px 'Tektur', sans-serif; letter-spacing: .08em; text-transform: uppercase">
+          <li class="core" style="padding: 10px 16px">Pull request</li>
+          <li class="core" style="padding: 10px 16px">Линтер и форматирование</li>
+          <li class="core" style="padding: 10px 16px">Проверка типов и сборка</li>
+          <li class="core" style="padding: 10px 16px; color: #8a4b00">Публикация на Pages</li>
+        </ol>
+        <ul style="display: flex; flex-wrap: wrap; gap: 8px"><li class="chip">React</li><li class="chip">TypeScript</li><li class="chip">Tailwind CSS</li><li class="chip">Vite</li><li class="chip">GitHub Actions</li></ul>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px">
+          <a class="btn" href="https://github.com/StasSuhhonenko/StasSuhhonenko.github.io">Код</a>
+        </div>
+      </article>
+    </div>
+
+    <h3 style="font: 600 16px 'Tektur', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #00607f; padding-top: 12px">Учебные проекты</h3>
+    <button type="button" class="btn more-btn" id="projects-toggle" aria-expanded="false" aria-controls="projects-more">Показать 3 учебных проекта</button>
+    <div class="more" id="projects-more" style="display: flex; flex-wrap: wrap; gap: 20px">
+      <article class="glass" style="flex: 1 1 320px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+        <h4 style="font: 600 20px 'Tektur', sans-serif; color: #0c1a35">Forkify</h4>
+        <p style="font-size: 15px">Приложение для поиска рецептов и сохранения их в закладки. Финальный проект курса Jonas Schmedtmann по JavaScript.</p>
+        <ul style="display: flex; flex-wrap: wrap; gap: 8px"><li class="chip">JavaScript</li><li class="chip">Sass</li><li class="chip">Parcel</li></ul>
+        <div style="display: flex; gap: 10px; margin-top: auto"><a class="btn" href="https://forkify-suhhonenko.netlify.app/">Демо</a><a class="btn" href="https://github.com/StasSuhhonenko/Forkify">Код</a></div>
+      </article>
+      <article class="glass" style="flex: 1 1 320px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+        <h4 style="font: 600 20px 'Tektur', sans-serif; color: #0c1a35">Omnifood</h4>
+        <p style="font-size: 15px">Адаптивный лендинг. Финальный проект курса Jonas Schmedtmann по HTML и CSS.</p>
+        <ul style="display: flex; flex-wrap: wrap; gap: 8px"><li class="chip">HTML</li><li class="chip">CSS</li></ul>
+        <div style="display: flex; gap: 10px; margin-top: auto"><a class="btn" href="https://omnifoodlearningprojectstas.netlify.app/">Демо</a><a class="btn" href="https://github.com/StasSuhhonenko/Omnifood">Код</a></div>
+      </article>
+      <article class="glass" style="flex: 1 1 320px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+        <h4 style="font: 600 20px 'Tektur', sans-serif; color: #0c1a35">UsePopcorn</h4>
+        <p style="font-size: 15px">Приложение для поиска фильмов и ведения списка просмотренного с оценками, на React и TypeScript.</p>
+        <ul style="display: flex; flex-wrap: wrap; gap: 8px"><li class="chip">React</li><li class="chip">TypeScript</li><li class="chip">Vite</li></ul>
+        <div style="display: flex; gap: 10px; margin-top: auto"><a class="btn" href="https://usepopcornstas.netlify.app/">Демо</a><a class="btn" href="https://github.com/StasSuhhonenko/UsePopcorn">Код</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" style="display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 96px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span aria-hidden="true" class="rail-cap" style="width: 54px; height: 20px; border-radius: 20px 0 0 20px; background: #f2a23c"></span>
+      <h2 style="font: 600 24px/1 'Tektur', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #0c1a35; padding: 0 8px">Опыт работы</h2>
+      <span aria-hidden="true" style="flex: 1; height: 4px; background: rgba(0,96,127,.28)"></span>
+      <span aria-hidden="true" class="rail-mid" style="width: 40px; height: 20px; background: #8c74e8"></span>
+      <span aria-hidden="true" style="width: 18px; height: 20px; border-radius: 0 20px 20px 0; background: #1c9fc9"></span>
+    </div>
+
+    <article class="glass" style="display: flex; flex-wrap: wrap; gap: 20px 40px; padding: 36px 40px">
+      <div style="flex: 1 1 240px">
+        <p style="font: 600 14px 'Tektur', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8a4b00">С апреля 2023 по март 2026</p>
+        <h3 style="font: 600 24px/1.25 'Tektur', sans-serif; color: #0c1a35; padding-top: 8px">Исторический консультант</h3>
+        <p style="color: #00607f; font-weight: 600">Lesta Games</p>
+      </div>
+      <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+        <p style="font-weight: 600; color: #0c1a35">Работал над двумя AAA live-service проектами вместе с художниками, геймдизайнерами, инженерами и QA. За первый год вырос с Junior до Middle.</p>
+        <ul style="display: flex; flex-direction: column; gap: 10px">
+          <li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: none; width: 18px; height: 6px; margin-top: 10px; border-radius: 6px 0 6px 0; background: #1c9fc9"></span><span>Проверял визуальный и текстовый контент вместе с командами QA, документируя несоответствия в исторической достоверности, внутриигровых текстах и визуальных ассетах.</span></li>
+          <li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: none; width: 18px; height: 6px; margin-top: 10px; border-radius: 6px 0 6px 0; background: #1c9fc9"></span><span>Разрабатывал исторически уместные названия и терминологию для игровых механик и сущностей.</span></li>
+          <li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: none; width: 18px; height: 6px; margin-top: 10px; border-radius: 6px 0 6px 0; background: #1c9fc9"></span><span>Писал и поддерживал технические и контентные спецификации, по которым шла разработка. Вёл задачи и баги в Jira, документацию в Confluence.</span></li>
+          <li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: none; width: 18px; height: 6px; margin-top: 10px; border-radius: 6px 0 6px 0; background: #1c9fc9"></span><span>Готовил исследовательские брифы и пакеты визуальных референсов для 2D- и 3D-художников, разрабатывал концепты косметического контента.</span></li>
+          <li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: none; width: 18px; height: 6px; margin-top: 10px; border-radius: 6px 0 6px 0; background: #1c9fc9"></span><span>Писал и редактировал исторические статьи для официальной издательской платформы.</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="glass" style="display: flex; flex-wrap: wrap; gap: 20px 40px; padding: 36px 40px">
+      <div style="flex: 1 1 240px">
+        <p style="font: 600 14px 'Tektur', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8a4b00">Декабрь 2022</p>
+        <h3 style="font: 600 24px/1.25 'Tektur', sans-serif; color: #0c1a35; padding-top: 8px">Стажёр, инфраструктура</h3>
+        <p style="color: #00607f; font-weight: 600">Pipedrive</p>
+      </div>
+      <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+        <p style="font-weight: 600; color: #0c1a35">Практика в команде инфраструктуры SaaS-компании с работающим продуктом.</p>
+        <ul style="display: flex; flex-direction: column; gap: 10px">
+          <li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: none; width: 18px; height: 6px; margin-top: 10px; border-radius: 6px 0 6px 0; background: #8c74e8"></span><span>Настраивал инфраструктуру как код (IaC) и управлял ею с помощью SSH, Terraform и Ansible.</span></li>
+          <li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: none; width: 18px; height: 6px; margin-top: 10px; border-radius: 6px 0 6px 0; background: #8c74e8"></span><span>Работал с базами данных MySQL и PostgreSQL в среде, приближённой к продакшену.</span></li>
+          <li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: none; width: 18px; height: 6px; margin-top: 10px; border-radius: 6px 0 6px 0; background: #8c74e8"></span><span>Настраивал приватные DNS- и Nginx-серверы.</span></li>
+          <li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: none; width: 18px; height: 6px; margin-top: 10px; border-radius: 6px 0 6px 0; background: #8c74e8"></span><span>Интегрировал логирование и мониторинг на Rsyslog, Prometheus и Grafana.</span></li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="education" style="display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 96px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span aria-hidden="true" class="rail-cap" style="width: 54px; height: 20px; border-radius: 20px 0 0 20px; background: #8c74e8"></span>
+      <h2 style="font: 600 24px/1 'Tektur', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #0c1a35; padding: 0 8px">Образование</h2>
+      <span aria-hidden="true" style="flex: 1; height: 4px; background: rgba(0,96,127,.28)"></span>
+      <span aria-hidden="true" class="rail-mid" style="width: 40px; height: 20px; background: #1c9fc9"></span>
+      <span aria-hidden="true" style="width: 18px; height: 20px; border-radius: 0 20px 20px 0; background: #f2a23c"></span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 24px">
+      <div class="glass" style="flex: 1 1 420px; padding: 32px; display: flex; flex-direction: column; gap: 22px">
+        <div>
+          <p style="font: 600 13px 'Tektur', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8a4b00">С сентября 2021 по июнь 2023</p>
+          <h3 style="font: 600 20px/1.3 'Tektur', sans-serif; color: #0c1a35; padding-top: 6px">Магистратура, международные отношения</h3>
+          <p>Санкт-Петербургский государственный университет</p>
+        </div>
+        <div>
+          <p style="font: 600 13px 'Tektur', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8a4b00">С сентября 2017 по июнь 2021</p>
+          <h3 style="font: 600 20px/1.3 'Tektur', sans-serif; color: #0c1a35; padding-top: 6px">Бакалавриат, история</h3>
+          <p>Санкт-Петербургский государственный университет</p>
+        </div>
+      </div>
+      <div class="glass" style="flex: 1 1 520px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+        <h3 style="font: 600 16px 'Tektur', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #00607f">Курсы на Udemy</h3>
+        <button type="button" class="btn more-btn" id="courses-toggle" aria-expanded="false" aria-controls="courses-more">Показать 4 курса</button>
+        <ul class="more" id="courses-more" style="display: flex; flex-direction: column; gap: 10px">
+          <li class="core course-row" style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 16px"><span>The Ultimate React Course 2025: React, Next.js, Redux and More</span><span style="flex: none; color: #455a7a">Август 2026</span></li>
+          <li class="core course-row" style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 16px"><span>Build Responsive Real-World Websites with HTML and CSS</span><span style="flex: none; color: #455a7a">Июнь 2026</span></li>
+          <li class="core course-row" style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 16px"><span>The Complete JavaScript Course: From Zero to Expert</span><span style="flex: none; color: #455a7a">Май 2026</span></li>
+          <li class="core course-row" style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 16px"><span>The Complete SQL Bootcamp: Go from Zero to Hero</span><span style="flex: none; color: #455a7a">Февраль 2022</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="foot" style="position: relative; margin-top: 56px; height: 420px">
+  <svg aria-hidden="true" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%">
+    <defs>
+      <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffb98a" stop-opacity="0"></stop>
+        <stop offset="1" stop-color="#ffb98a" stop-opacity="0.65"></stop>
+      </linearGradient>
+      <linearGradient id="tower" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"></stop>
+        <stop offset="1" stop-color="#a9c8ec"></stop>
+      </linearGradient>
+    </defs>
+    <rect x="0" y="90" width="1440" height="330" fill="url(#dusk)"></rect>
+    <circle cx="720" cy="470" r="230" fill="#ffc15e" fill-opacity="0.55"></circle>
+    <g fill="none" stroke="#1f6f9c" stroke-opacity="0.4" stroke-width="2">
+      <path d="M180 420 C 380 190 640 190 840 420"></path>
+      <path d="M620 420 C 860 240 1100 240 1340 420"></path>
+      <path d="M1016 0 L 1016 420" stroke-opacity="0.25"></path>
+    </g>
+    <g fill="url(#tower)" stroke="#1f6f9c" stroke-opacity="0.3">
+      <path d="M0 420 V330 H44 V292 Q70 262 96 292 V420 Z"></path>
+      <path d="M118 420 V268 L136 208 L154 268 V420 Z"></path>
+      <path d="M172 420 V344 Q232 276 292 344 V420 Z"></path>
+      <path d="M316 420 V238 Q336 150 356 238 V420 Z"></path>
+      <path d="M372 420 V316 H430 V420 Z"></path>
+      <path d="M452 420 L470 178 L474 112 L478 178 L496 420 Z"></path>
+      <path d="M524 420 V300 L586 272 V420 Z"></path>
+      <path d="M604 420 V352 Q668 300 732 352 V420 Z"></path>
+      <path d="M758 420 V256 Q790 210 822 256 V420 Z"></path>
+      <path d="M848 420 V324 H900 V290 H928 V420 Z"></path>
+      <path d="M994 420 L1010 190 H1022 L1038 420 Z"></path>
+      <path d="M1066 420 V282 Q1118 222 1170 282 V420 Z"></path>
+      <path d="M1190 420 V214 L1216 160 V420 Z"></path>
+      <path d="M1230 420 V160 L1256 214 V420 Z"></path>
+      <path d="M1282 420 V336 Q1330 296 1378 336 V420 Z"></path>
+      <path d="M1396 420 V268 H1440 V420 Z"></path>
+    </g>
+    <g fill="#d47b12">
+      <rect x="132" y="290" width="8" height="3"></rect><rect x="132" y="312" width="8" height="3"></rect><rect x="330" y="262" width="12" height="3"></rect><rect x="330" y="288" width="12" height="3"></rect><rect x="470" y="240" width="8" height="3"></rect><rect x="470" y="286" width="8" height="3"></rect><rect x="776" y="278" width="28" height="3"></rect><rect x="776" y="300" width="28" height="3"></rect><rect x="1011" y="250" width="10" height="3"></rect><rect x="1098" y="300" width="40" height="3"></rect><rect x="1196" y="250" width="12" height="3"></rect><rect x="1238" y="250" width="12" height="3"></rect>
+    </g>
+    <g fill="#007796">
+      <path d="M262 150 l46 9 -46 9 10 -9 Z"></path>
+      <path d="M884 192 l32 6 -32 6 7 -6 Z" fill-opacity="0.7"></path>
+    </g>
+  </svg>
+  <div style="position: relative; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; padding: 24px">
+    <a class="btn hot" href="mailto:stanislav.suhhonenko@gmail.com">Написать мне</a>
+    <a class="btn" href="https://www.linkedin.com/in/stanislav-suhhonenko/">LinkedIn</a>
+    <a class="btn" href="https://github.com/StasSuhhonenko">GitHub</a>
+  </div>
+</footer>
+</div>
+
+<script>
+(function () {
+  function wire(btn, targets, closedText, openText) {
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? openText : closedText;
+      targets.forEach(function (t) { t.classList.toggle('open', open); });
+    });
+  }
+  var q = function (id) { return document.getElementById(id); };
+  var burger = q('burger'), menu = q('menu'), tools = q('tools');
+  wire(burger, [menu, tools], 'Меню', 'Закрыть');
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { if (burger.getAttribute('aria-expanded') === 'true') burger.click(); });
+  });
+  wire(q('projects-toggle'), [q('projects-more')], 'Показать 3 учебных проекта', 'Скрыть учебные проекты');
+  wire(q('courses-toggle'), [q('courses-more')], 'Показать 4 курса', 'Скрыть курсы');
+})();
+</script>
+</body>
+</html>
