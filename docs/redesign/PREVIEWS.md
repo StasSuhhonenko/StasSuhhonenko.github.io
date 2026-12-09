@@ -56,6 +56,10 @@ A's screenshots were left out of the repo.
    the handoff and are redefined under `[data-candidate="x"]` and `.dark [data-candidate="x"]`.
    Primitive classes (A's `.glass`, `.core`, `.chip`, `.btn`) are scoped the same way. The candidate
    CSS is imported by the candidate's route, so it ships only with the preview pages.
+   Each candidate stylesheet is its own Tailwind build (`@import 'tailwindcss' source(none)` plus
+   `@source '.'`), with an `@theme` block that registers the handoff's token names, so utilities
+   such as `text-amber` exist. `src/index.css` has `@source not './candidates'`, so the live CSS
+   doesn't grow with candidate classes.
 6. Fonts: A adds `@fontsource-variable/tektur` and `@fontsource-variable/exo-2`; B adds
    `@fontsource-variable/geist` and `@fontsource-variable/geist-mono`. All four have Cyrillic.
    They are imported by the candidate only, so `/` still loads only Inter.
@@ -70,7 +74,7 @@ A's screenshots were left out of the repo.
 ### Deferred to the promotion PR
 
 - Print/PDF styles.
-- The handoffs' remaining tests (A's language meter and rail rotation, data-shape tests).
+- The handoffs' remaining tests (data-shape tests, the live components' updated tests).
 - Moving the winner's overlay content into `resume.*.json`, `types.ts` and `labels.ts`, with
   reviewed ET and RU text.
 - A's section 12 copy edits, for the owner to approve one by one.
@@ -88,7 +92,7 @@ A's screenshots were left out of the repo.
 
 ## Pull requests
 
-1. **Plumbing** (this one): routes, `Shell`, `PageHead`, dist checks, handoff folders, this spec,
+1. **Plumbing**: routes, `Shell`, `PageHead`, dist checks, handoff folders, this spec,
    and placeholder pages.
 2. **Candidate A**, Starfield glass: replaces A's placeholder.
 3. **Candidate B**, Changelog: replaces B's placeholder.
@@ -103,4 +107,5 @@ One PR, once a winner is chosen:
    including the deferred items above.
 2. Delete `src/candidates/`, the preview routes, the `candidate` props on `Shell` and `PageHead`,
    the preview checks in `checks/dist.test.ts`, and `docs/redesign/`.
-3. Remove the two `docs/redesign` lines from `.prettierignore`.
+3. Remove the two `docs/redesign` lines from `.prettierignore` and the `@source not './candidates'`
+   line from `src/index.css`.

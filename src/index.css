@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Each design preview builds its own CSS (docs/redesign/PREVIEWS.md). */
+@source not './candidates';
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
