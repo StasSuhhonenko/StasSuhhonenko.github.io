@@ -1,0 +1,299 @@
+@import 'tailwindcss' source(none);
+@source '.';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Registers the utilities. The values that apply are the scoped ones below. */
+@theme {
+  --font-sans: 'Exo 2 Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Tektur Variable', ui-sans-serif, system-ui, sans-serif;
+  --breakpoint-desk: 68.8rem;
+
+  --color-page: #eef6ff;
+  --color-heading: #0c1a35;
+  --color-body: #1d3050;
+  --color-sub: #2a4066;
+  --color-muted: #455a7a;
+  --color-nav: #1d3050;
+  --color-brand: #00607f;
+  --color-amber: #8a4b00;
+  --color-violet: #4f38b0;
+  --color-cyan-fill: #1c9fc9;
+  --color-amber-fill: #f2a23c;
+  --color-violet-fill: #8c74e8;
+  --color-rail: rgba(0, 96, 127, 0.28);
+}
+
+@layer base {
+  [data-candidate='a'] {
+    --color-page: #eef6ff;
+    --color-heading: #0c1a35;
+    --color-strong: #0c1a35;
+    --color-body: #1d3050;
+    --color-sub: #2a4066;
+    --color-muted: #455a7a;
+    --color-nav: #1d3050;
+    --color-chip-ink: #132a4a;
+    --color-btn-ink: #0b2a45;
+    --color-on-amber: #1c1002;
+    --color-brand: #00607f;
+    --color-amber: #8a4b00;
+    --color-violet: #4f38b0;
+    --color-cyan-fill: #1c9fc9;
+    --color-amber-fill: #f2a23c;
+    --color-violet-fill: #8c74e8;
+    --color-hot: #ffb757;
+    --color-hot-line: #c97a14;
+    --color-focus: #8a4b00;
+    --color-rail: rgba(0, 96, 127, 0.28);
+
+    --glass-bg: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.78),
+      rgba(255, 255, 255, 0.46) 45%,
+      rgba(222, 210, 255, 0.46)
+    );
+    --glass-blur: blur(22px) saturate(180%);
+    --glass-border: rgba(255, 255, 255, 0.95);
+    --glass-shadow:
+      0 0 0 1px rgba(40, 90, 150, 0.13), inset 0 1px 0 #fff,
+      inset 0 -26px 50px rgba(90, 180, 240, 0.12), 0 24px 50px rgba(45, 85, 150, 0.17);
+    --glass-solid: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.95),
+      rgba(245, 250, 255, 0.93) 45%,
+      rgba(237, 232, 255, 0.94)
+    );
+    --bar-solid: rgba(255, 255, 255, 0.9);
+    --core-bg: rgba(255, 255, 255, 0.62);
+    --core-border: rgba(0, 96, 127, 0.18);
+    --chip-bg: rgba(255, 255, 255, 0.68);
+    --chip-border: rgba(0, 96, 127, 0.28);
+    --btn-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(197, 232, 249, 0.72));
+    --btn-border: rgba(0, 96, 127, 0.45);
+    --btn-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(45, 85, 150, 0.12);
+    --frame-border: #1c9fc9;
+    --frame-glow: 0 0 0 8px rgba(28, 159, 201, 0.13), 0 0 44px rgba(60, 170, 225, 0.45);
+    --h1-glow: 0 0 28px rgba(255, 255, 255, 0.95);
+    --backdrop: linear-gradient(180deg, #e4f2ff 0%, #f6f9ff 30%, #f1edff 62%, #fff1e6 100%);
+
+    --meter-amber-empty: rgba(242, 162, 60, 0.18);
+    --meter-cyan-empty: rgba(0, 96, 127, 0.16);
+    --meter-violet-empty: rgba(79, 56, 176, 0.17);
+
+    --sky-planet-0: #ffffff;
+    --sky-planet-1: #bfe6fb;
+    --sky-planet-2: #86bdec;
+    --sky-planet-3: #8f93dc;
+    --sky-halo: #7fc8ee;
+    --sky-ring-a: #e8932a;
+    --sky-ring-b: #7a5fe0;
+    --sky-star: #3f6fb0;
+    --sky-star-opacity: 0.45;
+    --sky-moon: #a994ee;
+    --sky-grid: #00607f;
+    --sky-grid-opacity: 0.17;
+
+    --skyline-dusk: #ffb98a;
+    --skyline-dusk-opacity: 0.65;
+    --skyline-tower-top: #ffffff;
+    --skyline-tower-bottom: #a9c8ec;
+    --skyline-sun: #ffc15e;
+    --skyline-sun-opacity: 0.55;
+    --skyline-line: #1f6f9c;
+    --skyline-window: #d47b12;
+    --skyline-ship: #007796;
+
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--color-body);
+  }
+
+  /* Screen only: print uses the light values, as on the live site. */
+  @media screen {
+    .dark [data-candidate='a'] {
+      --color-page: #040a18;
+      --color-heading: #f4faff;
+      --color-strong: #f4faff;
+      --color-body: #d8e8fb;
+      --color-sub: #c7dbf4;
+      --color-muted: #a9c2e2;
+      --color-nav: #c4dcf7;
+      --color-chip-ink: #dcecff;
+      --color-btn-ink: #e8f6ff;
+      --color-brand: #8fe6ff;
+      --color-amber: #ffc777;
+      --color-violet: #b9a4ff;
+      --color-cyan-fill: #8fe6ff;
+      --color-amber-fill: #ffc777;
+      --color-violet-fill: #b9a4ff;
+      --color-hot: #ffc777;
+      --color-hot-line: #ffc777;
+      --color-focus: #ffc777;
+      --color-rail: rgba(143, 230, 255, 0.35);
+
+      --glass-bg: linear-gradient(
+        155deg,
+        rgba(176, 222, 255, 0.15),
+        rgba(80, 130, 220, 0.06) 45%,
+        rgba(160, 130, 255, 0.11)
+      );
+      --glass-blur: blur(22px) saturate(170%);
+      --glass-border: rgba(180, 225, 255, 0.24);
+      --glass-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -26px 50px rgba(80, 170, 255, 0.08),
+        0 28px 60px rgba(0, 4, 18, 0.55);
+      --glass-solid: linear-gradient(
+        155deg,
+        rgba(27, 48, 94, 0.92),
+        rgba(14, 27, 60, 0.92) 45%,
+        rgba(36, 31, 84, 0.92)
+      );
+      --bar-solid: rgba(13, 26, 58, 0.88);
+      --core-bg: rgba(5, 14, 34, 0.55);
+      --core-border: rgba(143, 230, 255, 0.18);
+      --chip-bg: rgba(143, 230, 255, 0.08);
+      --chip-border: rgba(143, 230, 255, 0.26);
+      --btn-bg: linear-gradient(180deg, rgba(143, 230, 255, 0.22), rgba(143, 230, 255, 0.06));
+      --btn-border: rgba(143, 230, 255, 0.45);
+      --btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      --frame-border: #8fe6ff;
+      --frame-glow: 0 0 0 8px rgba(143, 230, 255, 0.12), 0 0 48px rgba(80, 190, 255, 0.55);
+      --h1-glow: 0 0 34px rgba(110, 200, 255, 0.45);
+      --backdrop: linear-gradient(180deg, #040a18 0%, #071434 30%, #0a1030 62%, #050a1c 100%);
+
+      --meter-amber-empty: rgba(255, 199, 119, 0.18);
+      --meter-cyan-empty: rgba(143, 230, 255, 0.18);
+      --meter-violet-empty: rgba(185, 164, 255, 0.2);
+
+      --sky-planet-0: #8fd8ff;
+      --sky-planet-1: #2a63b8;
+      --sky-planet-2: #14245c;
+      --sky-planet-3: #060b22;
+      --sky-halo: #58c8ff;
+      --sky-ring-a: #ffc777;
+      --sky-ring-b: #b9a4ff;
+      --sky-star: #ffffff;
+      --sky-star-opacity: 1;
+      --sky-moon: #8c7bd8;
+      --sky-grid: #8fe6ff;
+      --sky-grid-opacity: 0.16;
+
+      --skyline-dusk: #ff9d6c;
+      --skyline-dusk-opacity: 0.5;
+      --skyline-tower-top: #24437f;
+      --skyline-tower-bottom: #07102a;
+      --skyline-sun: #ffc777;
+      --skyline-sun-opacity: 0.28;
+      --skyline-line: #8fe6ff;
+      --skyline-window: #ffc777;
+      --skyline-ship: #8fe6ff;
+    }
+
+    body:has([data-candidate='a']) {
+      background-color: #eef6ff;
+    }
+
+    .dark body:has([data-candidate='a']) {
+      background-color: #040a18;
+    }
+  }
+
+  [data-candidate='a'] :is(header *, main, main *) {
+    scroll-margin-top: 6rem;
+  }
+
+  [data-candidate='a'] :is(a, button):focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  [data-candidate='a'] {
+    .glass {
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: 34px 10px 34px 10px;
+      box-shadow: var(--glass-shadow);
+    }
+
+    .core {
+      background: var(--core-bg);
+      border: 1px solid var(--core-border);
+      border-radius: 22px 6px 22px 6px;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 5px 12px;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--color-chip-ink);
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      border-radius: 12px 3px 12px 3px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      font: 600 14px var(--font-sans);
+      color: var(--color-btn-ink);
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      border-radius: 16px 4px 16px 4px;
+      box-shadow: var(--btn-shadow);
+      cursor: pointer;
+      transition-property: color, background-color, border-color;
+      transition-duration: 150ms;
+    }
+
+    .btn:hover,
+    .btn-hot {
+      background: var(--color-hot);
+      border-color: var(--color-hot-line);
+      color: var(--color-on-amber);
+    }
+
+    /* !important, as in the reference: these must beat each panel's own padding and radius utilities. */
+    @media (width < 40rem) {
+      .glass:not(.bar) {
+        padding: 20px !important;
+        border-radius: 24px 8px 24px 8px !important;
+      }
+
+      .chip {
+        font-size: 13px;
+        padding: 4px 10px;
+      }
+    }
+
+    @media (width < 68.8rem) {
+      .glass:not(.bar, .idcard) {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: var(--glass-solid);
+      }
+
+      .glass.bar {
+        background: var(--bar-solid);
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .glass {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: var(--glass-solid);
+      }
+    }
+  }
+}
