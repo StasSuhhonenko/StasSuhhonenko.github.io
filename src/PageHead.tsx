@@ -1,13 +1,14 @@
 import { Head } from 'vite-react-ssg'
+import { previewPath, type Candidate } from './candidates/candidates.ts'
 import { useLanguage } from './i18n/language-context.ts'
 import { LANGUAGES, OG_LOCALES, SITE_URL, langPath } from './i18n/languages.ts'
 
 /** Link-preview crawlers don't run JavaScript: these tags only count because they are prerendered. */
-export function PageHead() {
+export function PageHead({ candidate }: { candidate?: Candidate }) {
   const { lang, resume } = useLanguage()
   const { name, headline, location, metaDescription } = resume.basics
   const title = `${name} — ${headline}`
-  const url = `${SITE_URL}${langPath(lang)}`
+  const url = `${SITE_URL}${candidate ? previewPath(candidate, lang) : langPath(lang)}`
 
   return (
     <Head>
@@ -15,10 +16,17 @@ export function PageHead() {
       <title>{title}</title>
       <meta name="description" content={metaDescription} />
       <link rel="canonical" href={url} />
-      {LANGUAGES.map((other) => (
-        <link key={other} rel="alternate" hrefLang={other} href={`${SITE_URL}${langPath(other)}`} />
-      ))}
-      <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/`} />
+      {candidate && <meta name="robots" content="noindex" />}
+      {!candidate &&
+        LANGUAGES.map((other) => (
+          <link
+            key={other}
+            rel="alternate"
+            hrefLang={other}
+            href={`${SITE_URL}${langPath(other)}`}
+          />
+        ))}
+      {!candidate && <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/`} />}
 
       <meta property="og:type" content="profile" />
       <meta property="og:site_name" content={name} />

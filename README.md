@@ -18,6 +18,8 @@ each language is a separate HTML page with the resume already in it, and React t
 | `/ru/` | Russian  |
 
 Old links like `/?lang=et#projects` are redirected by a script in `index.html`.
+Two candidate redesigns are temporarily live under `/preview/a/` and `/preview/b/` (not indexed);
+see [docs/redesign/PREVIEWS.md](docs/redesign/PREVIEWS.md).
 To add a language, see [docs/adding-a-language.md](docs/adding-a-language.md).
 
 ## Development
