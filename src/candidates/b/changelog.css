@@ -1,0 +1,110 @@
+@import 'tailwindcss' source(none);
+@source '.';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Registers the utilities. The values that apply are the scoped ones below. */
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, Menlo, monospace;
+
+  --color-accent: #ff7a1a;
+  --color-brand: color-mix(in oklch, #ff7a1a 80%, black);
+  --color-page: #f4f4f2;
+  --color-card: #ffffff;
+  --color-inset: #f4f4f2;
+  --color-line: #e4e4e1;
+  --color-heading: #18181b;
+  --color-muted: #5f5f66;
+  --color-faint: #b4b4bb;
+  --color-cta: #18181b;
+  --color-cta-ink: #ffffff;
+  --color-tag: #ffe8d6;
+  --color-tag-ink: #873600;
+  --color-info: #dcebff;
+  --color-info-ink: #183f7a;
+  --color-promo: #ece6ff;
+  --color-promo-ink: #45289a;
+  --color-ok: #3e9a0c;
+
+  --shadow-card: 0 1px 2px rgb(24 24 27 / 0.06);
+}
+
+@layer base {
+  [data-candidate='b'] {
+    --color-accent: #ff7a1a;
+    --color-brand: color-mix(in oklch, var(--color-accent) 80%, black);
+    --color-page: #f4f4f2;
+    --color-card: #ffffff;
+    --color-inset: #f4f4f2;
+    --color-line: #e4e4e1;
+    --color-divider: #e4e4e1;
+    --color-heading: #18181b;
+    --color-strong: #18181b;
+    --color-body: #18181b;
+    --color-prose: #5f5f66;
+    --color-muted: #5f5f66;
+    --color-faint: #b4b4bb;
+    --color-cta: #18181b;
+    --color-cta-ink: #ffffff;
+    --color-tag: #ffe8d6;
+    --color-tag-ink: #873600;
+    --color-info: #dcebff;
+    --color-info-ink: #183f7a;
+    --color-promo: #ece6ff;
+    --color-promo-ink: #45289a;
+    --color-ok: #3e9a0c;
+    --shadow-card: 0 1px 2px rgb(24 24 27 / 0.06);
+
+    background-color: var(--color-page);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  /* Screen only: print uses the light values, as on the live site. */
+  @media screen {
+    .dark [data-candidate='b'] {
+      --color-brand: var(--color-accent);
+      --color-page: #0c1524;
+      --color-card: #142033;
+      --color-inset: #1d2b42;
+      --color-line: #24334b;
+      --color-divider: #24334b;
+      --color-heading: #e7ecf4;
+      --color-strong: #e7ecf4;
+      --color-body: #e7ecf4;
+      --color-prose: #9ba9be;
+      --color-muted: #9ba9be;
+      --color-faint: #4a5a75;
+      --color-cta: #e7ecf4;
+      --color-cta-ink: #0c1524;
+      --color-tag: #33291f;
+      --color-tag-ink: #ffb98a;
+      --color-info: #1a3054;
+      --color-info-ink: #afcbff;
+      --color-promo: #29274f;
+      --color-promo-ink: #cfc3ff;
+      --color-ok: #5fd08a;
+      --shadow-card: 0 0 0 1px #1c2a40;
+    }
+
+    body:has([data-candidate='b']) {
+      background-color: #f4f4f2;
+    }
+
+    .dark body:has([data-candidate='b']) {
+      background-color: #0c1524;
+    }
+  }
+
+  [data-candidate='b'] :is(header *, main, main *, section) {
+    scroll-margin-top: 6rem;
+  }
+
+  [data-candidate='b'] :is(a, button):focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}

@@ -99,6 +99,15 @@ A's screenshots were left out of the repo.
 
 Each PR deploys on merge, so A can be sent to reviewers while B is still being built.
 
+## Notes from the build
+
+- **B's phone menu** reuses the live `.nav-overlay` dialog styles and scroll lock from
+  `src/index.css` (the handoff keeps the dialog mechanics). Promoting A deletes them; promoting B
+  keeps them.
+- **B on desktop** passes `useActiveSection` a different order (`DESKTOP_SECTION_ORDER`), because
+  Skills and Languages sit in the left column above the main sections.
+- **A's "This resume" card** shows Live as well as Code: the JSON has a live URL, the mock doesn't.
+
 ## Promotion
 
 One PR, once a winner is chosen:
