@@ -19,7 +19,6 @@ function languagePages(): RouteRecord[] {
 /** `entry` must point at the file `lazy` imports, or the page's CSS arrives only after hydration. */
 const candidateRoutes: Record<Candidate, Pick<RouteRecord, 'lazy' | 'entry'>> = {
   a: { lazy: () => import('./candidates/a/route.tsx'), entry: 'src/candidates/a/route.tsx' },
-  b: { lazy: () => import('./candidates/b/route.tsx'), entry: 'src/candidates/b/route.tsx' },
 }
 
 export const routes: RouteRecord[] = [
