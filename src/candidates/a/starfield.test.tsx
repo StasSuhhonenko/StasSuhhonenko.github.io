@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { hydrateRoot } from 'react-dom/client'
+import { hydrateRoot, type Root } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -36,7 +36,11 @@ function Page({ lang }: { lang: Lang }) {
   )
 }
 
+// cleanup() only unmounts render() roots; a live hydrated root keeps scheduling work after jsdom is torn down.
+const hydratedRoots: Root[] = []
+
 afterEach(() => {
+  act(() => hydratedRoots.splice(0).forEach((root) => root.unmount()))
   cleanup()
   document.body.innerHTML = ''
   document.documentElement.classList.remove('dark')
@@ -61,9 +65,11 @@ describe.each(LANGUAGES)('Starfield preview in %s', (lang) => {
 
     const errors: unknown[] = []
     await act(async () => {
-      hydrateRoot(container, <Page lang={lang} />, {
-        onRecoverableError: (error) => errors.push(error),
-      })
+      hydratedRoots.push(
+        hydrateRoot(container, <Page lang={lang} />, {
+          onRecoverableError: (error) => errors.push(error),
+        }),
+      )
     })
 
     expect(errors).toEqual([])
