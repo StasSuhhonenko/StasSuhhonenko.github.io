@@ -16,8 +16,8 @@ export function Header() {
   ]
 
   return (
-    <header className="flex min-h-[440px] flex-wrap items-stretch gap-6 max-sm:min-h-0 max-sm:gap-3.5">
-      <div className="glass idcard flex min-w-0 flex-[999_1_560px] flex-col justify-center gap-5 rounded-[64px_12px_64px_12px] p-[clamp(24px,4vw,48px)]">
+    <header className="flex min-h-[440px] flex-wrap items-stretch gap-x-12 gap-y-8 max-sm:min-h-0 max-sm:gap-3.5">
+      <div className="flex min-w-0 flex-[999_1_560px] flex-col justify-center gap-5">
         <div className="flex items-center gap-4">
           {photo && (
             <span className="border-cyan-fill block size-[76px] flex-none overflow-hidden rounded-full border-2 bg-[#bfeaff] sm:hidden">
@@ -56,7 +56,7 @@ export function Header() {
         </ul>
       </div>
 
-      <div className="glass flex flex-[1_1_320px] flex-col items-center justify-between gap-[22px] p-7 sm:max-[951px]:flex-row sm:max-[951px]:justify-center">
+      <div className="glass flex flex-[1_1_320px] flex-col items-center justify-between gap-[22px] p-7 sm:max-[952px]:flex-row sm:max-[952px]:justify-center">
         {photo && (
           <div className="h-[272px] w-[236px] flex-none overflow-hidden rounded-[118px_118px_26px_26px] border-2 border-(--frame-border) bg-[#bfeaff] shadow-(--frame-glow) max-sm:hidden">
             <img
@@ -86,7 +86,7 @@ function LanguageList({ languages }: { languages: Language[] }) {
   return (
     <ul
       aria-label={labels.sections.languages}
-      className="flex flex-col gap-2.5 self-stretch sm:max-[951px]:max-w-[420px] sm:max-[951px]:flex-1 sm:max-[951px]:self-center"
+      className="flex flex-col gap-2.5 self-stretch sm:max-[952px]:max-w-[420px] sm:max-[952px]:flex-1 sm:max-[952px]:self-center"
     >
       {languages.map((language, index) => {
         const colors = METER_COLORS[index % METER_COLORS.length]!

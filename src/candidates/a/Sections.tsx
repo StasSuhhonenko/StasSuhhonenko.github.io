@@ -25,24 +25,20 @@ export function About() {
   )
 }
 
-const SKILL_BASIS = [520, 260, 260, 620, 360]
-
 export function Skills() {
   const { resume } = useStarfield()
 
   return (
     <Section id="skills">
-      <div className="flex flex-wrap gap-5">
-        {resume.skills.map((group, index) => (
-          <div
-            key={group.name}
-            className="glass flex flex-col gap-4 p-7"
-            style={{ flex: `1 1 ${SKILL_BASIS[index] ?? 260}px` }}
-          >
-            <h3 className="font-display text-brand text-base font-semibold tracking-[.1em] uppercase">
+      <div className="divide-rule flex flex-col divide-y">
+        {resume.skills.map((group) => (
+          <div key={group.name} className="flex flex-wrap gap-x-6 gap-y-2 py-3.5">
+            <h3 className="font-display text-brand flex-[0_0_170px] pt-1 text-base font-semibold tracking-[.1em] uppercase">
               {group.name}
             </h3>
-            <Chips tags={group.skills} />
+            <div className="min-w-0 flex-[1_1_360px]">
+              <Chips tags={group.skills} />
+            </div>
           </div>
         ))}
       </div>
