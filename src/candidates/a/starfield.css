@@ -22,6 +22,7 @@
   --color-amber-fill: #f2a23c;
   --color-violet-fill: #8c74e8;
   --color-rail: rgba(0, 96, 127, 0.28);
+  --color-rule: rgba(0, 96, 127, 0.2);
 }
 
 @layer base {
@@ -46,6 +47,7 @@
     --color-hot-line: #c97a14;
     --color-focus: #8a4b00;
     --color-rail: rgba(0, 96, 127, 0.28);
+    --color-rule: rgba(0, 96, 127, 0.2);
 
     --glass-bg: linear-gradient(
       155deg,
@@ -132,6 +134,7 @@
       --color-hot-line: #ffc777;
       --color-focus: #ffc777;
       --color-rail: rgba(143, 230, 255, 0.35);
+      --color-rule: rgba(143, 230, 255, 0.2);
 
       --glass-bg: linear-gradient(
         155deg,
@@ -277,7 +280,7 @@
     }
 
     @media (width < 68.8rem) {
-      .glass:not(.bar, .idcard) {
+      .glass:not(.bar) {
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
         background: var(--glass-solid);

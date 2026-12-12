@@ -20,9 +20,9 @@ Do not change the text in `src/data/*.json` on your own. Several strings in the 
 Changes:
 
 - Visual system: fonts, colours, glass panels, section headers, space backdrop, footer skyline.
-- Layout: single 768 px column becomes a 1200 px page with a hero, a bento-style skills grid, wide project cards, and two-column experience and education.
+- Layout: single 768 px column becomes a 1200 px page with an open hero (name and title directly on the backdrop, one glass card for the photo and languages), skills as ruled rows without panels, wide project cards, and two-column experience and education.
 - Navigation: the full-screen mobile `<dialog>` is replaced by an inline expanding bar. Languages leaves the nav and moves into the hero card.
-- New UI: collapsible lists on phones, a pipeline list in the "This resume" card, a footer.
+- New UI: two collapsible lists (course projects, Udemy courses) that start closed at every screen size, a pipeline list in the "This resume" card, a footer.
 
 Stays:
 
@@ -41,8 +41,9 @@ reference/light.html        EN light
 reference/{dark,light}.{et,ru}.html
 reference/assets/           photo, two project screenshots, fonts (4 subsets each, see section 4)
 reference/assets/art/       sky-{dark,light}.svg, skyline-{dark,light}.svg (standalone copies of the inline art)
-screenshots/                desktop-{dark,light}-en, desktop-dark-ru, tablet-dark-en, phone-{dark,light}-en, phone-menu-open
+screenshots/                desktop-{dark,light}-en, desktop-dark-ru, desktop-dark-en-expanded (both lists open), tablet-dark-en, phone-{dark,light}-en, phone-menu-open
 tools/shoot.py              Playwright script: screenshots and overflow check for any URL
+tools/contrast.py           Playwright script: contrast measurement on the reference pages
 ```
 
 Suggested location in the repo: `docs/redesign/`.
@@ -94,13 +95,13 @@ Keep the existing semantic token names where they fit, so components written for
 --font-sans: 'Exo 2 Variable', ui-sans-serif, system-ui, sans-serif;
 --font-display: 'Tektur Variable', ui-sans-serif, system-ui, sans-serif;
 
-/* The reference collapses the nav at 1100px and wraps its hero near 951px. */
+/* The reference collapses the nav at 1100px, wraps its hero near 951px and dims the sky at 951px and below. */
 --breakpoint-desk: 68.8rem; /* 1100.8px. max-desk: is the burger layout */
 ```
 
 `sm` (40rem, 640 px) already matches the design's phone breakpoint. The reference uses inclusive bounds (`max-width: 640px`), Tailwind uses exclusive ones, so the switch happens 1 px apart. Ignore that.
 
-The hero does not use a breakpoint to stack. It stacks because of `flex-wrap` and the flex-basis values in section 8.4. Copy those values and it wraps at the same width. The one media query there is the horizontal side card between 641 and 951 px, written as `sm:max-[951px]:flex-row`.
+The hero does not use a breakpoint to stack. It stacks because of `flex-wrap` and the flex-basis values in section 8.4. Copy those values and it wraps at the same width. The one media query there is the horizontal photo card between 641 and 951 px, written as `sm:max-[951px]:flex-row`.
 
 ### 5.2 Colours
 
@@ -127,6 +128,7 @@ Text and fills. "Cyan", "amber" and "violet" are the three accent hues. Each has
 | `--color-hot-line` (hot button border) | `#ffc777` | `#c97a14` |
 | `--color-focus` | `#ffc777` | `#8a4b00` |
 | `--color-rail` (section rule line) | `rgba(143,230,255,.35)` | `rgba(0,96,127,.28)` |
+| `--color-rule` (dividers between skill rows) | `rgba(143,230,255,.2)` | `rgba(0,96,127,.2)` |
 | link and nav hover colour | `--color-amber` | `--color-amber` |
 
 The old `--color-line`, `--color-divider`, `--color-card`, `--color-inset`, `--color-tag*` and `--color-brand-fill` are replaced by the glass variables below. Delete them once nothing uses them. The old indigo `--color-accent-*` ramp goes too.
@@ -207,11 +209,11 @@ These are the four shapes the whole design is built from. The asymmetric radius 
 }
 ```
 
-Other radii: hero id card `64px 12px 64px 12px`; nav bar `28px 8px 28px 8px`; image inside a `.core` frame `14px 4px 14px 4px`; photo arch `118px 118px 26px 26px`.
+Other radii: nav bar `28px 8px 28px 8px`; image inside a `.core` frame `14px 4px 14px 4px`; photo arch `118px 118px 26px 26px`.
 
 Focus: `outline: 2px solid var(--color-focus); outline-offset: 3px` on every `a` and `button` (`:focus-visible`). Buttons keep `min-height: 44px` (touch target).
 
-Phone and tablet (`max-desk`) rules the reference applies to every panel except the bar and the hero id card:
+Phone and tablet (`max-desk`) rules the reference applies to every `.glass` panel except the nav bar (including the hero photo card):
 
 - `backdrop-filter: none`
 - `background: var(--glass-solid)`
@@ -226,7 +228,7 @@ Also apply the same two lines under `@media (prefers-reduced-transparency: reduc
   <SkipLink/>
   <NavBar/>                          sticky
   <div wrap>                         max-w 1200, mx-auto, px 24, pt 72, flex col, gap 88
-    <Header/>                        the hero (id card + side card)
+    <Header/>                        the hero (open text + one photo card)
     <main id="main" tabIndex=-1>     flex col, gap 88
       About, Skills, Projects, Experience, Education
   <SiteFooter/>
@@ -244,7 +246,7 @@ Rules that bite:
 
 Three decorative layers, all `aria-hidden`:
 
-Sky SVG: `viewBox="0 0 1440 900"`, `preserveAspectRatio="xMidYMin slice"`, absolutely at `left 0; top 0; width 100%; height 900px`. Below `desk`: `width 1000px; height 625px; left auto; right -90px`. Below `sm`: `width 720px; height 450px; right -55px; top 40px`. Source: `reference/assets/art/sky-dark.svg` and `sky-light.svg`.
+Sky SVG: `viewBox="0 0 1440 900"`, `preserveAspectRatio="xMidYMin slice"`, absolutely at `left 0; top 0; width 100%; height 900px`. Below `desk`: `width 1000px; height 625px; left auto; right -90px`. Below `sm`: `width 720px; height 450px; right -55px; top 40px`. At 951 px and below also set `opacity: .35` on the sky (see 8.4, the hero text sits directly on it there). Source: `reference/assets/art/sky-dark.svg` and `sky-light.svg`.
 
 Glows: three blurred discs, same in both themes, placed by percentage of the wrapper height so they track page length (the reference used pixels on a 5200 px page: 1150, 2000, 3150).
 
@@ -345,25 +347,29 @@ A text button, `.btn`. Visible text is the name of the theme it switches to: "Li
 
 ### 8.4 `Header.tsx` (the hero)
 
-Keep the component name and the `basics` prop so `Header.test.tsx` keeps working. Add an optional `languages` prop, or render the side card from `App` with a new `HeroSide` component. Either way the `<header>` element contains both cards.
+Keep the component name and the `basics` prop so `Header.test.tsx` keeps working. Add an optional `languages` prop, or render the photo card from `App` with a new `HeroSide` component. Either way the `<header>` element contains both parts.
 
-Header container: `flex flex-wrap items-stretch gap-6`, `min-height 440px` (phones: 0, gap 14).
+The hero has no panel behind the name and title. The text sits directly on the space backdrop, and only the photo and language list keep a glass card.
 
-ID card (`.glass`, radius `64px 12px 64px 12px`):
+Header container: `flex flex-wrap items-stretch`, `gap: 32px 48px`, `min-height 440px` (phones: 0, gap 14). It is not a `.glass`.
 
-- Flex `999 1 560px`, `min-width: 0`, padding `clamp(24px, 4vw, 48px)`, column, `justify-content: center`, gap 20. Phones: padding 20, radius `24px 8px 24px 8px`.
+Text block (no background, border or padding):
+
+- Flex `999 1 560px`, `min-width: 0`, column, `justify-content: center`, gap 20. Its left edge lines up with the section rails below.
 - Row: avatar (phones only: 76 px circle, `2px` border in cyan fill, photo `object-fit: cover`) next to the kicker (`basics.location`).
 - h1 with the name on two lines. Render `{first} <br/> {rest}` where `first` is the text before the first space, so the accessible name stays "Stanislav Suhhonenko" and the existing heading test passes.
 - Headline (`basics.headline`).
 - Sub line (`basics.availability`, D2): max-width 560, colour `--color-sub`.
 - Buttons row (flex wrap, gap 12, padding-top 8): email (`.btn-hot`, label is the address), LinkedIn, GitHub. Keep the existing link order and the existing print behaviour (`shortUrl` text in print). External links keep `target="_blank" rel="noreferrer"`.
 
-Side card (`.glass`, default radius):
+Photo card (`.glass`, default radius):
 
-- Flex `1 1 320px`, padding 28, column, `align-items: center`, `justify-content: space-between`, gap 22.
-- Photo arch and avatar render only when `basics.photo` is set (the existing test expects no `<img>` without it). Photo arch (hidden on phones): `236 x 272`, radius `118px 118px 26px 26px`, background `#bfeaff`, `2px` border `--frame-border`, box-shadow `--frame-glow`. The image is `object-fit: cover` with `mix-blend-mode: multiply`; the multiply over the cyan background is what tints the white photo background. Keep `width`/`height` attributes on the `<img>` to avoid layout shift.
+- Flex `1 1 320px`, padding 28, column, `align-items: center`, `justify-content: space-between`, gap 22. On phones the card padding is 20 and the radius `24px 8px 24px 8px` like every other panel.
+- Photo and avatar render only when `basics.photo` is set (the existing test expects no `<img>` without it). Photo arch (hidden on phones): `236 x 272`, radius `118px 118px 26px 26px`, background `#bfeaff`, `2px` border `--frame-border`, box-shadow `--frame-glow`. The image is `object-fit: cover` with `mix-blend-mode: multiply`; the multiply over the cyan background is what tints the white photo background. Keep `width`/`height` attributes on the `<img>` to avoid layout shift.
 - Language list (section 8.5).
-- Between 641 and 951 px the side card becomes a row (`sm:max-[951px]:flex-row`, `justify-content: center`), and its list gets `flex: 1`, `align-self: center`, `max-width: 420px`.
+- Between 641 and 951 px the card becomes a row (`sm:max-[951px]:flex-row`, `justify-content: center`), and its list gets `flex: 1`, `align-self: center`, `max-width: 420px`.
+
+Legibility, which matters because the text has no panel: on desktop the planet sits behind the photo card, away from the text. At 951 px and below the planet moves under the text, so the whole sky SVG drops to `opacity: .35` there. Without this, measured contrast fell to 1.24:1 (amber kicker, dark, 390 px) and 2.91:1 (teal headline, light, 390 px). With it, every hero text style passes at 390, 768, 951, 1024 and 1440 px (section 10). Keep the dimming, and re-measure if the sky art or the text colours change.
 
 Photo `alt`: keep `alt=""`. The reference pages use an English alt text on every language, which would be wrong on `/et/` and `/ru/`, and the existing test asserts `alt=""`. The photo is decorative next to the name.
 
@@ -413,17 +419,12 @@ One `.glass` panel, padding `36px 40px`, column, gap 18. First paragraph is the 
 
 ### 8.8 `Skills.tsx`
 
-Flex-wrap container, gap 20. One `.glass` per group, padding 28, column, gap 16: an h3 and a chip list (`flex-wrap`, gap 8). Flex-basis by group index, in the data's current order:
+No panels. Skills are ruled rows, one per group, in a column container (no gap). Each row: `flex flex-wrap`, `gap: 8px 24px`, `padding: 14px 0`, and a `border-top: 1px solid var(--color-rule)` on every row except the first. Inside a row:
 
-| Index | Group | `flex: 1 1` |
-|-------|-------|-------------|
-| 0 | Frontend | 520px |
-| 1 | Backend | 260px |
-| 2 | Databases | 260px |
-| 3 | DevOps & Tools | 620px |
-| 4 | AI Tooling | 360px |
+- The group name: an h3 with the existing label style (Tektur 600, 16 px, `.1em` tracking, uppercase, brand colour), `flex: 0 0 170px`, `padding-top: 4px`. Long names ("DevOps and Tools", "DevOps и инструменты") wrap to two lines inside the 170 px.
+- The chip list in a wrapper with `flex: 1 1 360px`, `min-width: 0`. The list itself is `flex-wrap`, gap 8.
 
-Keep these as a constant array and fall back to `260px` for any group added later. `TagList` becomes the `.chip` list.
+There is no breakpoint. When the wrapper no longer fits next to the label (below about 560 px of content width) it wraps, and the group name sits on its own line above its chips. That is the phone layout. `TagList` becomes the `.chip` list. Group order stays as in the data.
 
 ### 8.9 `Projects.tsx`
 
@@ -441,9 +442,9 @@ The "This resume" card currently has an `image` in the data. The design shows th
 
 Pipeline: `<ol aria-label={labels.pipeline}>`, column, gap 8, each step a `.core` row with padding `10px 16px` in the pipeline font style. The last step is amber. New field `pipeline?: string[]` on `Project` (section 11).
 
-Course projects: an h3 (`labels.courseProjects`, `padding-top: 12px`), then on phones a toggle button, then a wrap row (gap 20) of `.glass` cards with `flex 1 1 320px`, padding 24, column, gap 12: h4, tagline (15 px), chips, buttons with `margin-top: auto`.
+Course projects: an h3 (`labels.courseProjects`, `padding-top: 12px`), then a toggle button, then a wrap row (gap 20) of `.glass` cards with `flex 1 1 320px`, padding 24, column, gap 12: h4, tagline (15 px), chips, buttons with `margin-top: auto`.
 
-Collapse (phones, below `sm` only): the course-project row is hidden until the toggle is pressed. The toggle is a `.btn`, `align-self: flex-start`, hidden at `sm` and up, with `aria-expanded` and `aria-controls`. Labels are in section 11. At `sm` and up the row is always visible regardless of state. Default state is closed, so the SSG output matches the phone layout and desktop is unaffected. The collapsed content stays in the HTML (CSS `display: none`), not removed from it.
+Collapse (every screen size): the course-project row is hidden until the toggle is pressed. The toggle is a `.btn`, `align-self: flex-start`, always visible, with `aria-expanded` and `aria-controls`. Labels are in section 11. Default state is closed, so the SSG output is the collapsed page at every width. The collapsed content stays in the HTML (CSS `display: none`), not removed from it, and print forces it open (section 13). In the reference, the closed row is `display: none` and the open row is `display: flex`.
 
 ### 8.10 `ProjectLinks.tsx`
 
@@ -463,7 +464,7 @@ One `.glass` per job, padding `36px 40px`, flex wrap, `gap: 20px 40px`.
 Wrap row, gap 24, two `.glass` panels with padding 32.
 
 - Left, `flex 1 1 420px`, column, gap 22: each degree block has dates (amber, 13 px), h3 `{degree}, {field}` (`padding-top: 6px`), school.
-- Right, `flex 1 1 520px`, column, gap 12: h3 `labels.coursesOnUdemy`, a phone toggle (same pattern as course projects), then a list (gap 10) of `.core` rows, padding `12px 16px`, flex, `justify-content: space-between`, gap 16. Name on the left, completion date on the right in muted colour (`flex: none`). Below `sm`, rows stack (column, gap 2).
+- Right, `flex 1 1 520px`, column, gap 12: h3 `labels.coursesOnUdemy`, a toggle (same pattern as course projects, closed by default at every width), then a list (gap 10) of `.core` rows, padding `12px 16px`, flex, `justify-content: space-between`, gap 16. Name on the left, completion date on the right in muted colour (`flex: none`). Below `sm`, rows stack (column, gap 2).
 
 ### 8.13 `SiteFooter.tsx` (new)
 
@@ -486,16 +487,17 @@ Becomes a `.btn` with visible text `labels.savePdf` (no icon). Same `window.prin
 | Width | Behaviour |
 |-------|-----------|
 | 1101 and up | Full nav in the bar. All panels blurred. Sky 100% x 900 px. Footer 420 px |
-| 1100 and down | Bar shows `SS`, theme button and burger. Menu and tools expand inside the bar. Panels except the bar and hero id card lose blur and use `--glass-solid`. Sky becomes `1000 x 625`, right-anchored |
-| 952 and up | Hero cards sit side by side (they wrap by themselves below this) |
-| 641 to 951 | Hero side card becomes a row with the list at max 420 px |
-| 640 and down | Page padding 16 and gap 48. Panels padding 20, radius `24px 8px 24px 8px`. Photo arch hidden, 76 px avatar shown. Rail `mid` block hidden, cap width 24. h2 19 px. Project titles 24 px. Chips 13 px with padding `4px 10px`. Course rows stack. Course projects and Udemy courses collapse behind toggles. Sky `720 x 450`. Footer 300 px |
+| 1100 and down | Bar shows `SS`, theme button and burger. Menu and tools expand inside the bar. Every panel except the bar loses blur and uses `--glass-solid` (this includes the hero photo card). Sky becomes `1000 x 625`, right-anchored |
+| 952 and up | Hero text and photo card sit side by side (they wrap by themselves below this). Sky at full opacity |
+| 951 and down | Sky `opacity: .35` so the hero text stays legible over the planet |
+| 641 to 951 | Hero photo card becomes a row with the list at max 420 px |
+| 640 and down | Page padding 16 and gap 48. Panels padding 20, radius `24px 8px 24px 8px`. Photo arch hidden, 76 px avatar shown. Rail `mid` block hidden, cap width 24. h2 19 px. Project titles 24 px. Chips 13 px with padding `4px 10px`. Course rows stack. Sky `720 x 450`. Footer 300 px |
 
-All six reference pages were rendered at 320, 390, 640, 641, 768, 951, 952, 1024, 1100, 1101, 1440 and 1920 px: there is no horizontal overflow at any of them. Keep that.
+Course projects and Udemy courses are collapsed at every width (8.9, 8.12). All six reference pages were rendered at 320, 390, 640, 641, 768, 951, 952, 1024, 1100, 1101, 1440 and 1920 px: there is no horizontal overflow at any of them. Keep that.
 
 ## 10. Accessibility and interaction
 
-- Contrast was measured on the reference by rendering each text style over its real background, using the worst-case background pixel. Checked: nav, kicker, name, headline, hero sub line, About lead and body, chips, skill labels, taglines, credit, dates, company, bullets, buttons (normal and hot), language names, CEFR codes, pipeline steps. Every normal-size style is at least 4.5:1 and every large style at least 3:1 in both themes. Lowest normal-size values: 5.0:1 (dark chips) and 5.01:1 (light pipeline last step). Lowest large-text value: 5.46:1 (light headline). Do not change text colours without re-measuring.
+- Contrast was measured on the reference by rendering each text style over its real background and taking the worst-case background pixel (inner area of the element, so rounded corners and borders do not count). It was measured on the English pages in both themes at 1440, 1024, 951, 768 and 390 px, with both collapsible lists open: 182 measurements, no failures. Checked: nav, kicker, name, headline, hero sub line, About lead and body, chips, skill group names, taglines, credit, dates, company, bullets, buttons (normal and hot), language names, course dates, section headings. Every normal-size style is at least 4.5:1 and every large style at least 3:1. Lowest normal-size values: 4.6:1 (dark nav link on the bar at 1440) and 5.29:1 (light skill group name). Lowest large-text value: 4.85:1 (light headline at 390). The hero name, kicker, headline and sub line sit directly on the backdrop, so they depend on the sky dimming at 951 px and below (8.4). Without it the same measurement gave 1.24:1 and 2.91:1 at 390 px. Do not change text colours or the sky art without re-measuring. `tools/contrast.py` is the script (see its header).
 - Decorative elements (`rail` blocks, meters, glows, sky, skyline, pipeline arrows if any) are `aria-hidden`.
 - Headings: h1 name, h2 sections, h3 groups, projects, jobs, degrees and the "Course projects" and courses labels, h4 course project names.
 - Interactive targets are at least 44 px tall.
@@ -601,7 +603,7 @@ Update:
 Add:
 
 - NavBar: burger toggles `aria-expanded`, link click closes, `Escape` closes and restores focus to the burger.
-- Collapsible lists: toggle changes `aria-expanded` and the label.
+- Collapsible lists: both start closed (collapsed in the SSG output at every width); the toggle changes `aria-expanded` and the label and shows the list; pressing it again hides it.
 - Language meter: segment count per CEFR level, and the `native` rule.
 - Section rail colour rotation for the five section indices.
 
@@ -612,14 +614,14 @@ Commands, all green: `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm t
 Visual, in dark and light, at 1440, 768 and 390 px, compared with `screenshots/` and the reference pages side by side:
 
 - Same panel shapes (asymmetric corners on the same diagonal), blur on desktop, solid panels on phones.
-- Same hero composition: name, headline, availability, three buttons, photo arch and language meters. Planet and rings top right.
+- Same hero composition: name, headline, availability and three buttons directly on the backdrop (no panel), and one glass card with the photo arch and language meters. Planet and rings top right, behind the card.
 - Section rails with the colour rotation of 8.6.
-- Skills grid wraps like the reference at 1440 (rows of three and two).
-- Projects: wide card, then two cards, then three course cards. Pipeline in "This resume".
+- Skills are five ruled rows without panels, with the group name in a 170 px column on desktop and above its chips on phones.
+- Projects: wide card, then two cards, then the "Course projects" heading with its closed toggle. Pressing the toggle shows three course cards. Pipeline in "This resume".
 - Footer skyline with the three buttons above it.
 - `/ru/` and `/et/`: Cyrillic and õ ä ö ü š ž render in Tektur and Exo 2 (not a fallback font). Check Network for the cyrillic file on `/ru/` only.
 - No horizontal scroll at 320, 390, 768, 1024, 1440 and 1920 px. `tools/shoot.py` prints this check.
-- Menu: opens, closes on link click and on Escape, focus returns to the burger. Collapsible lists work on phones and are always open at `sm` and up.
+- Menu: opens, closes on link click and on Escape, focus returns to the burger. Both collapsible lists (course projects, Udemy courses) start closed at every width and open and close with their toggles.
 - Sticky bar stays pinned while scrolling on desktop and phone.
 - Keyboard: every control reachable, focus ring visible on dark and light.
 - Language switch keeps the current section (`#projects` stays after switching).

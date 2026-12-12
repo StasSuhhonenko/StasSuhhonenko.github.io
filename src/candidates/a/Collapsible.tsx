@@ -3,13 +3,13 @@ import { useId, useState, type ReactNode } from 'react'
 type CollapsibleProps = {
   showLabel: string
   hideLabel: string
-  /** Classes for the list container; it is hidden on phones until opened. */
+  /** Classes for the list container; it is hidden until opened. */
   className: string
   as?: 'div' | 'ul'
   children: ReactNode
 }
 
-/** Phones only: at `sm` and up the content is always shown and the toggle is hidden. */
+/** Closed at every width, so the prerendered page is the collapsed one. Print shows the content. */
 export function Collapsible({
   showLabel,
   hideLabel,
@@ -27,11 +27,11 @@ export function Collapsible({
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((value) => !value)}
-        className="btn self-start sm:hidden"
+        className="btn self-start print:hidden"
       >
         {open ? hideLabel : showLabel}
       </button>
-      <Tag id={id} className={`${className} ${open ? '' : 'max-sm:hidden'}`}>
+      <Tag id={id} className={`${className} ${open ? '' : 'not-print:hidden'}`}>
         {children}
       </Tag>
     </>
