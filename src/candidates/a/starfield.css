@@ -266,13 +266,7 @@
       color: var(--color-on-amber);
     }
 
-    /* !important, as in the reference: these must beat each panel's own padding and radius utilities. */
     @media (width < 40rem) {
-      .glass:not(.bar) {
-        padding: 20px !important;
-        border-radius: 24px 8px 24px 8px !important;
-      }
-
       .chip {
         font-size: 13px;
         padding: 4px 10px;
@@ -288,6 +282,16 @@
 
       .glass.bar {
         background: var(--bar-solid);
+      }
+    }
+
+    /* Phones: every panel but the bar opens onto the backdrop. Must come after the tablet rule above. */
+    @media (width < 40rem) {
+      .glass:not(.bar) {
+        background: none;
+        border-width: 0;
+        border-radius: 0;
+        box-shadow: none;
       }
     }
 

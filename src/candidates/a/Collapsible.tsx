@@ -27,11 +27,11 @@ export function Collapsible({
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((value) => !value)}
-        className="btn self-start print:hidden"
+        className="btn self-start max-sm:mt-2.5 print:hidden"
       >
         {open ? hideLabel : showLabel}
       </button>
-      <Tag id={id} className={`${className} ${open ? '' : 'not-print:hidden'}`}>
+      <Tag id={id} className={`max-sm:mt-2.5 ${className} ${open ? '' : 'not-print:hidden'}`}>
         {children}
       </Tag>
     </>
