@@ -68,8 +68,10 @@ A's screenshots were left out of the repo.
 
 ### Deferred to the promotion PR
 
-- Print/PDF styles.
-- The handoff's remaining tests (data-shape tests, the live components' updated tests).
+- Print/PDF styles, including the hero avatar circle the handoff keeps for print only (A leaves it
+  out, since it never shows on screen).
+- The handoff's remaining tests (data-shape tests, the live components' updated tests, and the
+  390 px browser test of the phone layout, which needs Playwright or Vitest browser mode).
 - Moving the winner's overlay content into `resume.*.json`, `types.ts` and `labels.ts`, with
   reviewed ET and RU text.
 - A's section 12 copy edits, for the owner to approve one by one.
@@ -88,6 +90,9 @@ A's screenshots were left out of the repo.
 ## Notes from the build
 
 - **A's "This resume" card** shows Live as well as Code: the JSON has a live URL, the mock doesn't.
+- **A on phones** follows the handoff's D9: each featured project's description and credit, the
+  "This resume" pipeline and the "Course projects" heading are `display: none` below 640 px, so
+  screen readers skip them there too. The owner decides at promotion whether to keep that.
 - Promoting A deletes the live `.nav-overlay` dialog styles and scroll lock from `src/index.css`.
 
 ## Promotion

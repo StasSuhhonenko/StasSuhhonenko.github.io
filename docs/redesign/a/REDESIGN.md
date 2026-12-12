@@ -21,6 +21,7 @@ Changes:
 
 - Visual system: fonts, colours, glass panels, section headers, space backdrop, footer skyline.
 - Layout: single 768 px column becomes a 1200 px page with an open hero (name and title directly on the backdrop, one glass card for the photo and languages), skills as ruled rows without panels, wide project cards, and two-column experience and education.
+- Phone layout (640 px and below): an open ledger. No glass panels except the nav bar and one hero strip. Projects become ruled rows, experience and education become a timeline with a rail and nodes (section 9.1).
 - Navigation: the full-screen mobile `<dialog>` is replaced by an inline expanding bar. Languages leaves the nav and moves into the hero card.
 - New UI: two collapsible lists (course projects, Udemy courses) that start closed at every screen size, a pipeline list in the "This resume" card, a footer.
 
@@ -41,7 +42,7 @@ reference/light.html        EN light
 reference/{dark,light}.{et,ru}.html
 reference/assets/           photo, two project screenshots, fonts (4 subsets each, see section 4)
 reference/assets/art/       sky-{dark,light}.svg, skyline-{dark,light}.svg (standalone copies of the inline art)
-screenshots/                desktop-{dark,light}-en, desktop-dark-ru, desktop-dark-en-expanded (both lists open), tablet-dark-en, phone-{dark,light}-en, phone-menu-open
+screenshots/                desktop-{dark,light}-en, desktop-dark-ru, desktop-dark-en-expanded (both lists open), tablet-dark-en, phone-{dark,light}-en, phone-dark-ru, phone-dark-en-expanded (both lists open), phone-menu-open
 tools/shoot.py              Playwright script: screenshots and overflow check for any URL
 tools/contrast.py           Playwright script: contrast measurement on the reference pages
 ```
@@ -62,6 +63,7 @@ Follow the default unless the owner says otherwise. Mention each in the PR.
 | D6 | "Courses on Udemy" heading has a language-specific inflection (ET "Udemys") | New fixed label `coursesOnUdemy`. Drop the per-row `· issuer` suffix. Keep `issuer` in the data. |
 | D7 | Language rows show "Russian, native" but only "English" and "Estonian" | New optional `native?: boolean` on `Language`. Visible text is the name, plus the lowercased label for the native row. The full label stays in a `sr-only` span for every row. |
 | D8 | Skill group names appear as "DevOps and tools" and "AI tooling" | Keep JSON names ("DevOps & Tools", "AI Tooling"). CSS uppercases them. |
+| D9 | Phone layout hides some project content: the description paragraph and the credit line of each featured project, the pipeline list in "This resume", and the "Course projects" heading (the toggle label already says it). Hidden content is `display: none`, so screen readers skip it on phones too | Build as designed and say so in the PR. If the owner wants the text kept for assistive tech, move it behind a collapsible or use `sr-only` instead of `display: none`. |
 
 ## 4. Setup
 
@@ -213,7 +215,7 @@ Other radii: nav bar `28px 8px 28px 8px`; image inside a `.core` frame `14px 4px
 
 Focus: `outline: 2px solid var(--color-focus); outline-offset: 3px` on every `a` and `button` (`:focus-visible`). Buttons keep `min-height: 44px` (touch target).
 
-Phone and tablet (`max-desk`) rules the reference applies to every `.glass` panel except the nav bar (including the hero photo card):
+Tablet and phone (`max-desk`) rules the reference applies to every `.glass` panel except the nav bar (including the hero photo card). Below 640 px most panels are removed altogether (section 9.1), and the same two lines then apply to what is left, the hero strip. The reference excludes a class `.idcard` in this rule; it matches nothing now, so do not carry it over:
 
 - `backdrop-filter: none`
 - `background: var(--glass-solid)`
@@ -238,7 +240,7 @@ Also apply the same two lines under `@media (prefers-reduced-transparency: reduc
 Rules that bite:
 
 - Use `overflow-x: clip` on the backdrop wrapper, never `overflow: hidden`. `hidden` turns the wrapper into a scroll container and the sticky bar stops sticking. The reference was checked: the bar stays at `top: 12px` on desktop and `8px` on phones while scrolling.
-- `wrap` on phones (below 640 px): `px 16`, `pt 48`, `gap 48`. Hero gap 14, `min-height: 0`.
+- `wrap` on phones (below 640 px): `px 16`, `pt 48`, `gap 48`. The hero is the strip of 9.1.
 - Section anchors need `scroll-margin-top: 96px`. Update the global rule in `index.css` (`header *, main, main * { scroll-margin-top: 5rem }`) to `6rem` so hash links clear the sticky bar.
 - Default text on the wrapper: `font-family` Exo 2, 16 px, `line-height: 1.65`, colour `--color-body`.
 
@@ -351,12 +353,12 @@ Keep the component name and the `basics` prop so `Header.test.tsx` keeps working
 
 The hero has no panel behind the name and title. The text sits directly on the space backdrop, and only the photo and language list keep a glass card.
 
-Header container: `flex flex-wrap items-stretch`, `gap: 32px 48px`, `min-height 440px` (phones: 0, gap 14). It is not a `.glass`.
+Header container: `flex flex-wrap items-stretch`, `gap: 32px 48px`, `min-height 440px`. It is not a `.glass` above 640 px. On phones it becomes the strip of 9.1.
 
 Text block (no background, border or padding):
 
 - Flex `999 1 560px`, `min-width: 0`, column, `justify-content: center`, gap 20. Its left edge lines up with the section rails below.
-- Row: avatar (phones only: 76 px circle, `2px` border in cyan fill, photo `object-fit: cover`) next to the kicker (`basics.location`).
+- Row: avatar next to the kicker (`basics.location`). The avatar is a 76 px circle, `2px` border, photo `object-fit: cover`. It is never visible on screen (the phone strip shows the arch instead) and exists for print only (section 13).
 - h1 with the name on two lines. Render `{first} <br/> {rest}` where `first` is the text before the first space, so the accessible name stays "Stanislav Suhhonenko" and the existing heading test passes.
 - Headline (`basics.headline`).
 - Sub line (`basics.availability`, D2): max-width 560, colour `--color-sub`.
@@ -364,12 +366,12 @@ Text block (no background, border or padding):
 
 Photo card (`.glass`, default radius):
 
-- Flex `1 1 320px`, padding 28, column, `align-items: center`, `justify-content: space-between`, gap 22. On phones the card padding is 20 and the radius `24px 8px 24px 8px` like every other panel.
-- Photo and avatar render only when `basics.photo` is set (the existing test expects no `<img>` without it). Photo arch (hidden on phones): `236 x 272`, radius `118px 118px 26px 26px`, background `#bfeaff`, `2px` border `--frame-border`, box-shadow `--frame-glow`. The image is `object-fit: cover` with `mix-blend-mode: multiply`; the multiply over the cyan background is what tints the white photo background. Keep `width`/`height` attributes on the `<img>` to avoid layout shift.
+- Flex `1 1 320px`, padding 28, column, `align-items: center`, `justify-content: space-between`, gap 22. On phones the card disappears and its photo and list join the hero strip (9.1).
+- Photo and avatar render only when `basics.photo` is set (the existing test expects no `<img>` without it). Photo arch (`140 x 168` on phones, 9.1): `236 x 272`, radius `118px 118px 26px 26px`, background `#bfeaff`, `2px` border `--frame-border`, box-shadow `--frame-glow`. The image is `object-fit: cover` with `mix-blend-mode: multiply`; the multiply over the cyan background is what tints the white photo background. Keep `width`/`height` attributes on the `<img>` to avoid layout shift.
 - Language list (section 8.5).
 - Between 641 and 951 px the card becomes a row (`sm:max-[951px]:flex-row`, `justify-content: center`), and its list gets `flex: 1`, `align-self: center`, `max-width: 420px`.
 
-Legibility, which matters because the text has no panel: on desktop the planet sits behind the photo card, away from the text. At 951 px and below the planet moves under the text, so the whole sky SVG drops to `opacity: .35` there. Without this, measured contrast fell to 1.24:1 (amber kicker, dark, 390 px) and 2.91:1 (teal headline, light, 390 px). With it, every hero text style passes at 390, 768, 951, 1024 and 1440 px (section 10). Keep the dimming, and re-measure if the sky art or the text colours change.
+Legibility, which matters because the text has no panel between 641 and 951 px: on desktop the planet sits behind the photo card, away from the text. From 951 px down the planet moves under the text, so the whole sky SVG drops to `opacity: .35` there. Without this, measured contrast fell to 1.24:1 (amber kicker, dark, 390 px, before the phone strip existed) and 2.91:1 (teal headline, light, 390 px). With it, every hero text style passes at 768, 951, 1024 and 1440 px. On phones the text sits inside the solid strip, so the dimming only affects the planet. Keep it, and re-measure if the sky art or the text colours change.
 
 Photo `alt`: keep `alt=""`. The reference pages use an English alt text on every language, which would be wrong on `/et/` and `/ru/`, and the existing test asserts `alt=""`. The photo is decorative next to the name.
 
@@ -415,7 +417,7 @@ Each section component now supplies its own `.glass` panels as children.
 
 ### 8.7 `About.tsx`
 
-One `.glass` panel, padding `36px 40px`, column, gap 18. First paragraph is the lead (22 px). The rest sit in a flex-wrap container (`gap: 18px 40px`) with each paragraph `flex: 1 1 420px`.
+One `.glass` panel (class hook `ab`), padding `36px 40px`, column, gap 18. On phones it loses the panel (9.1). First paragraph is the lead (22 px). The rest sit in a flex-wrap container (`gap: 18px 40px`) with each paragraph `flex: 1 1 420px`.
 
 ### 8.8 `Skills.tsx`
 
@@ -428,7 +430,7 @@ There is no breakpoint. When the wrapper no longer fits next to the label (below
 
 ### 8.9 `Projects.tsx`
 
-Three featured variants, chosen by index in `projects.featured`. Each is an `<article class="glass">`.
+Three featured variants, chosen by index in `projects.featured`. Each is an `<article class="glass">`. The markup is the same at every width. On phones the panels become ledger rows (9.1), so keep the class hooks `pj` (featured article), `pj-wrap` (the row holding variants 1 and 2) and `cp` (course project article).
 
 | Variant | Index | Layout |
 |---------|-------|--------|
@@ -452,7 +454,7 @@ Render the links as `.btn`. Order: live, demo, code (the current order is code, 
 
 ### 8.11 `Experience.tsx`
 
-One `.glass` per job, padding `36px 40px`, flex wrap, `gap: 20px 40px`.
+One `.glass` per job (class hook `xp`), padding `36px 40px`, flex wrap, `gap: 20px 40px`. On phones the jobs become a timeline (9.1).
 
 - Left column, `flex 1 1 240px`: dates (amber, Tektur 14 px), position (h3, `padding-top: 8px`), company (cyan, 600).
 - Right column, `flex 999 1 560px`, `min-width 0`, column, gap 14: summary (600, heading colour) then a bullet list, gap 10.
@@ -461,10 +463,10 @@ One `.glass` per job, padding `36px 40px`, flex wrap, `gap: 20px 40px`.
 
 ### 8.12 `Education.tsx`
 
-Wrap row, gap 24, two `.glass` panels with padding 32.
+Wrap row (class hook `ed`), gap 24, two `.glass` panels with padding 32 (hooks `ed-deg` and `ed-co`; each degree block is an `ed-item`). On phones they become a timeline and a plain list (9.1).
 
 - Left, `flex 1 1 420px`, column, gap 22: each degree block has dates (amber, 13 px), h3 `{degree}, {field}` (`padding-top: 6px`), school.
-- Right, `flex 1 1 520px`, column, gap 12: h3 `labels.coursesOnUdemy`, a toggle (same pattern as course projects, closed by default at every width), then a list (gap 10) of `.core` rows, padding `12px 16px`, flex, `justify-content: space-between`, gap 16. Name on the left, completion date on the right in muted colour (`flex: none`). Below `sm`, rows stack (column, gap 2).
+- Right, `flex 1 1 520px`, column, gap 12: h3 `labels.coursesOnUdemy`, a toggle (same pattern as course projects, closed by default at every width), then a list (gap 10) of `.core` rows, padding `12px 16px`, flex, `justify-content: space-between`, gap 16. Name on the left, completion date on the right in muted colour (`flex: none`).
 
 ### 8.13 `SiteFooter.tsx` (new)
 
@@ -491,13 +493,49 @@ Becomes a `.btn` with visible text `labels.savePdf` (no icon). Same `window.prin
 | 952 and up | Hero text and photo card sit side by side (they wrap by themselves below this). Sky at full opacity |
 | 951 and down | Sky `opacity: .35` so the hero text stays legible over the planet |
 | 641 to 951 | Hero photo card becomes a row with the list at max 420 px |
-| 640 and down | Page padding 16 and gap 48. Panels padding 20, radius `24px 8px 24px 8px`. Photo arch hidden, 76 px avatar shown. Rail `mid` block hidden, cap width 24. h2 19 px. Project titles 24 px. Chips 13 px with padding `4px 10px`. Course rows stack. Sky `720 x 450`. Footer 300 px |
+| 640 and down | Open ledger layout (9.1). Page padding 16 and gap 48. Rail `mid` block hidden, cap width 24, h2 19 px. Chips 13 px with padding `4px 10px`. Sky `720 x 450` (at `.35` opacity). Footer 300 px |
 
 Course projects and Udemy courses are collapsed at every width (8.9, 8.12). All six reference pages were rendered at 320, 390, 640, 641, 768, 951, 952, 1024, 1100, 1101, 1440 and 1920 px: there is no horizontal overflow at any of them. Keep that.
 
+### 9.1 Phone layout (640 px and below): open ledger
+
+At 640 px and below the page stops being a stack of panels. Only the nav bar and one hero strip stay as glass. Everything else sits directly on the backdrop, separated by hairlines and, for jobs and degrees, a timeline rail. The markup is the same as on desktop. Only CSS changes, using the class hooks named in section 8 (`ab`, `pj-wrap`, `pj`, `cp`, `xp`, `ed`, `ed-deg`, `ed-item`, `ed-co`). Tablet (641 to 951 px) keeps the desktop card layout.
+
+Implementation note: the tablet rule that makes panels solid (`.glass:not(.bar)`, section 5.4) is `!important`, and the phone rules must beat it. In the reference they come later in the stylesheet with the same specificity. In Tailwind, use the important modifier on the phone variants (`max-[640px]:!bg-transparent` and so on).
+
+Tokens for the lines and nodes:
+
+| Token | Dark | Light |
+|-------|------|-------|
+| Hairline between rows (`--color-rule`, 5.2) | `rgba(143,230,255,.2)` | `rgba(0,96,127,.2)` |
+| Timeline line (`--color-rail`) | `rgba(143,230,255,.35)` | `rgba(0,96,127,.28)` |
+| Node cyan | `#8fe6ff` | `#1c9fc9` |
+| Node violet | `#b9a4ff` | `#8c74e8` |
+| Node amber | `#ffc777` | `#f2a23c` |
+| Node emphasis | glow `0 0 16px <node colour>` | ring `0 0 0 3px rgba(255,255,255,.8)` |
+| School name colour (education) | `#8fe6ff` | `#00607f` |
+
+Rules, top to bottom:
+
+| Part | Phone rule |
+|------|------------|
+| Nav bar | Unchanged: `SS`, theme button, burger. |
+| Hero | The `<header>` becomes the panel: column, no wrap, `align-items: stretch`, gap 20, padding `24px 20px`, radius `44px 10px 44px 10px`, `--glass-solid` background, the `.glass` border and shadow, no blur. The photo card dissolves (`display: contents`), so the arch and the language list become direct children of the strip. Visual order: arch, text block, language list (the arch gets `order: -1`, the list `order: 1`). Arch `140 x 168`, radius `70px 70px 24px 24px`, left aligned. Circle avatar hidden. Text block gap 12, name 40 px, headline 19 px. Buttons keep their 44 px height, and the email button shows the address. |
+| About | No panel: transparent, no border, shadow, radius or padding. Lead 20 px. Paragraphs stack, gap 20. |
+| Skills | Unchanged (already ruled rows, label above chips). |
+| Projects: section | Section gap 0. The rail row gets `margin-bottom: 24px`. |
+| Projects: featured | Each article is a row: no panel, `border-top: 1px solid var(--color-rule)`, padding `18px 0`, column, gap 14. The wrap row (`pj-wrap`) is a column with gap 0. Order: image in its `.core` (padding 5, full width, image radius `10px 3px 10px 3px`), title 21 px / 1.2, tagline 15 px (amber), chips 12.5 px with padding `3px 10px`, buttons. Hidden: description, credit, pipeline list (D9). |
+| Projects: course projects | The heading is hidden (D9). The toggle stays above the list, `margin-top: 10px`. Rows (`cp`): same hairline, padding `13px 0`, gap 8, title 17 px, tagline 15 px, chips as above, buttons. The list is a column with gap 0, and `margin-top: 10px` when open. |
+| Experience | Each job (`xp`) has no panel and is a column with gap 10, padding `0 0 16px 36px` (last job: no bottom padding). Content order: date, title (22 px, `padding-top: 4px`), company, summary, bullets. Line: absolute, `left: 10px`, `top: 6px`, `width: 2px`, `bottom: -24px` (it crosses the 24 px section gap to the next job), `bottom: 0` on the last job. Node: absolute, `left: 2px`, `top: 6px`, `18 x 18`, radius `6px 1px 6px 1px`. Odd jobs cyan, even jobs violet. |
+| Education: degrees | The wrap row (`ed`) is a column with gap 28. The degrees panel has no panel styling and no gap. Each `ed-item`: relative, padding `0 0 40px 36px` (last: none), same line (top 6, `bottom: 0`) and node as above. First node violet, second amber. Date 14 px, title 22 px / 1.25, school in the school colour, weight 600. |
+| Education: Udemy | No panel. The heading and toggle as before. List gap 0. Rows lose the `.core` box: flex row, `justify-content: space-between`, gap 20, padding `11px 0`, `border-top` hairline on every row except the first. Name left, date right. |
+| Footer | Unchanged (height 300). |
+
+Print overrides win over all of this (section 13). An A4 page is about 794 px wide, so these phone rules do not apply to it.
+
 ## 10. Accessibility and interaction
 
-- Contrast was measured on the reference by rendering each text style over its real background and taking the worst-case background pixel (inner area of the element, so rounded corners and borders do not count). It was measured on the English pages in both themes at 1440, 1024, 951, 768 and 390 px, with both collapsible lists open: 182 measurements, no failures. Checked: nav, kicker, name, headline, hero sub line, About lead and body, chips, skill group names, taglines, credit, dates, company, bullets, buttons (normal and hot), language names, course dates, section headings. Every normal-size style is at least 4.5:1 and every large style at least 3:1. Lowest normal-size values: 4.6:1 (dark nav link on the bar at 1440) and 5.29:1 (light skill group name). Lowest large-text value: 4.85:1 (light headline at 390). The hero name, kicker, headline and sub line sit directly on the backdrop, so they depend on the sky dimming at 951 px and below (8.4). Without it the same measurement gave 1.24:1 and 2.91:1 at 390 px. Do not change text colours or the sky art without re-measuring. `tools/contrast.py` is the script (see its header).
+- Contrast was measured on the reference by rendering each text style over its real background and taking the worst-case background pixel (inner area of the element, so rounded corners and borders do not count). It was measured on the English pages in both themes at 1440, 1024, 951, 768, 640 and 390 px, with both collapsible lists open: 214 measurements, no failures. Checked: nav, kicker, name, headline, hero sub line, About lead and body, chips, skill group names, taglines, credit, dates, company, bullets, buttons (normal and hot), language names, course dates, section headings. Every normal-size style is at least 4.5:1 and every large style at least 3:1. Lowest normal-size values: 4.6:1 (dark nav link on the bar at 1440), 5.14:1 (light tagline at 640) and 5.29:1 (light skill group name). Lowest large-text value: 5.17:1 (light headline at 951). Between 641 and 951 px the hero name, kicker, headline and sub line sit directly on the backdrop, so they depend on the sky dimming (8.4). On phones the open ledger puts About, projects and the timeline text directly on the backdrop too, which is fine because the planet sits behind the hero strip at that width. Do not change text colours or the sky art without re-measuring. `tools/contrast.py` is the script (see its header).
 - Decorative elements (`rail` blocks, meters, glows, sky, skyline, pipeline arrows if any) are `aria-hidden`.
 - Headings: h1 name, h2 sections, h3 groups, projects, jobs, degrees and the "Course projects" and courses labels, h4 course project names.
 - Interactive targets are at least 44 px tall.
@@ -606,6 +644,7 @@ Add:
 - Collapsible lists: both start closed (collapsed in the SSG output at every width); the toggle changes `aria-expanded` and the label and shows the list; pressing it again hides it.
 - Language meter: segment count per CEFR level, and the `native` rule.
 - Section rail colour rotation for the five section indices.
+- Phone layout is CSS only: render the page at 390 px in a browser test (Playwright or Vitest browser mode) and assert that the About, project, job and degree blocks have no background and no border, that the hero is the only panel besides the bar, and that nothing overflows horizontally. A jsdom test cannot see media queries.
 
 ## 16. Acceptance checklist
 
@@ -613,10 +652,11 @@ Commands, all green: `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm t
 
 Visual, in dark and light, at 1440, 768 and 390 px, compared with `screenshots/` and the reference pages side by side:
 
-- Same panel shapes (asymmetric corners on the same diagonal), blur on desktop, solid panels on phones.
+- Same panel shapes (asymmetric corners on the same diagonal), blur on desktop, solid panels on tablet. On phones only the bar and the hero strip are panels.
 - Same hero composition: name, headline, availability and three buttons directly on the backdrop (no panel), and one glass card with the photo arch and language meters. Planet and rings top right, behind the card.
 - Section rails with the colour rotation of 8.6.
 - Skills are five ruled rows without panels, with the group name in a 170 px column on desktop and above its chips on phones.
+- At 390 px, dark and light, `/`, `/et/` and `/ru/`: hero strip with the arch on top, About without a panel, projects as ruled rows without descriptions, a timeline with nodes for experience and education, and Udemy courses as ruled rows. Compare with `phone-dark-en.jpg`, `phone-light-en.jpg`, `phone-dark-ru.jpg` and `phone-dark-en-expanded.jpg`.
 - Projects: wide card, then two cards, then the "Course projects" heading with its closed toggle. Pressing the toggle shows three course cards. Pipeline in "This resume".
 - Footer skyline with the three buttons above it.
 - `/ru/` and `/et/`: Cyrillic and õ ä ö ü š ž render in Tektur and Exo 2 (not a fallback font). Check Network for the cyrillic file on `/ru/` only.

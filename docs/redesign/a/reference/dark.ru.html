@@ -37,7 +37,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #ffc777;outline-offset:3p
 .menu{order:3;flex-basis:100%;display:none;flex-direction:column;margin:0}
 .tools{order:4;flex-basis:100%;display:none;padding:4px 0 8px}
 .menu.open,.tools.open{display:flex}
-.glass:not(.bar):not(.idcard){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(155deg,rgba(27,48,94,.92),rgba(14,27,60,.92) 45%,rgba(36,31,84,.92))!important}
+.glass:not(.bar){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(155deg,rgba(27,48,94,.92),rgba(14,27,60,.92) 45%,rgba(36,31,84,.92))!important}
 .glass.bar{background:rgba(13,26,58,.88)}
 .sky{width:1000px!important;height:625px!important;left:auto!important;right:-90px}
 }
@@ -65,6 +65,64 @@ article h3{font-size:24px!important}
 .more{display:none!important}
 .more.open{display:flex!important}
 .foot{height:300px!important}
+}
+@media (max-width:640px){
+/* open ledger phone layout: only the nav bar and the hero strip stay as panels */
+.hero{flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:20px!important;padding:24px 20px!important;box-sizing:border-box;background:linear-gradient(155deg,rgba(27,48,94,.92),rgba(14,27,60,.92) 45%,rgba(36,31,84,.92));border:1px solid rgba(180,225,255,.24);border-radius:44px 10px 44px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -26px 50px rgba(80,170,255,.08),0 28px 60px rgba(0,4,18,.55)}
+.side{display:contents!important}
+.frame{display:block!important;order:-1;align-self:flex-start;width:140px!important;height:168px!important;border-radius:70px 70px 24px 24px!important}
+.avatar{display:none!important}
+.idtext{order:0;flex:none!important;gap:12px!important}
+.idtext h1{font-size:40px!important}
+.idtext>p:first-of-type{font-size:19px!important}
+.side ul{order:1}
+.glass.ab{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;gap:20px!important}
+.ab>p{font-size:20px!important}
+#projects{gap:0!important}
+#projects>div:first-child{margin-bottom:24px}
+#projects>h3{display:none}
+.pj-wrap,.pj{flex-direction:column!important;flex-wrap:nowrap!important}
+.pj-wrap{gap:0!important}
+.glass.pj,.glass.cp{background:none!important;border:0!important;border-top:1px solid rgba(143,230,255,.2)!important;box-shadow:none!important;border-radius:0!important;padding:18px 0!important;flex:none!important;gap:14px!important}
+.glass.cp{padding:13px 0!important;gap:8px!important}
+.pj>*{flex:none!important}
+.pj>div:not(.core){padding:0!important}
+.pj>.core{padding:5px!important}
+.pj>.core img{border-radius:10px 3px 10px 3px!important}
+.pj h3{font-size:21px!important;line-height:1.2!important}
+.pj p:nth-of-type(n+2),.pj ol{display:none!important}
+.pj p,.cp p{font-size:15px!important}
+.pj .chip{font-size:12.5px!important;padding:3px 10px!important}
+.cp h4{font-size:17px!important}
+.cp .chip{font-size:12.5px!important;padding:3px 10px!important}
+.pmore{flex-direction:column!important;flex-wrap:nowrap!important;gap:0!important}
+.pmore.open{margin-top:10px}
+.pmore-btn{margin-top:10px}
+.xp.glass{position:relative;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 0 16px 36px!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:10px!important}
+.xp.glass:last-of-type{padding-bottom:0!important}
+.xp>div{flex:none!important}
+.xp h3{font-size:22px!important;padding-top:4px!important}
+.xp::before,.ed-item::before{content:'';position:absolute;left:10px;top:6px;bottom:-24px;width:2px;background:rgba(143,230,255,.35)}
+.xp:last-of-type::before,.ed-item:last-child::before{bottom:0}
+.xp::after,.ed-item::after{content:'';position:absolute;left:2px;top:6px;width:18px;height:18px;border-radius:6px 1px 6px 1px;background:#8fe6ff;box-shadow:0 0 16px #8fe6ff}
+.xp:nth-of-type(even)::after{background:#b9a4ff;box-shadow:0 0 16px #b9a4ff}
+.ed{flex-direction:column!important;flex-wrap:nowrap!important;gap:28px!important}
+.ed>*{flex:none!important}
+.glass.ed-deg,.glass.ed-co{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+.ed-deg{gap:0!important}
+.ed-item{position:relative;padding:0 0 40px 36px}
+.ed-item:last-child{padding-bottom:0}
+.ed-item::before{bottom:0}
+.ed-item::after{background:#b9a4ff;box-shadow:0 0 16px #b9a4ff}
+.ed-item:nth-child(even)::after{background:#ffc777;box-shadow:0 0 16px #ffc777}
+.ed-item>p:first-child{font-size:14px!important}
+.ed-item h3{font-size:22px!important;line-height:1.25!important}
+.ed-item>p:last-child{color:#8fe6ff;font-weight:600}
+.cmore{gap:0!important}
+.cmore-btn{margin-top:10px}
+.cmore.open{margin-top:10px}
+.course-row{flex-direction:row!important;justify-content:space-between!important;gap:20px!important;background:none!important;border:0!important;border-top:1px solid rgba(143,230,255,.2)!important;border-radius:0!important;padding:11px 0!important}
+.course-row:first-child{border-top:0!important}
 }
 @media (max-width:951px){
 .sky{opacity:.35!important}
@@ -187,7 +245,7 @@ article h3{font-size:24px!important}
       <span aria-hidden="true" class="rail-mid" style="width: 40px; height: 20px; background: #b9a4ff"></span>
       <span aria-hidden="true" style="width: 18px; height: 20px; border-radius: 0 20px 20px 0; background: #8fe6ff"></span>
     </div>
-    <div class="glass" style="padding: 36px 40px; display: flex; flex-direction: column; gap: 18px">
+    <div class="glass ab" style="padding: 36px 40px; display: flex; flex-direction: column; gap: 18px">
       <p style="font-size: 22px; line-height: 1.5; font-weight: 500; color: #f4faff">Разработчик с обширным опытом работы над реальными продуктами.</p>
       <div style="display: flex; flex-wrap: wrap; gap: 18px 40px">
         <p style="flex: 1 1 420px">Мой стек: JavaScript, TypeScript, HTML, CSS, React и Node.js. Для контроля версий использую Git, проекты разворачиваю на Vercel, Netlify и через GitHub Actions. Работал с Terraform, Ansible, Jinja2, YAML, Nginx, Prometheus, Grafana и Docker, занимался администрированием Linux.</p>
@@ -237,7 +295,7 @@ article h3{font-size:24px!important}
       <span aria-hidden="true" style="width: 18px; height: 20px; border-radius: 0 20px 20px 0; background: #b9a4ff"></span>
     </div>
 
-    <article class="glass" style="display: flex; flex-wrap: wrap; gap: 28px; padding: 24px">
+    <article class="glass pj" style="display: flex; flex-wrap: wrap; gap: 28px; padding: 24px">
       <div class="core" style="flex: 1 1 520px; min-width: 0; padding: 10px; align-self: flex-start">
         <img src="assets/project-x.jpg" alt="Скриншот: Project-X" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px 4px 14px 4px">
       </div>
@@ -255,8 +313,8 @@ article h3{font-size:24px!important}
       </div>
     </article>
 
-    <div style="display: flex; flex-wrap: wrap; gap: 24px">
-      <article class="glass" style="flex: 1 1 520px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+    <div class="pj-wrap" style="display: flex; flex-wrap: wrap; gap: 24px">
+      <article class="glass pj" style="flex: 1 1 520px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 14px">
         <div class="core" style="padding: 10px">
           <img src="assets/translatio-imperii.jpg" alt="Скриншот: Translatio Imperii" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px 4px 14px 4px">
         </div>
@@ -270,7 +328,7 @@ article h3{font-size:24px!important}
         </div>
       </article>
 
-      <article class="glass" style="flex: 1 1 360px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+      <article class="glass pj" style="flex: 1 1 360px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 14px">
         <h3 style="font: 700 28px/1.15 'Tektur', sans-serif; color: #f4faff">Это резюме</h3>
         <p style="font-weight: 600; color: #ffc777">Сайт, который вы сейчас смотрите: резюме на трёх языках с полноценным CI/CD-пайплайном.</p>
         <p>React и TypeScript, стили на Tailwind CSS. GitHub Actions проверяет каждый pull request: линтер, форматирование, типы и сборка. После слияния сайт автоматически публикуется на GitHub Pages.</p>
@@ -290,19 +348,19 @@ article h3{font-size:24px!important}
     <h3 style="font: 600 16px 'Tektur', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #8fe6ff; padding-top: 12px">Учебные проекты</h3>
     <button type="button" class="btn pmore-btn" id="projects-toggle" aria-expanded="false" aria-controls="projects-more">Показать 3 учебных проекта</button>
     <div class="pmore" id="projects-more" style="display: flex; flex-wrap: wrap; gap: 20px">
-      <article class="glass" style="flex: 1 1 320px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+      <article class="glass cp" style="flex: 1 1 320px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
         <h4 style="font: 600 20px 'Tektur', sans-serif; color: #f4faff">Forkify</h4>
         <p style="font-size: 15px">Приложение для поиска рецептов и сохранения их в закладки. Финальный проект курса Jonas Schmedtmann по JavaScript.</p>
         <ul style="display: flex; flex-wrap: wrap; gap: 8px"><li class="chip">JavaScript</li><li class="chip">Sass</li><li class="chip">Parcel</li></ul>
         <div style="display: flex; gap: 10px; margin-top: auto"><a class="btn" href="https://forkify-suhhonenko.netlify.app/">Демо</a><a class="btn" href="https://github.com/StasSuhhonenko/Forkify">Код</a></div>
       </article>
-      <article class="glass" style="flex: 1 1 320px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+      <article class="glass cp" style="flex: 1 1 320px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
         <h4 style="font: 600 20px 'Tektur', sans-serif; color: #f4faff">Omnifood</h4>
         <p style="font-size: 15px">Адаптивный лендинг. Финальный проект курса Jonas Schmedtmann по HTML и CSS.</p>
         <ul style="display: flex; flex-wrap: wrap; gap: 8px"><li class="chip">HTML</li><li class="chip">CSS</li></ul>
         <div style="display: flex; gap: 10px; margin-top: auto"><a class="btn" href="https://omnifoodlearningprojectstas.netlify.app/">Демо</a><a class="btn" href="https://github.com/StasSuhhonenko/Omnifood">Код</a></div>
       </article>
-      <article class="glass" style="flex: 1 1 320px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+      <article class="glass cp" style="flex: 1 1 320px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
         <h4 style="font: 600 20px 'Tektur', sans-serif; color: #f4faff">UsePopcorn</h4>
         <p style="font-size: 15px">Приложение для поиска фильмов и ведения списка просмотренного с оценками, на React и TypeScript.</p>
         <ul style="display: flex; flex-wrap: wrap; gap: 8px"><li class="chip">React</li><li class="chip">TypeScript</li><li class="chip">Vite</li></ul>
@@ -320,7 +378,7 @@ article h3{font-size:24px!important}
       <span aria-hidden="true" style="width: 18px; height: 20px; border-radius: 0 20px 20px 0; background: #8fe6ff"></span>
     </div>
 
-    <article class="glass" style="display: flex; flex-wrap: wrap; gap: 20px 40px; padding: 36px 40px">
+    <article class="glass xp" style="display: flex; flex-wrap: wrap; gap: 20px 40px; padding: 36px 40px">
       <div style="flex: 1 1 240px">
         <p style="font: 600 14px 'Tektur', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #ffc777">С апреля 2023 по март 2026</p>
         <h3 style="font: 600 24px/1.25 'Tektur', sans-serif; color: #f4faff; padding-top: 8px">Исторический консультант</h3>
@@ -338,7 +396,7 @@ article h3{font-size:24px!important}
       </div>
     </article>
 
-    <article class="glass" style="display: flex; flex-wrap: wrap; gap: 20px 40px; padding: 36px 40px">
+    <article class="glass xp" style="display: flex; flex-wrap: wrap; gap: 20px 40px; padding: 36px 40px">
       <div style="flex: 1 1 240px">
         <p style="font: 600 14px 'Tektur', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #ffc777">Декабрь 2022</p>
         <h3 style="font: 600 24px/1.25 'Tektur', sans-serif; color: #f4faff; padding-top: 8px">Стажёр, инфраструктура</h3>
@@ -364,20 +422,20 @@ article h3{font-size:24px!important}
       <span aria-hidden="true" class="rail-mid" style="width: 40px; height: 20px; background: #8fe6ff"></span>
       <span aria-hidden="true" style="width: 18px; height: 20px; border-radius: 0 20px 20px 0; background: #ffc777"></span>
     </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 24px">
-      <div class="glass" style="flex: 1 1 420px; padding: 32px; display: flex; flex-direction: column; gap: 22px">
-        <div>
+    <div class="ed" style="display: flex; flex-wrap: wrap; gap: 24px">
+      <div class="glass ed-deg" style="flex: 1 1 420px; padding: 32px; display: flex; flex-direction: column; gap: 22px">
+        <div class="ed-item">
           <p style="font: 600 13px 'Tektur', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #ffc777">С сентября 2021 по июнь 2023</p>
           <h3 style="font: 600 20px/1.3 'Tektur', sans-serif; color: #f4faff; padding-top: 6px">Магистратура, международные отношения</h3>
           <p>Санкт-Петербургский государственный университет</p>
         </div>
-        <div>
+        <div class="ed-item">
           <p style="font: 600 13px 'Tektur', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #ffc777">С сентября 2017 по июнь 2021</p>
           <h3 style="font: 600 20px/1.3 'Tektur', sans-serif; color: #f4faff; padding-top: 6px">Бакалавриат, история</h3>
           <p>Санкт-Петербургский государственный университет</p>
         </div>
       </div>
-      <div class="glass" style="flex: 1 1 520px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+      <div class="glass ed-co" style="flex: 1 1 520px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
         <h3 style="font: 600 16px 'Tektur', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #8fe6ff">Курсы на Udemy</h3>
         <button type="button" class="btn cmore-btn" id="courses-toggle" aria-expanded="false" aria-controls="courses-more">Показать 4 курса</button>
         <ul class="cmore" id="courses-more" style="display: flex; flex-direction: column; gap: 10px">
