@@ -1,7 +1,6 @@
-import { StrictMode, useEffect, useRef, type ReactNode } from 'react'
+import { StrictMode, useEffect, useRef } from 'react'
 import { useLocation, useMatches } from 'react-router-dom'
 import App from './App.tsx'
-import type { Candidate } from './candidates/candidates.ts'
 import { PageHead } from './PageHead.tsx'
 import { LanguageProvider } from './i18n/LanguageProvider.tsx'
 import { isLang, type Lang } from './i18n/languages.ts'
@@ -29,15 +28,15 @@ function useScrollToHashOnNavigate() {
   }, [pathname, hash])
 }
 
-export function Shell({ candidate, children }: { candidate?: Candidate; children?: ReactNode }) {
+export function Shell() {
   const lang = useRouteLang()
   useScrollToHashOnNavigate()
 
   return (
     <StrictMode>
       <LanguageProvider lang={lang}>
-        <PageHead candidate={candidate} />
-        {children ?? <App />}
+        <PageHead />
+        <App />
       </LanguageProvider>
     </StrictMode>
   )

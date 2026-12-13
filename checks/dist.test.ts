@@ -1,6 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { CANDIDATES, previewPath } from '../src/candidates/candidates.ts'
 import { resumes } from '../src/data/resume.ts'
 import { LANGUAGES, OG_LOCALES, SITE_URL, langPath } from '../src/i18n/languages.ts'
 
@@ -67,30 +66,5 @@ describe.each(LANGUAGES)('dist page for %s', (lang) => {
       ...Object.fromEntries(LANGUAGES.map((other) => [other, `${SITE_URL}${langPath(other)}`])),
       'x-default': `${SITE_URL}/`,
     })
-  })
-})
-
-describe.each(
-  CANDIDATES.flatMap((candidate) => LANGUAGES.map((lang) => [candidate, lang] as const)),
-)('dist preview %s for %s', (candidate, lang) => {
-  const { doc } = readPage(previewPath(candidate, lang))
-  const { headline } = resumes[lang].basics
-  const url = `${SITE_URL}${previewPath(candidate, lang)}`
-
-  it('declares its language and contains the resume', () => {
-    expect(doc.documentElement.lang).toBe(lang)
-    const root = doc.getElementById('root')
-    expect(root?.textContent).toContain(headline)
-    expect(root?.textContent).toContain(resumes[lang].experience[0]!.company)
-  })
-
-  it('is kept out of search results', () => {
-    expect(meta(doc, 'robots')).toBe('noindex')
-    expect(hreflangs(doc)).toEqual({})
-  })
-
-  it('points its canonical and link-preview URL at itself', () => {
-    expect(doc.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(url)
-    expect(meta(doc, 'og:url')).toBe(url)
   })
 })

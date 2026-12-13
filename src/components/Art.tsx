@@ -32,7 +32,7 @@ export function Sky() {
       aria-hidden="true"
       viewBox="0 0 1440 900"
       preserveAspectRatio="xMidYMin slice"
-      className="max-desk:right-[-90px] max-desk:left-auto max-desk:h-[625px] max-desk:w-[1000px] pointer-events-none absolute top-0 left-0 h-[900px] w-full max-[952px]:opacity-35 max-sm:top-10 max-sm:right-[-55px] max-sm:h-[450px] max-sm:w-[720px]"
+      className="max-desk:right-[-90px] max-desk:left-auto max-desk:h-[625px] max-desk:w-[1000px] pointer-events-none absolute top-0 left-0 h-[900px] w-full max-[952px]:opacity-35 max-sm:top-10 max-sm:right-[-55px] max-sm:h-[450px] max-sm:w-[720px] print:hidden"
     >
       <defs>
         <radialGradient id="sf-planet" cx="0.32" cy="0.28" r="0.85">
@@ -186,7 +186,7 @@ export function Glows() {
     <div
       key={top}
       aria-hidden="true"
-      className="pointer-events-none absolute rounded-full"
+      className="pointer-events-none absolute rounded-full print:hidden"
       style={{
         ...side,
         top,

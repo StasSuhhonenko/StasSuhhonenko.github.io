@@ -1,15 +1,3 @@
-import type { SectionId } from '../../sections.ts'
-
-export const SECTION_IDS = [
-  'about',
-  'skills',
-  'projects',
-  'experience',
-  'education',
-] as const satisfies readonly SectionId[]
-
-export type StarfieldSectionId = (typeof SECTION_IDS)[number]
-
 const FILLS = ['bg-amber-fill', 'bg-violet-fill', 'bg-cyan-fill'] as const
 
 export function railColors(index: number) {
