@@ -20,16 +20,22 @@
     <title>Link preview card</title>
     <style>
       @font-face {
-        font-family: 'Inter Variable';
+        font-family: 'Tektur';
+        font-weight: 400 900;
+        src: url('../node_modules/@fontsource-variable/tektur/files/tektur-latin-wght-normal.woff2')
+          format('woff2');
+      }
+      @font-face {
+        font-family: 'Exo 2';
         font-weight: 100 900;
-        src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
+        src: url('../node_modules/@fontsource-variable/exo-2/files/exo-2-latin-wght-normal.woff2')
           format('woff2');
       }
       /* "Русский" needs the Cyrillic half of the font. */
       @font-face {
-        font-family: 'Inter Variable';
+        font-family: 'Exo 2';
         font-weight: 100 900;
-        src: url('../node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2')
+        src: url('../node_modules/@fontsource-variable/exo-2/files/exo-2-cyrillic-wght-normal.woff2')
           format('woff2');
         unicode-range: U+0400-04FF;
       }
@@ -39,74 +45,111 @@
         margin: 0;
       }
 
-      /* Colours are the site's own: Tailwind slate for text, indigo for the accent. */
+      /* Colours are the site's dark theme (src/index.css). */
       body {
+        position: relative;
         width: 1200px;
         height: 630px;
         overflow: hidden;
-        font-family: 'Inter Variable', system-ui, sans-serif;
-        background:
-          radial-gradient(circle at 100% 0%, #e0e7ff 0, transparent 45%),
-          radial-gradient(circle at 0% 100%, #eef2ff 0, transparent 40%), #f8fafc;
-        color: #0f172a;
+        font-family: 'Exo 2', system-ui, sans-serif;
+        background: linear-gradient(180deg, #040a18 0%, #071434 55%, #0a1030 100%);
+        color: #d8e8fb;
         display: flex;
         align-items: center;
         gap: 64px;
-        padding: 0 96px;
-        border-top: 12px solid #4f46e5;
+        padding: 0 88px;
       }
 
-      img {
-        width: 300px;
-        height: 300px;
-        flex-shrink: 0;
-        border-radius: 50%;
+      .sky {
+        position: absolute;
+        top: -40px;
+        right: -120px;
+        width: 1100px;
+        height: 688px;
         object-fit: cover;
-        border: 10px solid #fff;
-        box-shadow: 0 12px 32px rgb(15 23 42 / 0.15);
+        object-position: right top;
+        opacity: 0.85;
+      }
+
+      .text {
+        position: relative;
+        flex: 1;
+      }
+
+      .kicker {
+        font:
+          500 22px 'Tektur',
+          sans-serif;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #ffc777;
       }
 
       h1 {
-        font-size: 68px;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        line-height: 1.05;
+        margin-top: 18px;
+        font:
+          700 80px/1.04 'Tektur',
+          sans-serif;
+        color: #f4faff;
+        text-shadow: 0 0 34px rgba(110, 200, 255, 0.45);
       }
 
       .headline {
-        margin-top: 16px;
-        font-size: 38px;
+        margin-top: 20px;
+        font-size: 36px;
         font-weight: 500;
-        color: #4f46e5;
+        color: #8fe6ff;
       }
 
       .meta {
-        margin-top: 20px;
-        font-size: 26px;
-        color: #64748b;
+        margin-top: 14px;
+        font-size: 24px;
+        color: #c7dbf4;
       }
 
       .url {
         display: inline-block;
-        margin-top: 40px;
-        padding: 12px 28px;
-        border-radius: 999px;
-        background: #fff;
-        box-shadow: 0 1px 3px rgb(15 23 42 / 0.12);
-        outline: 1px solid #e2e8f0;
-        font-size: 26px;
-        font-weight: 500;
-        color: #334155;
+        margin-top: 36px;
+        padding: 12px 26px;
+        border: 1px solid #ffc777;
+        border-radius: 22px 6px 22px 6px;
+        background: #ffc777;
+        font-size: 24px;
+        font-weight: 600;
+        color: #1c1002;
+      }
+
+      .arch {
+        position: relative;
+        flex: none;
+        width: 280px;
+        height: 324px;
+        overflow: hidden;
+        border: 3px solid #8fe6ff;
+        border-radius: 140px 140px 30px 30px;
+        background: #bfeaff;
+        box-shadow:
+          0 0 0 10px rgba(143, 230, 255, 0.12),
+          0 0 56px rgba(80, 190, 255, 0.55);
+      }
+
+      .arch img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        mix-blend-mode: multiply;
       }
     </style>
   </head>
   <body>
-    <img src="../public/photo.jpg" alt="" />
-    <div>
-      <h1>Stanislav Suhhonenko</h1>
+    <img class="sky" src="og-sky.svg" alt="" />
+    <div class="text">
+      <p class="kicker">Tallinn, Estonia</p>
+      <h1>Stanislav<br />Suhhonenko</h1>
       <p class="headline">Full-Stack Web Developer</p>
-      <p class="meta">Tallinn, Estonia · English · Eesti · Русский</p>
+      <p class="meta">English · Eesti · Русский</p>
       <p class="url">stassuhhonenko.github.io</p>
     </div>
+    <div class="arch"><img src="../public/photo.jpg" alt="" /></div>
   </body>
 </html>
