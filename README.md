@@ -18,8 +18,6 @@ each language is a separate HTML page with the resume already in it, and React t
 | `/ru/` | Russian  |
 
 Old links like `/?lang=et#projects` are redirected by a script in `index.html`.
-A candidate redesign is temporarily live under `/preview/a/` (not indexed);
-see [docs/redesign/PREVIEWS.md](docs/redesign/PREVIEWS.md).
 To add a language, see [docs/adding-a-language.md](docs/adding-a-language.md).
 
 ## Development
@@ -32,10 +30,13 @@ pnpm format       # Prettier (write)
 pnpm typecheck    # TypeScript
 pnpm test         # Vitest, once (what CI runs)
 pnpm test:watch   # Vitest, re-running on every save
+pnpm test:browser # the 390px phone layout in headless Chromium
 pnpm build        # prerender every language into dist/
 pnpm check:dist   # check the built pages (run after build)
 pnpm preview      # serve dist/ locally
 ```
+
+`pnpm test:browser` needs Chromium once: `pnpm exec playwright install chromium`.
 
 `pnpm dev` doesn't prerender, so it can't show prerendering problems. To see the real
 output, run `pnpm build && pnpm preview` and watch the browser console for hydration warnings.

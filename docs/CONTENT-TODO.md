@@ -12,11 +12,10 @@ live site.
 Rewritten by the owner, with the headline changed to "Full-Stack Web Developer". The first
 paragraph is shown larger, as the pitch.
 
-- [x] Pitch — "Software Developer with an extensive production experience."
-- [x] Paragraph 2 — stack, version control and where projects are deployed
-- [x] Paragraph 3 — infrastructure and deployment
-- [x] Paragraph 4 — Lesta Games: shipped content and design documentation
-- [x] Paragraph 5 — citizenship and work format (on-site, hybrid in Tallinn, remote in the EU)
+- [x] Pitch — "Software developer with extensive production experience."
+- [x] Paragraph 2 — stack, deployment and infrastructure (two paragraphs merged in the redesign)
+- [x] Paragraph 3 — Lesta Games: shipped content and design documentation
+- [x] Citizenship and work format — moved to the hero as `basics.availability`
 
 ## Skills
 

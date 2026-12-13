@@ -10,19 +10,36 @@ export type Labels = {
     languages: string
   }
   courseProjects: string
-  courses: string
+  coursesOnUdemy: string
   present: string
   code: string
   live: string
   /** Not the same as `live`, which is already "Demo" in ET/RU. */
   demo: string
   screenshotOf: (projectName: string) => string
+  pipeline: string
   language: string
+  /** Visible text of the theme button: the theme it switches to. */
+  themeLight: string
+  themeDark: string
+  /** Accessible names of the theme button; each contains the matching visible word. */
+  lightTheme: string
   darkTheme: string
   savePdf: string
   sectionsNav: string
-  closeMenu: string
+  menuOpen: string
+  menuClose: string
   skipToContent: string
+  emailMe: string
+  showCourseProjects: (n: number) => string
+  hideCourseProjects: string
+  showCourses: (n: number) => string
+  hideCourses: string
+}
+
+function ruPlural(n: number, one: string, few: string, many: string): string {
+  const form = new Intl.PluralRules('ru').select(n)
+  return form === 'one' ? one : form === 'few' ? few : many
 }
 
 export const labels = {
@@ -36,18 +53,28 @@ export const labels = {
       languages: 'Languages',
     },
     courseProjects: 'Course projects',
-    courses: 'Courses',
+    coursesOnUdemy: 'Courses on Udemy',
     present: 'present',
     code: 'Code',
     live: 'Live',
     demo: 'Engine demo',
     screenshotOf: (name) => `Screenshot of ${name}`,
+    pipeline: 'Pipeline',
     language: 'Language',
+    themeLight: 'Light',
+    themeDark: 'Dark',
+    lightTheme: 'Light theme',
     darkTheme: 'Dark theme',
     savePdf: 'Save as PDF',
     sectionsNav: 'Sections',
-    closeMenu: 'Close menu',
+    menuOpen: 'Menu',
+    menuClose: 'Close',
     skipToContent: 'Skip to content',
+    emailMe: 'Email me',
+    showCourseProjects: (n) => `Show ${n} course project${n === 1 ? '' : 's'}`,
+    hideCourseProjects: 'Hide course projects',
+    showCourses: (n) => `Show ${n} course${n === 1 ? '' : 's'}`,
+    hideCourses: 'Hide courses',
   },
   et: {
     sections: {
@@ -59,18 +86,28 @@ export const labels = {
       languages: 'Keeleoskus',
     },
     courseProjects: 'Kursuseprojektid',
-    courses: 'Kursused',
+    coursesOnUdemy: 'Kursused Udemys',
     present: 'tänaseni',
     code: 'Kood',
     live: 'Demo',
     demo: 'Mootori demo',
     screenshotOf: (name) => `Ekraanipilt: ${name}`,
+    pipeline: 'Torustik',
     language: 'Keel',
+    themeLight: 'Hele',
+    themeDark: 'Tume',
+    lightTheme: 'Hele teema',
     darkTheme: 'Tume teema',
     savePdf: 'Salvesta PDF-ina',
     sectionsNav: 'Jaotised',
-    closeMenu: 'Sulge menüü',
+    menuOpen: 'Menüü',
+    menuClose: 'Sulge',
     skipToContent: 'Liigu sisu juurde',
+    emailMe: 'Kirjuta mulle',
+    showCourseProjects: (n) => `Näita ${n} kursuseprojekti`,
+    hideCourseProjects: 'Peida kursuseprojektid',
+    showCourses: (n) => `Näita ${n} kursust`,
+    hideCourses: 'Peida kursused',
   },
   ru: {
     sections: {
@@ -82,17 +119,28 @@ export const labels = {
       languages: 'Языки',
     },
     courseProjects: 'Учебные проекты',
-    courses: 'Курсы',
+    coursesOnUdemy: 'Курсы на Udemy',
     present: 'по настоящее время',
     code: 'Код',
     live: 'Демо',
     demo: 'Демо движка',
     screenshotOf: (name) => `Скриншот: ${name}`,
+    pipeline: 'Пайплайн',
     language: 'Язык',
+    themeLight: 'Светлая',
+    themeDark: 'Тёмная',
+    lightTheme: 'Светлая тема',
     darkTheme: 'Тёмная тема',
     savePdf: 'Сохранить в PDF',
     sectionsNav: 'Разделы',
-    closeMenu: 'Закрыть меню',
+    menuOpen: 'Меню',
+    menuClose: 'Закрыть',
     skipToContent: 'Перейти к содержанию',
+    emailMe: 'Написать мне',
+    showCourseProjects: (n) =>
+      `Показать ${n} ${ruPlural(n, 'учебный проект', 'учебных проекта', 'учебных проектов')}`,
+    hideCourseProjects: 'Скрыть учебные проекты',
+    showCourses: (n) => `Показать ${n} ${ruPlural(n, 'курс', 'курса', 'курсов')}`,
+    hideCourses: 'Скрыть курсы',
   },
 } satisfies Record<Lang, Labels>

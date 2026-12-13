@@ -62,8 +62,8 @@ Course projects (compact row: title, tags, links):
 - **PDF:** a "Download PDF" button opens the print dialog with a print stylesheet — always matches
   the current page and language.
 - **Navigation:** a sticky bar with links to every section (current one highlighted) and the
-  language / theme / PDF controls; `#section` links are shareable. Below 768px the links fold
-  into a full-screen menu (a modal `<dialog>`). Hidden in print.
+  language / theme / PDF controls; `#section` links are shareable. Below 1100px the links and
+  controls fold into the bar behind a Menu button. Hidden in print.
 - **Link previews:** Open Graph / meta tags in `index.html` so the link previews nicely on LinkedIn
   and in chats. The 1200×630 card `public/og-image.jpg` is drawn from `docs/og-card.html`
   (regenerate it when the name or headline changes); `src/index-html.test.ts` checks the tags
@@ -72,10 +72,12 @@ Course projects (compact row: title, tags, links):
 
 ## Look
 
-"Startup / Upbeat": medium sans-serif, light-grey text and backgrounds, rounded elements.
-Font **Inter** (self-hosted via `@fontsource`, covers Estonian and Cyrillic). Accent **indigo**.
-Icons: **Lucide**, plus GitHub / LinkedIn logos copied from **Tabler Icons** (MIT) because Lucide
-has no brand logos.
+"Starfield glass": frosted glass panels with asymmetric corners over a space backdrop (sky, planet
+and a skyline footer drawn as inline SVG), dark and light. Below 640px it becomes an open ledger:
+ruled rows and a timeline instead of panels. Fonts **Tektur** (headings) and **Exo 2** (text),
+self-hosted via `@fontsource`, both with Estonian and Cyrillic. Accents cyan, amber and violet.
+No icons: every button is text. The designer's handoff (`docs/redesign/a/REDESIGN.md`) is in git
+history.
 
 ## Stack & tooling
 

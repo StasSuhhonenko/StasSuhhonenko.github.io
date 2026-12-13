@@ -15,6 +15,7 @@ export type Basics = {
   linkedin: string
   github: string
   photo?: string
+  availability: string
 }
 
 export type SkillGroup = {
@@ -35,6 +36,8 @@ export type Project = {
   tagline: string
   description?: string
   credit?: string
+  /** Shown instead of the screenshot, so `image` may be unused. */
+  pipeline?: string[]
   tags: string[]
   image?: string
   codeUrl?: string
@@ -59,6 +62,7 @@ export type Language = {
   name: string
   level: string
   label: string
+  native?: boolean
 }
 
 export type Resume = {

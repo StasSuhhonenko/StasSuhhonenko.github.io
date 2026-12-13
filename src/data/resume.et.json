@@ -7,14 +7,13 @@
     "email": "stanislav.suhhonenko@gmail.com",
     "linkedin": "https://www.linkedin.com/in/stanislav-suhhonenko/",
     "github": "https://github.com/StasSuhhonenko",
-    "photo": "/photo.jpg"
+    "photo": "/photo.jpg",
+    "availability": "Kontoris või hübriidselt Tallinnas või kaugtööna ELis. Eesti kodanik."
   },
   "about": [
     "Tarkvaraarendaja, kellel on hea kogemus päris toodete arendamisel.",
-    "Minu tehnoloogiad on JavaScript, TypeScript, HTML, CSS, React ja Node.js. Versioonihalduseks kasutan Giti. Oma projekte avaldan Verceli ja Netlify kaudu ning GitHub Actionsiga.",
-    "Tunnen end kindlalt IT taristu juures: olen kasutanud Terraformi, Ansible'it, Jinja2-te, YAML-it, Nginxi, Prometheust ja Grafanat, administreerinud Linuxit ning töötanud Dockeriga.",
-    "Enne programmeerimist töötasin kolm aastat live-service arvutimängustuudios Lesta Games. Valmistasin mängudele sisu ette kuni väljalaskeni ja kirjutasin selle aluseks olnud disainidokumentatsiooni, töötades iga päev Jiras ja Confluence'is koos disainerite, kunstnike, inseneridega ja arendajaga.",
-    "Eesti kodanik. Olen valmis töötama kontoris või hübriidselt Tallinnas või kaugtööna ELis."
+    "Minu tehnoloogiad on JavaScript, TypeScript, HTML, CSS, React ja Node.js. Versioonihalduseks kasutan Giti, projekte avaldan Verceli, Netlify ja GitHub Actionsi kaudu. Olen kasutanud Terraformi, Ansible'it, Jinja2-te, YAML-it, Nginxi, Prometheust, Grafanat ja Dockerit ning administreerinud Linuxit.",
+    "Enne programmeerimist töötasin kolm aastat live-service mängustuudios Lesta Games. Valmistasin mängudele sisu ette kuni väljalaskeni ja kirjutasin selle aluseks olnud disainidokumentatsiooni. Töötasin iga päev Jiras ja Confluence'is koos disainerite, kunstnike ja inseneridega."
   ],
   "skills": [
     {
@@ -77,11 +76,11 @@
         "start": "2023-04",
         "end": "2026-03"
       },
-      "summary": "Töötasin kahe AAA live-service mängu kallal valdkondadeülises meeskonnas koos kunstnike, disainerite, inseneride ja QA-ga. Esimese aasta jooksul edutati mind juuniorist middle-tasemele.",
+      "summary": "Töötasin kahe AAA live-service mängu kallal koos kunstnike, disainerite, inseneride ja QA-ga. Esimese aasta jooksul edutati mind juuniorist middle-tasemele.",
       "highlights": [
         "Kontrollisin koos QA meeskondadega visuaalset ja tekstilist sisu ning dokumenteerisin ebakõlad ajaloolises täpsuses, mängusisestes tekstides ja visuaalsetes varades.",
         "Hindasin enne väljalaset uusi mehaanikaid ja funktsioone ajalooliste ja mängumaailma standardite järgi.",
-        "Kirjutasin ja hoidsin ajakohasena tehnilisi ja sisuspetsifikatsioone, mille järgi arendati; jälgisin ülesandeid ja vigu Jiras ning dokumenteerisin Confluence'is.",
+        "Kirjutasin ja hoidsin ajakohasena tehnilisi ja sisuspetsifikatsioone, mille järgi arendati. Jälgisin ülesandeid ja vigu Jiras ning dokumenteerisin Confluence'is.",
         "Koostasin 2D- ja 3D-kunstimeeskondadele uurimuslikke ülevaateid ja visuaalsete referentside pakette ning lõin kosmeetilise sisu kontseptsioone.",
         "Kirjutasin ja toimetasin ajaloolisi artikleid ametlikule väljaandeplatvormile."
       ]
@@ -107,7 +106,7 @@
       {
         "name": "Project-X",
         "tagline": "Flash-mängu Broken Mirror truu brauseriport, ehitatud taaskasutatavale kosmose-RPG mootorile.",
-        "description": "TypeScripti ja Reacti mootor, mis hoiab ühised süsteemid lahus konkreetse mängu reeglitest, sisust ja varadest. Iga mängumoodul ehitatakse eraldi distributsiooniks oma renderdajaga: PixiJS originaalse 2D-välimuse jaoks ja Three.js sama simulatsiooni kaldvaates 3D-pildi jaoks. Lendamine, lahingud, kauplemine, reisimine ja versioonitud salvestused on juba mängitavad.",
+        "description": "TypeScripti ja Reacti mootor hoiab ühised süsteemid lahus konkreetse mängu reeglitest, sisust ja varadest. Iga mängumoodul ehitatakse eraldi distributsiooniks oma renderdajaga: PixiJS originaalse 2D-välimuse jaoks, Three.js nurga alt nähtava 3D-vaate jaoks. Lendamine, lahingud, kauplemine, reisimine ja versioonitud salvestused on juba mängitavad.",
         "credit": "Flash Trek: Broken Mirrori port, tehtud mängu autori Vex Xiangi lahkel loal.",
         "tags": ["TypeScript", "React", "PixiJS", "Three.js", "Zustand", "Zod", "Vitest", "Vite"],
         "image": "/projects/project-x.jpg",
@@ -136,7 +135,13 @@
       {
         "name": "See CV",
         "tagline": "Leht, mida praegu vaatad: kolmekeelne CV täieliku CI/CD-torustikuga.",
-        "description": "React ja TypeScript, kujundus Tailwind CSS-iga. Iga muudatus läbib pull requesti, mida kontrollib GitHub Actions — lint, vormindus, tüübikontroll ja build —, ning pärast ühendamist avaldatakse see automaatselt GitHub Pagesis.",
+        "description": "React ja TypeScript, kujundus Tailwind CSS-iga. GitHub Actions kontrollib iga pull requesti: lint, vormindus, tüübid ja build. Pärast ühendamist avaldatakse leht automaatselt GitHub Pagesis.",
+        "pipeline": [
+          "Pull request",
+          "Lint ja vormindus",
+          "Tüübikontroll ja build",
+          "Avaldamine Pagesis"
+        ],
         "tags": ["React", "TypeScript", "Tailwind CSS", "Vite", "GitHub Actions"],
         "image": "/projects/resume-site.jpg",
         "codeUrl": "https://github.com/StasSuhhonenko/StasSuhhonenko.github.io",
@@ -146,14 +151,14 @@
     "course": [
       {
         "name": "Forkify",
-        "tagline": "Retseptide otsimise ja järjehoidjatesse salvestamise rakendus — Jonas Schmedtmanni JavaScripti kursuse lõputöö.",
+        "tagline": "Retseptide otsimise ja järjehoidjatesse salvestamise rakendus. Jonas Schmedtmanni JavaScripti kursuse lõputöö.",
         "tags": ["JavaScript", "Sass", "Parcel"],
         "codeUrl": "https://github.com/StasSuhhonenko/Forkify",
         "liveUrl": "https://forkify-suhhonenko.netlify.app/"
       },
       {
         "name": "Omnifood",
-        "tagline": "Kohanduva kujundusega maandumisleht — Jonas Schmedtmanni HTML-i ja CSS-i kursuse lõputöö.",
+        "tagline": "Kohanduva kujundusega maandumisleht. Jonas Schmedtmanni HTML-i ja CSS-i kursuse lõputöö.",
         "tags": ["HTML", "CSS"],
         "codeUrl": "https://github.com/StasSuhhonenko/Omnifood",
         "liveUrl": "https://omnifoodlearningprojectstas.netlify.app/"
@@ -213,7 +218,8 @@
     {
       "name": "Vene keel",
       "level": "C2",
-      "label": "Emakeel"
+      "label": "Emakeel",
+      "native": true
     },
     {
       "name": "Inglise keel",
