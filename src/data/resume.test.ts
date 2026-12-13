@@ -33,6 +33,12 @@ describe('resume files', () => {
     expect(skeleton(resumes[lang])).toEqual(skeleton(resumes.en))
   })
 
+  it.each(LANGUAGES)('%s has an availability line and exactly one native language', (lang) => {
+    const { basics, languages } = resumes[lang]
+    expect(basics.availability.trim()).not.toBe('')
+    expect(languages.filter((language) => language.native)).toHaveLength(1)
+  })
+
   describe('dates', () => {
     const { experience, education, courses } = resumes.en
     const periods: Period[] = [...experience, ...education].map((entry) => entry.period)

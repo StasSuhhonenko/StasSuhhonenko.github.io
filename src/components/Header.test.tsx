@@ -8,6 +8,7 @@ const basics: Basics = {
   headline: 'Frontend Developer',
   location: 'Tartu, Estonia',
   metaDescription: 'Frontend Developer in Tartu.',
+  availability: 'Hybrid in Tartu.',
   email: 'mari@example.com',
   linkedin: 'https://www.linkedin.com/in/mari/',
   github: 'https://github.com/mari',
